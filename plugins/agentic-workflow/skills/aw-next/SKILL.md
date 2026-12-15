@@ -5,9 +5,11 @@ description: Implement the next issue from the project's board, one tracer bulle
 
 # Deliver the next tracer bullet
 
-Read [the shared contract](../../references/workflow.md), [the delivery loop](../../references/loop.md)
-and [the tracker contract](../../references/tracker.md). They own the rules; this is
-the order of moves. One pass = one bullet. Building a sibling bullet is a defect.
+Read [the shared contract](../../references/workflow.md) and [the delivery loop](../../references/loop.md).
+They own the rules; this is the order of moves. The steward works by [the tracker
+contract](../../references/tracker.md); open only the section you need (first use, a
+refusal code), since what you read stays in your context for every later turn.
+One pass = one bullet. Building a sibling bullet is a defect.
 
 1. Locate the tracker policy: `tracker-policy.json` in the project root or the path
    the user or project instructions name. None exists: run `init` yourself ([first use](../../references/tracker.md#first-use)),
@@ -72,7 +74,8 @@ questions, all of a bullet's together as one numbered round with recommendations
 ([grilling](../../references/grilling.md#asking-a-round)); steward `sync` sets the
 bullet blocked with it.
 
-Briefs follow [the dispatch contract](../../references/subagents.md), plus:
+Briefs follow [the dispatch contract](../../references/subagents.md); in Claude Code
+dispatch the role's own agent type, never `general-purpose` for a listed role. Plus:
 - `aw-product-owner`: mode; tracker command and policy path; granted write commands;
   issue number; branch and phase (claim), plan file (plan) or transition and evidence URL (sync);
   intake: observation, evidence artifact paths, found-in item, body file path.

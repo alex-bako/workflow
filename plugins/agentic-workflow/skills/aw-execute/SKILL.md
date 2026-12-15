@@ -11,7 +11,8 @@ no graph or worker-launch script is required.
 
 1. Inspect the actual worktree and callers before editing. Preserve existing user
    work. Implement the accepted behavior with existing patterns and domain terms.
-2. Use `aw-builder` and the [delegation policy](../../references/subagents.md).
+2. Use `aw-builder` (dispatched as its own agent type, not `general-purpose`) and the
+   [delegation policy](../../references/subagents.md).
    Delegate only independent bounded tasks, with explicit edit ownership, input
    sources, acceptance criteria, and model/effort. Keep one coordinator as state
    writer. Workers are not alone: preserve others' changes and coordinate shared

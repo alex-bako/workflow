@@ -9,16 +9,16 @@ one grep or a trivial edit locally. A graph node does not imply a new agent.
 
 | Role | Tier / effort | Scope / turn budget |
 | --- | --- | --- |
-| aw-scout | light / low | Locate files, symbols, callers; 8 turns |
-| aw-researcher | standard / medium | Verify scoped docs/source facts; 12 turns |
-| aw-builder | standard / medium | Implement a clear bounded contract; 24 turns |
-| aw-refuter | deep / high | Independently inspect diff and rerun relevant checks; 16 turns |
-| aw-debugger | deep / high | Hard root-cause diagnosis after a reproduced failure; 16 turns |
-| aw-product-owner | standard / medium | Tracker steward: one script mode, returns a work order; 12 turns |
-| aw-qa | standard / medium | Verify a frozen bullet against plan and QA baselines; 20 turns |
-| aw-router | standard / medium | Write the review packet for a frozen bullet; 10 turns |
-| aw-arbiter | deep / high | Review gate: one verdict from the whole review ledger; 8 turns |
-| aw-planner | planner / high | Write the plan for one claimed bullet; 20 turns |
+| aw-scout | light / low | Locate files, symbols, callers; 12 turns |
+| aw-researcher | standard / medium | Verify scoped docs/source facts; 25 turns |
+| aw-builder | standard / medium | Implement a clear bounded contract; 60 turns |
+| aw-refuter | deep / high | Independently inspect diff and rerun relevant checks; 30 turns |
+| aw-debugger | deep / high | Hard root-cause diagnosis after a reproduced failure; 30 turns |
+| aw-product-owner | standard / medium | Tracker steward: one script mode, returns a work order; 15 turns |
+| aw-qa | standard / medium | Verify a frozen bullet against plan and QA baselines; 40 turns |
+| aw-router | standard / medium | Write the review packet for a frozen bullet; 20 turns |
+| aw-arbiter | deep / high | Review gate: one verdict from the whole review ledger; 12 turns |
+| aw-planner | planner / high | Write the plan for one claimed bullet; 40 turns |
 
 ## Model tiers
 
@@ -45,8 +45,12 @@ one and record the substitution. After a bounded failure, narrow the contract
 before escalating one tier, at most to `deep`; the `planner` tier is never an
 escalation. Never weaken a required review to save tokens.
 
-Use [Mem0-only memory](memory.md) before dispatch. Native host agents are the
-default; supply the compact role brief directly, with the tools the task needs.
+Use [Mem0-only memory](memory.md) before dispatch. Native role profiles are the
+default. In Claude Code dispatch them by agent type: `agentic-workflow:aw-<role>`
+from the plugin, `aw-<role>` when installed as project or user agents. Only then do
+the role's model, effort, tools and turn limit apply. A `general-purpose` agent with a role brief has no turn limit
+and may run on the wrong model; use it only when no role fits or the profile is not
+installed, and then state the model and the role's budget in the brief.
 No Python launcher or profile installation is required. `scripts/run_worker.py`
 is optional when explicit plugin/MCP isolation is desired and code tools suffice.
 It must not be the default for browser QA or other tasks needing omitted tools.
@@ -96,7 +100,12 @@ Builders are not alone: preserve others' edits. Freeze source before review;
 read-only research/review may run together. Never use the builder as its own
 independent refuter. Reviewers may produce only assigned evidence/test outputs.
 
-Reuse a worker for related fixes while its scope/context remains useful. No
+Workers cost what they re-read: every turn pays for the whole context again, so a
+worker gets more expensive per turn the longer it runs. One deliverable per worker. Reuse a
+worker only for a small follow-up on the same files; once it has spent its budget or
+compacted, start a fresh one from its handoff and artifacts. Split a contract that
+will not fit the budget before dispatch, not after. Workers report on completion: do
+not poll them or sleep in a loop. No
 recursive delegation or large agent/team workflow unless explicitly requested
 with a cap. Stop an off-scope or repeating worker; retain its useful evidence and
 diagnose and rebrief or reassign with a changed approach. Worker limits bound an

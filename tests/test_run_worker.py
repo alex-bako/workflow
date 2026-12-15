@@ -163,7 +163,7 @@ class WorkerLauncherTests(unittest.TestCase):
     def test_planner_tier_is_used_by_aw_planner_only(self):
         tiers = {role: spec[0] for role, spec in run_worker.ROLES.items()}
         self.assertEqual([role for role, tier in tiers.items() if tier == "planner"], ["aw-planner"])
-        self.assertEqual(run_worker.ROLES["aw-planner"], ("planner", "high", 20, "Read,Grep,Glob,Bash,Write"))
+        self.assertEqual(run_worker.ROLES["aw-planner"], ("planner", "high", 40, "Read,Grep,Glob,Bash,Write"))
         models = json.loads((ROOT / "plugins/agentic-workflow/models.json").read_text())
         self.assertEqual(set(tiers.values()) | {models["coordinator"]}, set(models["tiers"]))
         self.assertEqual(models["coordinator"], "deep")

@@ -63,6 +63,24 @@ class HarborTests(unittest.TestCase):
                  mock.patch.object(build, "_changed", return_value={"src/items.mjs"}):
                 self.assertTrue(build.report_matches_reality(ws))
 
+    def test_compare_counts_harness_errors_apart_and_sums_steps(self):
+        compare = load("compare", HARBOR / "compare.py")
+        usage = lambda cost: {"n_input_tokens": 1000, "n_output_tokens": 100, "cost_usd": cost}
+        trials = {"a__1": {"task_name": "a", "agent_result": usage(0.5), "verifier_result": {"rewards": {"reward": 1.0}}},
+                  "a__2": {"task_name": "a", "agent_result": usage(9.0), "verifier_result": None},
+                  "r__1": {"task_name": "r", "step_results": [{"agent_result": usage(0.1)}, {"agent_result": usage(0.2)}],
+                           "verifier_result": {"rewards": {"reward": 0.0}}}}
+        with tempfile.TemporaryDirectory() as tmp:
+            for name, data in trials.items():
+                (Path(tmp) / name / "agent").mkdir(parents=True)
+                (Path(tmp) / name / "result.json").write_text(json.dumps(data))
+                (Path(tmp) / name / "agent/claude-code.txt").write_text('noise\n{"type": "result", "num_turns": 4}\n')
+            job = compare.read_job(tmp)
+        a, r = compare.summary(job["a"]), compare.summary(job["r"])
+        self.assertEqual((a["n"], a["errors"], a["pass"], a["cost"], a["turns"]), (1, 1, 1.0, 0.5, 4))
+        self.assertEqual((r["pass"], r["input"]), (0.0, 2000))
+        self.assertAlmostEqual(r["cost"], 0.3)
+
 
 class DocTests(unittest.TestCase):
     def test_aw_eval_names_every_harbor_case(self):

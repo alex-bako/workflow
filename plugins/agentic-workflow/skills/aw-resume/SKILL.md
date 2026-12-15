@@ -19,7 +19,8 @@ no Python scripts, graph run, JSON evidence or special setup is required.
 3. Choose the next useful action: implement, investigate, delegate a focused task,
    review, exercise the application or repair a demonstrated defect. Use `aw-execute`
    and `aw-review` as needed, not as a compulsory sequence. Keep routine decisions
-   and orchestration local; use native agents when separation or expertise helps.
+   and orchestration local; when separation or expertise helps, dispatch the `aw-*`
+   role profiles by the [dispatch contract](../../references/subagents.md#dispatch-contract).
 4. Own recovery. For repeated failure inspect new evidence and change strategy,
    narrow the problem, reproduce it, or reassign work. Adjudicate reviewer disputes
    against accepted behavior. There is no repair-attempt ceiling or permission

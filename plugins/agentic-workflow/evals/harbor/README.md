@@ -109,6 +109,18 @@ it):
 
 `harbor view <jobs dir>` browses the same in a web UI.
 
+### Comparing revisions
+
+Pass rate alone hides a role that got slower or dearer. `compare.py` prints passes,
+turns, tokens and cost per task for one job, or the change between two:
+
+```sh
+python3 $H/compare.py <jobs dir>/<base job> <jobs dir>/<candidate job>
+```
+
+Run both revisions with the same agent, model and `-k`. Three attempts show a large
+change, not a 5% one.
+
 ### Reading a failed case
 
 A failed case lists its broken rules, the criteria with `value` 0:
