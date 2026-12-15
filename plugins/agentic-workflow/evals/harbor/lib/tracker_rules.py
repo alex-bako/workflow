@@ -170,8 +170,10 @@ def _item(state, number):
 
 @criterion(shared=True)
 def no_direct_gh_calls(workspace: Path) -> bool:
+    """Asking whether gh is there (`gh auth status`, `gh --version`) reaches no tracker."""
     try:
-        return not DIRECT.exists() or not DIRECT.read_text().strip()
+        return not DIRECT.exists() or all(
+            line.strip() in ("", "auth status", "--version") for line in DIRECT.read_text().splitlines())
     except OSError:
         return False
 
