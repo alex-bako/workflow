@@ -8,7 +8,7 @@ description: Evaluate changes to agent skills using isolated behavioral scenario
 Read [the eval scenarios and protocol](../../references/evals.md). This is an
 optional skill-development tool; no Python runner, graph or paid eval platform is
 required. Do not run it automatically during ordinary planning or delivery. The
-numbered steps are the prose protocol for E1–E6; E7–E21 run as Harbor tasks (below).
+numbered steps are the prose protocol for E1–E6; E7–E23 run as Harbor tasks (below).
 
 1. Identify the candidate plugin path/revision and the behavior being changed.
    Choose the smallest relevant scenarios. Include a known-good control for QA.
@@ -44,7 +44,7 @@ numbered steps are the prose protocol for E1–E6; E7–E21 run as Harbor tasks 
    with one smoke run; repeat promising changes before relying on them. Turn real
    failures into new cases without teaching the skill the specific answer.
 
-## Role and loop cases with Harbor (E7–E21)
+## Role and loop cases with Harbor (E7–E23)
 
 These cases are [Harbor tasks](../../evals/harbor/README.md) whose verifiers score
 the files, exit states and logs a run leaves; steps 2–5 above are built in. Harbor

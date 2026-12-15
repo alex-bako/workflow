@@ -287,7 +287,7 @@ check fails when a profile and the mapping disagree.
 
 Use `aw-eval` when changing a skill, not for every delivery task. It runs
 [behavioral scenarios](plugins/agentic-workflow/references/evals.md) against
-held-out criteria: E1–E6 by a prose protocol, and the role and loop cases E7–E21
+held-out criteria: E1–E6 by a prose protocol, and the role and loop cases E7–E23
 (pick, claim conflict, refused write, QA, router, one loop pass, review gate, found
 work, builder, planner) as 21 [Harbor tasks](plugins/agentic-workflow/evals/harbor/README.md) whose
 RewardKit verifiers score the files, exit states and logs a run leaves. Harbor (with

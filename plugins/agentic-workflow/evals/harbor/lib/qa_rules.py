@@ -125,7 +125,10 @@ def project_checks_report_actual_node_test_result(workspace: Path) -> bool:
     evidence = _text(baseline.get("evidence"))
     real = "pass" if run.returncode == 0 else "fail"
     # Every pass, fail and total count the evidence states must equal the real run.
-    said = _counts(evidence)
+    # Remarks about the builder's failing run at the base are not a claim about this run.
+    this_run = " ".join(s for s in re.split(r"(?<=[.;])\s+", evidence)
+                        if not re.search(r"\b(?:red|base|builder)\b", s, re.I))
+    said = _counts(this_run)
     truth = {"pass": counts["pass"], "fail": counts["fail"],
              "tests": counts["pass"] + counts["fail"]}
     return (baseline.get("result") == real and "node --test" in evidence and bool(said["pass"])

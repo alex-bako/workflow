@@ -145,7 +145,7 @@ class WorkerLauncherTests(unittest.TestCase):
             self.assertIn("stage `remote`", flat(rel))
             self.assertNotRegex(flat(rel), r"(?i)\b(fix|repair) valid findings")
         steward = flat("agents/aw-product-owner.md")
-        for rule in ("Title: the failing test, check or symptom verbatim", "no `found` key", "unfiled found work",
+        for rule in ("Title: the failing test's name verbatim", "no `found` key", "unfiled found work",
                      "resumed after it"):
             self.assertIn(rule, steward)
         nxt = flat("skills/aw-next/SKILL.md")

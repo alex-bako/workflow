@@ -25,8 +25,10 @@ bullet. Write each answer into the card's authority section as a `Decisions:`
 item with its source as it settles; what stays open is an `Open decisions:` item
 with its recommendation, tagged before its first colon with the bullets it holds
 (`- Q2 (T3): ...`; untagged holds the card); a vague concern goes to the
-milestone's risks. Offer decision records that qualify. Report each card as ready
-(no open decision) or with what remains. Writes only the authority file and
+milestone's risks. Offer decision records that qualify. When the frontier is empty, run the
+[fresh-eyes check](../../references/grilling.md#fresh-eyes-check) once over the N cards
+together and grill what it returns. Report each card as ready to run unattended (no
+open decision, nothing the reviewer would have to guess) or with what remains. Writes only the authority file and
 decision records; without an authority file the card's issue body is its
 authority, edited with the user's go-ahead (for example
 `gh issue edit N --body-file F`). No plans and no other tracker writes: moving a card to ready
@@ -49,8 +51,9 @@ stays with the user or a granted steward `set`.
    documentation, performance or visual line, which then names its QA baseline);
    test seams, existing and highest first, ideally one; affected files and
    interfaces; implementation order, starting with a prefactor inside the fence
-   when it makes the change easy; failure/security behavior; migration and
-   rollback when relevant; risks; a scope fence naming this bullet's behavior and
+   when it makes the change easy; failure/security behavior; for saved, synced or
+   session state, a table of what happens when a write arrives late, fails, repeats or
+   races another tab or device; migration and rollback when relevant; risks; a scope fence naming this bullet's behavior and
    files and each sibling bullet out of scope. A bullet that cannot meet its
    acceptance without a sibling's deliverable is a planning defect
    ([scope fence](../../references/loop.md#scope-fence)).
@@ -66,7 +69,9 @@ stays with the user or a granted steward `set`.
    substitutions. Keep architecture judgment with the coordinator. Record review
    policy before coding.
 6. Open decisions. Interactive: grill them in rounds and confirm the test seam
-   with the user when more than one fits. Delegated: return every `OPEN` decision
+   with the user when more than one fits; for a bullet with a
+   [plan review](../../references/loop.md#stages) trigger run the fresh-eyes check
+   before the user accepts the plan. Delegated: return every `OPEN` decision
    whose prerequisites are settled, each with its recommendation, and still write
    the plan with the steps that depend on them marked provisional. If a domain
    ambiguity changes behavior, revisit `aw-domain` and downstream acceptance

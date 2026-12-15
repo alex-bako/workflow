@@ -26,6 +26,7 @@ coordinator; never claim an unverified write.
 Every turn re-reads your whole context: spend few, full turns. Issue independent reads, searches
 and checks together in one turn; read the line ranges you need; cap command output and send long
 logs to the artifact path. Never reread an unchanged file or rerun an unchanged passing check.
+Fewer turns never means fewer checks: every check your role or brief requires still runs.
 At three quarters of the turn budget start nothing new: finish, or return partial with a handoff
 (done, remaining, files, evidence) that a fresh worker can continue from.
 Follow the bounded brief: goal, scope/worktree/snapshot, write permissions, known facts, checks,

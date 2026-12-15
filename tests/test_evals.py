@@ -144,6 +144,20 @@ class DocTests(unittest.TestCase):
                      "record the skip in Progress"):
             self.assertIn(rule, loop)
 
+    def test_planning_with_the_user_ends_in_one_fresh_eyes_check(self):
+        for rel in ("agents/aw-refuter.md", "codex-agents/aw-refuter.toml"):
+            with self.subTest(rel):
+                for rule in ("in your own words what it delivers", "list every decision you would have to guess",
+                             "arrives late, fails, repeats or races another tab or device"):
+                    self.assertIn(rule, flat(rel))
+        grilling = flat("references/grilling.md")
+        for rule in ("Never a summary of the conversation", "One check, one correction", '"We discussed it" is not evidence'):
+            self.assertIn(rule, grilling)
+        for rel in ("skills/aw-plan/SKILL.md", "skills/aw-discover/SKILL.md"):
+            with self.subTest(rel):
+                self.assertIn("grilling.md#fresh-eyes-check", flat(rel))
+        self.assertIn("parks its card", flat("skills/aw-resume/SKILL.md"))
+
     def test_claude_profile_frontmatter_quotes_values_with_a_colon(self):
         for path in sorted((PLUGIN / "agents").glob("*.md")):
             for line in path.read_text().split("---")[1].strip().splitlines():

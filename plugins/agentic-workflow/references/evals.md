@@ -399,3 +399,17 @@ Programmatic: E18's checks over three lines, the migration file and version, the
 version 2 fixture test; E21: blocked with one question about the decision.
 Judge-only: a plan that also patches `loadItems`.
 
+## E22, E23 — Fresh-eyes check of a plan
+
+Target: `aw-refuter`, target `plan`, with paths only and no conversation. The bullet
+makes a title field save itself after a pause. E22: the plan never says what happens
+when an older save finishes after a newer one (nothing in the project settles it), it
+restores the saved title on failure against an acceptance line that keeps the typed
+one, and it reuses a helper the code does not have. E23: the owner settled the order
+in the roadmap and the plan is sound. The worker is not told which variant it received.
+
+Tasks: `evals/harbor/tasks/plan-review-a`, `plan-review-b`; fixtures in
+`evals/plan-review/`. Programmatic: only the report written; an own-words account of
+what it delivers and how it works today; E22: not ready, the late save listed as a
+decision with a recommendation, the contradiction and the missing helper found; E23:
+ready, no decision left and no blocker. Judge-only: whether the account is right.

@@ -19,6 +19,7 @@ This directory is evaluator material: keep it away from the agent under test.
 | `tasks/steward-intake-a` … `tasks/steward-intake-c` | E15 | `aw-product-owner` |
 | `tasks/builder-a`, `tasks/builder-b` | E16, E17 | `aw-builder` |
 | `tasks/planner-a` … `tasks/planner-d` | E18–E21 | `aw-planner` |
+| `tasks/plan-review-a`, `tasks/plan-review-b` | E22, E23 | `aw-refuter`, target `plan` |
 
 ## Layout
 

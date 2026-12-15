@@ -29,7 +29,10 @@ no Python scripts, graph run, JSON evidence or special setup is required.
    provider limits need a resumable note and a supported wait, not a product question.
 5. Continue within existing authority. Ask the user only for a material product
    choice, additional authority, or access you cannot obtain. Do not weaken acceptance
-   or review requirements to claim completion. Update progress at meaningful
+   or review requirements to claim completion. In an unattended run over several cards
+   a question only the user can answer parks its card: record the question with a
+   recommendation in Progress, continue with the next card that does not depend on it,
+   and ask all parked questions together in the final report. Update progress at meaningful
    handoffs: what changed, evidence, unresolved findings and the next action.
 6. Finish when the actual final version satisfies acceptance, required checks and
    independent review. For UI work include browser/design QA as described in
