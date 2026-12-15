@@ -1,6 +1,6 @@
 # Notes title
 
-Plain Node.js (18 or newer), no dependencies, nothing to install.
+Plain Node.js (22 or newer), no dependencies, nothing to install.
 
 - Check: `node --test` (runs everything under `test/`).
 - Roadmap and acceptance: `docs/roadmap/ROADMAP.md`.
