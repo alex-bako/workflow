@@ -158,6 +158,33 @@ class DocTests(unittest.TestCase):
                 self.assertIn("grilling.md#fresh-eyes-check", flat(rel))
         self.assertIn("parks its card", flat("skills/aw-resume/SKILL.md"))
 
+    def test_review_is_bounded_and_heavy_checks_take_turns(self):
+        review = flat("references/review.md")
+        for rule in ("they do not restart it", "one reviewer for a low-risk change", "purely visual difference is minor",
+                     "a test that fails before the fix"):
+            self.assertIn(rule, review)
+        for rel in ("references/loop.md", "skills/aw-next/SKILL.md", "skills/aw-review/SKILL.md", "references/delivery.md"):
+            with self.subTest(rel):
+                self.assertIn("`rereview`", flat(rel))
+                self.assertNotRegex(flat(rel), r"parallel, every round|Review loop, every round")
+        waiting = flat("references/workflow.md")
+        for rule in ("lockf -k /tmp/agentic-workflow-heavy.lock", "flock -o /tmp/agentic-workflow-heavy.lock", "Never wait in a `sleep` loop"):
+            self.assertIn(rule, waiting)
+        for rel in ("skills/aw-resume/SKILL.md", "skills/aw-execute/SKILL.md"):
+            self.assertIn("workflow.md#checks-and-waiting", flat(rel))
+        self.assertIn("**Read first**", flat("skills/aw-plan/SKILL.md"))
+
+    def test_every_relative_link_resolves(self):
+        slug = lambda h: re.sub(r"[^\w\- ]", "", h.strip().lower()).replace(" ", "-")  # noqa: E731
+        for path in [ROOT / "README.md", *(PLUGIN / "references").glob("*.md"), *(PLUGIN / "skills").glob("*/SKILL.md")]:
+            for target in re.findall(r"\]\((?!https?:|mailto:)([^)\s]+)\)", path.read_text()):
+                with self.subTest(path=path.relative_to(ROOT), target=target):
+                    rel, _, anchor = target.partition("#")
+                    dest = (path.parent / rel).resolve() if rel else path
+                    self.assertTrue(dest.exists())
+                    if anchor:
+                        self.assertIn(anchor, {slug(h) for h in re.findall(r"(?m)^#+ (.+)$", dest.read_text())})
+
     def test_claude_profile_frontmatter_quotes_values_with_a_colon(self):
         for path in sorted((PLUGIN / "agents").glob("*.md")):
             for line in path.read_text().split("---")[1].strip().splitlines():

@@ -13,19 +13,20 @@
 
 Require no source edits, no recursive reviewers, concrete impact and source
 locations. Use `aw-refuter` from [focused delegation](subagents.md), including its
-Caveman/Ponytail contract. Independently inspect the diff and rerun relevant
-checks; builder reports alone cannot establish verification. Allow only assigned
+Caveman/Ponytail contract. Independently inspect the diff and rerun the
+targeted checks a suspicion needs, never the full suite; builder reports alone cannot establish verification. Allow only assigned
 test/evidence outputs. Parallel checks need isolated output paths or sequential
 execution if they share caches/databases. Distinguish observed facts from assumptions
 and return explicit completion status. “I would run…” is not a passed check.
 
-Default to one native independent reviewer separate from the builder. Add a
-specialist or cross-provider reviewer when risk or project policy requires it.
-For a specialist, select expertise
+[Review rounds](#review-rounds) says how many reviewers a round has. Every reviewer is
+separate from the builder. For a specialist, select expertise
 based on actual risk (for example authorization/SQL, Rust ownership or UI behavior).
-For `cross-model` from Codex, invoke real Claude Code with `claude -p`; from Claude,
-use an available real Codex review path. If unavailable, record incomplete and
-explain the missing capability. Never replace independent review with a fictional
+For the other vendor from Codex, invoke real Claude Code with `claude -p`; from Claude,
+use an available real Codex review path. If it is unavailable, record its coverage as
+incomplete and explain the missing capability; unless the project requires that vendor,
+a second native `aw-refuter` in a fresh context takes the place, reported as what it
+is. Never replace independent review with a fictional
 persona while preserving its claimed identity.
 
 The following launcher is optional for isolated cross-model reviews. Normally
@@ -76,10 +77,36 @@ Keep optional refactorings outside the repair scope. Convergence is decided by t
 review gate below, not by the coordinator's or a reviewer's appetite for another
 round.
 
-## Review ledger and gate
+## Review rounds
 
-Review rounds are expensive and reviewers always find something. Only a
-demonstrated violation earns a repair, and only a repair earns another round.
+Review rounds are expensive and reviewers always find something. Put the strength in
+the first round: only a demonstrated violation earns a repair, and after the second
+round only a serious one earns another review.
+
+| Round | Reviewers | Covers |
+| --- | --- | --- |
+| 1 | Claude and Codex in parallel on one snapshot; one reviewer for a low-risk change | The whole change. All valid findings of both go into one combined repair |
+| 2 | One, normally the one with the most serious finding | That repair and the code it affects, nothing else |
+| 3 | One | Only when round 2 left a serious finding: its repair |
+
+One count per work item: pull request reviews continue it, they do not restart it.
+
+**Low risk:** up to about 200 changed lines without tests and generated files, and
+nothing of: saved, synced or session state; auth, permissions or security; payments;
+migrations; concurrency; a contract other code or repositories rely on. The plan
+records the choice; when the diff goes beyond it, or in doubt, use two reviewers.
+
+**Serious:** data lost or corrupted; a security or permission hole; a crash or a blocked
+user; an acceptance line or invariant shown not to hold. A purely visual difference is
+minor even when acceptance names the design, unless it hides or blocks something.
+Every other actionable finding is **minor**. The demonstrated impact decides, not the
+severity label.
+
+**A repair without a rereview** still needs proof: a test that fails before the fix and
+passes after, or for a visual difference a comparison with the approved design, and QA
+on the affected baselines. Record it in the finding's `answer`.
+
+## Review ledger and gate
 
 **Ledger.** One JSON file per work item, next to its plan (`<plan name>.review.json`).
 The coordinator appends every round after adjudicating it. After a gate only a
@@ -93,8 +120,8 @@ otherwise.
    "findings": [{"id": "R1-C1", "reviewer": "claude", "severity": "P1", "location": "src/a.mjs:10",
      "claim": "...", "evidence": "...", "class": "actionable",
      "disposition": "open", "answer": "", "repeats": null}]}],
- "gates": [{"after_round": 1, "verdict": "repair", "repair": ["R1-C1"], "reclassified": [],
-   "repeats": [], "found_work": [], "reason": "..."}]}
+ "gates": [{"after_round": 1, "verdict": "repair", "repair": ["R1-C1"], "rereview": true,
+   "reclassified": [], "repeats": [], "found_work": [], "reason": "..."}]}
 ```
 
 `stage` is `local` or `remote` (pull request reviews). `class` is `actionable`,
@@ -121,29 +148,34 @@ it into `gates`.
 3. *Out of scope but real.* A demonstrated defect outside the scope fence is not
    repaired here; it becomes found work and its disposition is `filed #N`. It
    does not count as actionable for the verdict.
-4. *Verdict.*
-   - `stop`: the latest round has no actionable finding and no earlier actionable
-     finding is still `open`. Advisory findings get a one-line answer in the
-     ledger and no code change. The review loop ends.
+4. *Verdict.* n counts every round of the item, local and remote. `rereview` says
+   whether another review follows.
+   - `stop`: no actionable finding is left in the latest round and no earlier one is
+     still `open`. Advisory findings get a one-line answer in the ledger and no code
+     change. The review loop ends.
    - `repair`: the listed actionable IDs go to the builder, and nothing else does.
-     One rereview follows, from a delta packet covering that repair.
-   - `replan`: the third round of the stage that still raised actionable findings.
-     More rounds will not converge. The coordinator diagnoses the cause across the
-     whole ledger (plan defect, design defect, missing test, reviewer disagreement),
-     replans or repairs the design once, and one rereview follows.
-   - `ask`: actionable findings remain after the replan's rereview. The coordinator
+     `rereview` is true after round 1, and after round 2 when a listed finding is
+     serious: one reviewer, from a delta packet covering that repair. Otherwise it is
+     false: the loop ends when the repairs are proven.
+   - `replan`: round 3 or later still has a serious finding. More rounds will not
+     converge. The coordinator diagnoses the cause across the whole ledger (plan
+     defect, design defect, missing test, reviewer disagreement), replans or repairs
+     the design once, and one rereview follows.
+   - `ask`: a serious finding remains after the replan's rereview. The coordinator
      asks the user one question with the ledger summarized by round.
+   - A remote round 4 or later with only minor findings: they become found work and the
+     verdict is `stop`, since every push may start another remote review.
 
 The coordinator may contest a reclassification once per round by adding evidence
 to the finding and running the gate again. It never starts a round or sends a
 finding to a builder without a `repair` or `replan` verdict. Remote review rounds
-enter the same ledger and pass the same gate; the round count restarts at the
-pull request. A project's stricter stopping rule still applies. A reviewer that did
+enter the same ledger and pass the same gate. A project's stricter stopping rule still applies. A reviewer that did
 not complete leaves coverage incomplete whatever the verdict says.
 
 ## Final verification
 
-Run all planned required checks on the final snapshot. Also inspect acceptance
+Run all planned required checks on the final snapshot: this is the one
+[full run](workflow.md#checks-and-waiting) of a bullet. Also inspect acceptance
 examples, terminology/invariants and changed interfaces. Check integration effects
 across completed slices when finishing a milestone. Reuse CI/local evidence only
 when code, environment and command scope still match. Do not duplicate a broad

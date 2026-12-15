@@ -49,14 +49,18 @@ stays with the user or a granted steward `set`.
    settle it; the acceptance mapping as a table, acceptance line (verbatim) | test
    seam | check | why it fails at the base commit (`cannot be red: <reason>` for a
    documentation, performance or visual line, which then names its QA baseline);
-   test seams, existing and highest first, ideally one; affected files and
-   interfaces; implementation order, starting with a prefactor inside the fence
+   **Read first**: the few files with line ranges the builder needs, each with a
+   reason, and what not to load (sibling plans, whole PRDs, finished history); test
+   seams, existing and highest first, ideally one; affected files and interfaces; implementation order, starting with a prefactor inside the fence
    when it makes the change easy; failure/security behavior; for saved, synced or
    session state, a table of what happens when a write arrives late, fails, repeats or
    races another tab or device; migration and rollback when relevant; risks; a scope fence naming this bullet's behavior and
    files and each sibling bullet out of scope. A bullet that cannot meet its
    acceptance without a sibling's deliverable is a planning defect
-   ([scope fence](../../references/loop.md#scope-fence)).
+   ([scope fence](../../references/loop.md#scope-fence)). Link to a source instead of
+   copying it, and keep logs and evidence in their own files: every worker rereads the
+   plan on every turn. Past about 8,000 tokens (some 600 lines), split the bullet or
+   move detail out; never drop a decision or a check to fit.
 3. Include concrete snippets for important interfaces, invariants, state changes,
    or difficult test cases. Label illustrative snippets; verify names/signatures
    against current code. Do not duplicate every implementation line in the plan.
@@ -66,8 +70,9 @@ stays with the user or a granted steward `set`.
 5. Choose required checks and reviewer perspectives for the risk. Take each role's
    tier from the [delegation policy](../../references/subagents.md#model-tiers),
    checking actual availability; record role/tier/effort, scope, budget and
-   substitutions. Keep architecture judgment with the coordinator. Record review
-   policy before coding.
+   substitutions. Keep architecture judgment with the coordinator. Before coding,
+   record one or two first-round reviewers with the [low-risk](../../references/review.md#review-rounds)
+   reason, and which checks are heavy and run once at the end.
 6. Open decisions. Interactive: grill them in rounds and confirm the test seam
    with the user when more than one fits; for a bullet with a
    [plan review](../../references/loop.md#stages) trigger run the fresh-eyes check

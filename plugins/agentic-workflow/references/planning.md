@@ -103,5 +103,3 @@ Python helper, graph or structured evidence file is required.
 Planning completion requires the agreed document bundle, an empty frontier and
 the user's confirmation. Report actual paths and acceptance status, then stop before implementation.
 A later implementation request reuses the bundle and the selected slice's plan.
-For users retaining legacy structured state, the optional [runtime](runtime.md)
-supports planning runs; its JSON artifact checks are not part of normal skill use.

@@ -25,8 +25,9 @@ no Python scripts, graph run, JSON evidence or special setup is required.
    narrow the problem, reproduce it, or reassign work. Adjudicate reviewer disputes
    against accepted behavior. There is no repair-attempt ceiling or permission
    request to continue fixing, except that the [review gate](../../references/review.md#review-ledger-and-gate)
-   bounds review rounds. Do not rerun an unchanged failed approach. Temporary
-   provider limits need a resumable note and a supported wait, not a product question.
+   bounds review rounds. Do not rerun an unchanged failed approach. Run heavy
+   checks one at a time and never sleep to wait ([checks and waiting](../../references/workflow.md#checks-and-waiting)).
+   Temporary provider limits need a resumable note and a supported wait, not a product question.
 5. Continue within existing authority. Ask the user only for a material product
    choice, additional authority, or access you cannot obtain. Do not weaken acceptance
    or review requirements to claim completion. In an unattended run over several cards
@@ -40,8 +41,6 @@ no Python scripts, graph run, JSON evidence or special setup is required.
    Follow [delivery policy](../../references/delivery.md) for authorized publication
    and incoming reviews; creating a PR alone is not verified delivery.
 
-For legacy graph runs, read the state file directly and preserve findings, authority,
-pending IDs and evidence in the progress note; mark which handoff is current. Keep
-the old records intact. Use [the optional helper](../../references/runtime.md) only
-if structured graph tracking is still desired. Old retry caps do not require user
-approval to continue. Neither resumption nor completion authorizes merge/deploy.
+For a state file of the removed graph helper, read it directly and preserve findings,
+authority, pending IDs and evidence in the progress note; mark which handoff is
+current. Keep the old records intact. Neither resumption nor completion authorizes merge/deploy.

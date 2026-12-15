@@ -68,9 +68,9 @@ authoritative; report enforced integrations the host cannot suppress.
 200k compaction is a recovery ceiling, not a normal worker size or weekly budget.
 Keep routine work well below it through bounded scope and compact handoffs. Use
 one coordinator per slice, a builder and independent scoped review. Preserve
-existing required reviewers; new work defaults to one independent reviewer.
-Run deterministic checks before model review, batch valid fixes, and rereview
-affected behavior. Reuse still-valid coverage with a recorded rationale. Diagnose
+existing required reviewers; [review rounds](review.md#review-rounds) sets the rest.
+Run targeted deterministic checks before model review, batch valid fixes, and rereview
+affected behavior when the gate says so. Reuse still-valid coverage with a recorded rationale. Diagnose
 repeated failures and change approach; no repair count requires user escalation.
 
 Prefer one planning pass, not duplicate PRD/roadmap generation by both providers.

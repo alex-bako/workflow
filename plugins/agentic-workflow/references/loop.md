@@ -91,13 +91,15 @@ and enforced at every later stage.
 6. **QA loop.** `aw-qa` verifies a frozen snapshot against the baselines below.
    Findings go to the builder; QA rechecks what the repair touched. Repeat until QA
    reports no finding. QA never edits source.
-7. **Review loop.** `aw-router` writes the review packet. A Claude `aw-refuter` and
-   a Codex refuter review the same snapshot from the same packet, in parallel,
-   every round. The coordinator adjudicates under the [review protocol](review.md)
+7. **Review loop.** `aw-router` writes the review packet. In round 1 a Claude
+   `aw-refuter` and a Codex refuter review the same snapshot from the same packet, in
+   parallel; a low-risk bullet needs one. Later [rounds](review.md#review-rounds) have
+   one reviewer. The coordinator adjudicates under the [review protocol](review.md)
    and appends the round to the review ledger. Then `aw-arbiter` runs the
    [review gate](review.md#review-ledger-and-gate) over every round so far. Only
-   the findings its `repair` verdict lists return to the builder, then QA for the
-   affected baselines, then one rereview from a delta packet. `stop` ends the loop;
+   the findings its `repair` verdict lists return to the builder, as one combined
+   repair, then QA for the affected baselines, then, when the verdict sets `rereview`,
+   one rereview from a delta packet. `stop` ends the loop;
    nitpicks are answered in the ledger, never repaired. `replan` and `ask` are
    handled as the gate defines. An unavailable reviewer is incomplete coverage,
    never a pass.
@@ -108,9 +110,9 @@ and enforced at every later stage.
    Steward `sync`: in review. See [several repositories](#several-repositories)
    when the bullet lands in more than one.
 9. **PR review loop.** Follow the delivery policy for incoming remote reviews. Each
-   remote round is adjudicated into the same ledger and passes the same gate;
-   repairs fold into the bullet commit and pass QA and a delta rereview before the
-   next push. The gate and the project's stopping rule decide when remote rounds end.
+   remote round is adjudicated into the same ledger, continues its round count and
+   passes the same gate; repairs fold into the bullet commit and pass QA, and a delta
+   rereview when the verdict sets one, before the next push. The gate and the project's stopping rule decide when remote rounds end.
 10. **Merge.** See below. Steward `sync`: merged; the card when its last bullet
     merged.
 11. **Continue.** Update Progress, report the [found work](#found-work) of this
@@ -170,7 +172,8 @@ does not name is outside the fence.
 Always, on the frozen snapshot, with evidence for each:
 
 1. **Project checks.** The repository's own gates: tests, lint, type-check, format
-   and project guard scripts, as named by the plan and project instructions.
+   and project guard scripts, as named by the plan and project instructions. Heavy
+   suites run once, on the final snapshot ([checks and waiting](workflow.md#checks-and-waiting)).
 2. **Acceptance and plan.** Every acceptance line and every plan step demonstrated
    by a command, test or observation. New behavior has a test that fails without
    the change: the builder's red evidence names it (QA reruns it green itself),
@@ -186,7 +189,7 @@ have stable IDs, the baseline they break, location, expected and actual.
 
 Reviews are slow when reviewers choose their own context. The packet chooses it.
 `aw-router` reads the frozen diff and the plan and writes one file, at most 150
-lines, that both reviewers receive instead of the conversation, the whole plan or
+lines, that the reviewers receive instead of the conversation, the whole plan or
 the whole branch.
 
 - **Identity:** bullet id, worktree, base and head (the bullet's own base, not the
@@ -219,7 +222,8 @@ Merge the bullet's pull request only when all hold on the latest published head:
 
 - the tracker policy sets `merge.allowed`;
 - every acceptance line of the bullet is demonstrated and QA is clean;
-- both local reviewers completed with no actionable finding left;
+- every reviewer the [rounds](review.md#review-rounds) required completed, no actionable
+  finding is open, and each repair made without a rereview has its proof;
 - every expected remote review completed and the project's stopping rule holds;
 - required checks passed;
 - no open question is pending for this bullet;

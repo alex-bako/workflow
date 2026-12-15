@@ -18,6 +18,7 @@ verdict JSON, exactly this shape:
   "after_round": 0,
   "verdict": "stop | repair | replan | ask",
   "repair": ["finding id"],
+  "rereview": "true | false",
   "reclassified": [{"id": "finding id", "from": "class", "to": "class", "reason": "why"}],
   "repeats": [{"id": "finding id", "of": "earlier finding id"}],
   "found_work": ["finding id"],

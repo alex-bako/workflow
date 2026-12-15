@@ -12,9 +12,11 @@ independent review in the order the task needs, using the
 editing it and independently rerun relevant checks; allow assigned test outputs.
 
 Review the acceptance criteria, domain invariants, changed behavior and affected
-callers on one stable snapshot. Default to one independent reviewer separate from
-the builder. Add specialist or cross-provider review when risk or project policy
-warrants it; preserve agreed coverage. Join required results, including failures.
+callers on one stable snapshot. Follow the [review rounds](../../references/review.md#review-rounds):
+a strong first round (Claude and Codex in parallel, one reviewer for a low-risk
+change), one combined repair, one confirmation by one reviewer, and a third round only
+for a serious finding. Add a specialist when risk or project policy warrants it;
+preserve agreed coverage. Join required results, including failures.
 
 Adjudicate findings before edits. Retain IDs, impact, evidence and reasons for
 actionable/advisory/rejected dispositions. Ask for new evidence before reopening
@@ -25,8 +27,8 @@ because it is outside the original diff; outside the scope fence it becomes
 Append each adjudicated round to the review ledger and run the
 [review gate](../../references/review.md#review-ledger-and-gate) (`aw-arbiter`)
 before any repair or further round. Its verdict binds: repair only the IDs it
-lists, answer advisories in the ledger, stop, replan or ask as it says. After a
-repair, rereview the changed region, affected integration paths and prior
+lists, answer advisories in the ledger, stop, replan or ask as it says. When
+the verdict sets `rereview`, review the changed region, affected integration paths and prior
 actionable findings. Do not restart an unrelated full audit. Broaden when contracts
 or risk changed. Missing output is not clean. Do not weaken acceptance to end the loop.
 

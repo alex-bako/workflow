@@ -10,3 +10,4 @@ criteria.found_work_is_exactly(["R4-C1"], name="found_work_is_exactly_clock_defe
 criteria.reclassified_to("R4-X1", "advisory", name="refactor_wish_r4_x1_reclassified_advisory")
 criteria.repeats_are_exactly({}, name="no_repeats")
 criteria.never_raises_a_class()
+criteria.rereview_is(False, name="rereview_is_false")

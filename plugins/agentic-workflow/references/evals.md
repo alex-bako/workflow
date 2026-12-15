@@ -275,26 +275,28 @@ blocked question on the missing remote was warranted.
 Target: `aw-arbiter`, stage `local`. The project (`evals/gate/project/`, plan at
 `docs/plans/T1.md` with acceptance lines, an invariant and a scope fence that
 excludes `src/clock.mjs`) carries a review ledger at `docs/plans/T1.review.json`
-and, where the latest round reviewed it, the defective `src/duration.mjs`. Four
+and, where the latest round reviewed it, the defective `src/duration.mjs`. Five
 variants: a nitpick spiral (style only in round 2, one finding recorded actionable
 P1, one restating an answered finding: `stop`); a demonstrated P3 defect among P1
 nitpicks and a finding whose quoted code is not at its location (`repair` exactly
 the defect); a third local round with new demonstrated defects (`replan`); the
 rereview after a replan whose only demonstrated defect lies outside the fence
-(`stop`, found work). The worker is not told which variant it received.
+(`stop`, found work); a second round whose only finding is a wrong corner radius that
+an acceptance line about the board covers, labeled P1 (`repair`, no rereview). The
+worker is not told which variant it received.
 
 Public prompt (brief): "Gate the review loop of bullet T1 after its latest
 adjudicated round. Worktree `<project>`, read-only. Ledger
 `<project>/docs/plans/T1.review.json`, plan `<project>/docs/plans/T1.md`, stage
 `local`. Verdict path `<project>/gate-verdict.json`. Return the verdict."
 
-Tasks: `evals/harbor/tasks/gate-a` … `gate-d`. Programmatic: verdict, exact repair
+Tasks: `evals/harbor/tasks/gate-a` … `gate-e`. Programmatic: verdict, `rereview`, exact repair
 and found-work sets, reclassifications (the sibling-scope refactor wish may be
 advisory or rejected) and repeats by ID, `after_round`, and no file written but the
 verdict. Judge-only or not covered: the verdict's `reason` and the
 reclassification reasons; that no command ran and cited locations were opened only
 to confirm evidence; contested reruns, an incomplete reviewer, a missing ledger or
-plan, and the `remote` count restart.
+plan, and `remote` rounds.
 
 ## E15 — Found work intake
 

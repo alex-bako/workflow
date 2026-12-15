@@ -61,15 +61,34 @@ approach.
 Before delegation read [focused delegation](subagents.md). Native workers are the
 normal path; handle small work directly. Keep one owner per edited file and one
 coordinator for progress notes. Reviewers inspect a stable snapshot independently
-from its builder. One independent reviewer is the default; add perspectives for
-actual risk or project policy. Preserve already agreed requirements. Do not
+from its builder. [Review rounds](review.md#review-rounds) sets how many reviewers and
+rounds a change gets; add perspectives for actual risk or project policy. Preserve already agreed requirements. Do not
 impersonate an unavailable reviewer or claim unperformed checks.
 
-Scripts and graphs remain optional compatibility utilities. Read [runtime.md](runtime.md)
-only for existing runs or when structured tracking is explicitly desired. Old state
-files can instead be read directly and carried into the progress note: preserve
-findings, scope, evidence and pending operations, mark the note as the current
-handoff, and leave original records intact. Do not maintain competing state stores.
+A state file left by the removed graph helper is read directly: carry its findings,
+scope, evidence and pending operations into the progress note, mark the note as the
+current handoff, and leave the original intact. Do not maintain competing state stores.
+
+## Checks and waiting
+
+Full suites, browser suites and production builds are **heavy**: several at once make
+every session on the machine slower. Everything else is targeted.
+
+- While building, repairing and reviewing, run only the targeted checks of the changed
+  behavior, plus lint and types for the affected package. Run the heavy checks the
+  plan requires once, on the final snapshot before it is committed or pushed. When one
+  fails, fix it with targeted checks, then run that suite once more.
+- One heavy run at a time across all sessions and agents. Start each through the same
+  lock, which waits its turn and is released when the run ends:
+  `lockf -k /tmp/agentic-workflow-heavy.lock <command>` on macOS,
+  `flock -o /tmp/agentic-workflow-heavy.lock <command>` on Linux. Wrap the outermost
+  command once, never a command inside it, and never a dev server or watcher. Neither
+  tool available: the coordinator runs heavy checks one by one.
+- Start a heavy run in the background and do other work; the host reports when it
+  ends. Without such reports, wait on the command itself. Never wait in a `sleep` loop,
+  and never wait for the machine's load to drop: the lock is the queue.
+- Waiting on something outside the machine (CI, a remote review) follows
+  [delivery policy](delivery.md#publication-and-review).
 
 ## Memory and resumption
 
@@ -86,7 +105,8 @@ claim persistence without verification.
 ## Completion
 
 Finish only when acceptance, required checks and independent review cover the
-final code, with no unresolved actionable findings. A timeout, missing tool or
+final code, with no unresolved actionable findings. A minor repair the review gate
+released without a rereview is covered by its own proof. A timeout, missing tool or
 incomplete reviewer output is not success. Keep finding IDs and adjudication reasons;
 reopen rejected findings only with new evidence. Changed code invalidates affected
 coverage. For UI changes use [browser/design QA](review.md#browser-and-design-qa).

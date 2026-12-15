@@ -48,7 +48,7 @@ def check(root=ROOT, tag=None, after=None):
         if entry.get("name") != NAME or entry.get("source") != source or "version" in entry:
             raise ValueError(f"Marketplace must reference the bundled plugin without duplicating version: {path}")
     for file in ("skills/aw-setup/SKILL.md", "skills/aw-feature/SKILL.md",
-                 "scripts/setup_agents.py", "graphs/development.json", "graphs/planning.json",
+                 "scripts/setup_agents.py",
                  "skills/aw-eval/SKILL.md", "references/evals.md",
                  "evals/website/design.md", "evals/website/candidate.html",
                  "evals/website/control.html", "skills/aw-next/SKILL.md",
@@ -63,8 +63,8 @@ def check(root=ROOT, tag=None, after=None):
                  "evals/router/plan.md", "evals/router/change-a.patch",
                  "evals/harbor/README.md", "evals/harbor/prepare.py",
                  "evals/gate/project/docs/plans/T1.md", "evals/harbor/lib/gate_rules.py",
-                 *(f"evals/gate/{v}/docs/plans/T1.review.json" for v in "abcd"),
-                 *(f"evals/harbor/tasks/gate-{v}/task.toml" for v in "abcd"),
+                 *(f"evals/gate/{v}/docs/plans/T1.review.json" for v in "abcde"),
+                 *(f"evals/harbor/tasks/gate-{v}/task.toml" for v in "abcde"),
                  *(f"evals/tracker/intake/{f}" for f in (
                      "report.md", "report-vague.md", "storage-runs.log", "found-9.json")),
                  *(f"evals/harbor/tasks/steward-intake-{v}/task.toml" for v in "abc"),

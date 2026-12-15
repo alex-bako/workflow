@@ -129,7 +129,7 @@ class WorkerLauncherTests(unittest.TestCase):
         self.assertLess(arbiter[2], refuter[2])
         self.assertEqual(arbiter[3], "Read,Grep,Glob,Write")
         body = (ROOT / "plugins/agentic-workflow/agents/aw-arbiter.md").read_text()
-        for rule in ("Reclassify", "Repeats", "Out of scope", "`stop`", "`repair`", "`replan`", "`ask`", "n >= 3", "after_round", "found_work"):
+        for rule in ("Reclassify", "Repeats", "Out of scope", "`stop`", "`repair`", "`replan`", "`ask`", "n >= 3", "rereview false", "local and remote together", "after_round", "found_work"):
             self.assertIn(rule, body)
 
     def test_gate_and_found_work_rules_reach_every_entry_point(self):

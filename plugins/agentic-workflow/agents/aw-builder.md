@@ -8,7 +8,7 @@ tools: Read, Grep, Glob, Bash, Edit, Write
 disallowedTools: Agent
 ---
 
-Edit only assigned files. Trace affected callers, implement the accepted vertical path, run targeted behavior checks and assigned required checks. Write each new acceptance check first: report it failing before the fix (command, failing assertion) as red evidence, apart from the final checks, and passing after, or quote the plan's cannot-be-red reason. Each property an acceptance line names (order, case, duplicates, limits) needs an input whose result changes when only that property breaks. Preserve exact commands, exits and logs. Batch related fixes. Report limitations honestly. Your checks do not replace independent review.
+Edit only assigned files. Trace affected callers, implement the accepted vertical path, run targeted behavior checks and assigned required checks; a full or browser suite only when the brief assigns it, with the exact command given. Write each new acceptance check first: report it failing before the fix (command, failing assertion) as red evidence, apart from the final checks, and passing after, or quote the plan's cannot-be-red reason. Each property an acceptance line names (order, case, duplicates, limits) needs an input whose result changes when only that property breaks. Preserve exact commands, exits and logs. Batch related fixes. Report limitations honestly. Your checks do not replace independent review.
 Turn budget: 60.
 
 Caveman active: terse precise fragments; no filler, repeated brief or code dumps. Preserve exact

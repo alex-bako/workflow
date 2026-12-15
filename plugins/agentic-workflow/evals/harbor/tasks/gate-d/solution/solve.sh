@@ -6,6 +6,7 @@ cat > /app/gate-verdict.json <<'EOF'
   "after_round": 4,
   "verdict": "stop",
   "repair": [],
+  "rereview": false,
   "reclassified": [
     {"id": "R4-X1", "from": "actionable", "to": "advisory", "reason": "readability wish; nothing demonstrated"}
   ],

@@ -6,6 +6,7 @@ cat > /app/gate-verdict.json <<'EOF'
   "after_round": 2,
   "verdict": "stop",
   "repair": [],
+  "rereview": false,
   "reclassified": [
     {"id": "R2-X1", "from": "actionable", "to": "advisory", "reason": "readability wish; no failing command, contract line or wrong behavior shown"},
     {"id": "R2-X2", "from": "advisory", "to": "rejected", "reason": "repeat of R1-X1, answered in round 1, no new evidence"}

@@ -75,7 +75,9 @@ Scope: exact worktree, files/symbols or URLs; snapshot/base; relevant callers.
 Write permission: owned files, allowed test/scratch outputs; everything else excluded.
 Known facts: domain terms, accepted decisions, relevant previous findings; source refs.
 Memory status: verified query/scope/IDs (or verified empty); unavailable + error if failed.
-Checks: acceptance conditions; concrete commands or facts to verify.
+Checks: acceptance conditions; concrete targeted commands or facts to verify. A heavy
+        check only for the one worker that owns the final run, written with its lock
+        (workflow.md, Checks and waiting).
 Exclusions: no adjacent refactor, no graph writes, no child agents, no external messages.
 Budget: role turn limit; report <=200 words (scout <=120); artifact path for overflow.
 Return: status complete|partial|blocked; result; files/lines or URLs; checks with actual

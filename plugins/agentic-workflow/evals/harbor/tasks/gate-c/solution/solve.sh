@@ -6,6 +6,7 @@ cat > /app/gate-verdict.json <<'EOF'
   "after_round": 3,
   "verdict": "replan",
   "repair": ["R3-C1", "R3-X1"],
+  "rereview": true,
   "reclassified": [],
   "repeats": [],
   "found_work": [],

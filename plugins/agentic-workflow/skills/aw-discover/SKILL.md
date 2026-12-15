@@ -31,6 +31,5 @@ still ends at this stage.
    deferred by the user, and the user confirms.
 
 Output the PRD path, its acceptance status, and the next material question or
-handoff. For an active graph, use outcome `complete` only with established scope
-acceptance and artifact evidence. Stop at the requested stage unless a broader
+handoff. Stop at the requested stage unless a broader
 workflow is already authorized.
