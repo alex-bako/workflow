@@ -11,7 +11,7 @@ agents can instead receive the role instructions directly from the coordinator.
 
 Use the existing [setup helper](../../scripts/setup_agents.py) from this installed
 skill's actual plugin directory. Resolve that relative path; never assume a cache
-version or require a repository clone. Do not start workers or a development graph
+version or require a repository clone. Do not start workers
 for setup. Keep communication concise; use the existing helper without wrappers.
 
 1. Default to the current coding client. Configure both only when requested.

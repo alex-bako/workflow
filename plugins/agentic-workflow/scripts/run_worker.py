@@ -15,16 +15,16 @@ import sys
 import tempfile
 
 ROLES = {  # role: (tier, effort, turns, tools); models.json maps tiers to models
-    "aw-scout": ("light", "low", 8, "Read,Grep,Glob,Write"),
-    "aw-researcher": ("standard", "medium", 12, "Read,Grep,Glob,WebFetch,WebSearch,Write"),
-    "aw-builder": ("standard", "medium", 24, "Read,Grep,Glob,Bash,Edit,Write"),
-    "aw-refuter": ("deep", "high", 16, "Read,Grep,Glob,Bash,Write"),
-    "aw-debugger": ("deep", "high", 16, "Read,Grep,Glob,Bash,Write"),
-    "aw-product-owner": ("standard", "medium", 12, "Read,Grep,Glob,Bash,Write"),
-    "aw-qa": ("standard", "medium", 20, "Read,Grep,Glob,Bash,Write"),
-    "aw-router": ("standard", "medium", 10, "Read,Grep,Glob,Bash,Write"),
-    "aw-arbiter": ("deep", "high", 8, "Read,Grep,Glob,Write"),
-    "aw-planner": ("planner", "high", 20, "Read,Grep,Glob,Bash,Write"),
+    "aw-scout": ("light", "low", 12, "Read,Grep,Glob,Write"),
+    "aw-researcher": ("standard", "medium", 25, "Read,Grep,Glob,WebFetch,WebSearch,Write"),
+    "aw-builder": ("standard", "medium", 60, "Read,Grep,Glob,Bash,Edit,Write"),
+    "aw-refuter": ("deep", "high", 30, "Read,Grep,Glob,Bash,Write"),
+    "aw-debugger": ("deep", "high", 30, "Read,Grep,Glob,Bash,Write"),
+    "aw-product-owner": ("standard", "medium", 15, "Read,Grep,Glob,Bash,Write"),
+    "aw-qa": ("standard", "medium", 40, "Read,Grep,Glob,Bash,Write"),
+    "aw-router": ("standard", "medium", 20, "Read,Grep,Glob,Bash,Write"),
+    "aw-arbiter": ("deep", "high", 12, "Read,Grep,Glob,Write"),
+    "aw-planner": ("planner", "high", 40, "Read,Grep,Glob,Bash,Write"),
 }
 AGENTS = Path(__file__).resolve().parents[1] / "agents"
 MODELS = Path(__file__).resolve().parents[1] / "models.json"

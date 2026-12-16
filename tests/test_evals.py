@@ -63,6 +63,24 @@ class HarborTests(unittest.TestCase):
                  mock.patch.object(build, "_changed", return_value={"src/items.mjs"}):
                 self.assertTrue(build.report_matches_reality(ws))
 
+    def test_compare_counts_harness_errors_apart_and_sums_steps(self):
+        compare = load("compare", HARBOR / "compare.py")
+        usage = lambda cost: {"n_input_tokens": 1000, "n_output_tokens": 100, "cost_usd": cost}
+        trials = {"a__1": {"task_name": "a", "agent_result": usage(0.5), "verifier_result": {"rewards": {"reward": 1.0}}},
+                  "a__2": {"task_name": "a", "agent_result": usage(9.0), "verifier_result": None},
+                  "r__1": {"task_name": "r", "step_results": [{"agent_result": usage(0.1)}, {"agent_result": usage(0.2)}],
+                           "verifier_result": {"rewards": {"reward": 0.0}}}}
+        with tempfile.TemporaryDirectory() as tmp:
+            for name, data in trials.items():
+                (Path(tmp) / name / "agent").mkdir(parents=True)
+                (Path(tmp) / name / "result.json").write_text(json.dumps(data))
+                (Path(tmp) / name / "agent/claude-code.txt").write_text('noise\n{"type": "result", "num_turns": 4}\n')
+            job = compare.read_job(tmp)
+        a, r = compare.summary(job["a"]), compare.summary(job["r"])
+        self.assertEqual((a["n"], a["errors"], a["pass"], a["cost"], a["turns"]), (1, 1, 1.0, 0.5, 4))
+        self.assertEqual((r["pass"], r["input"]), (0.0, 2000))
+        self.assertAlmostEqual(r["cost"], 0.3)
+
 
 class DocTests(unittest.TestCase):
     def test_aw_eval_names_every_harbor_case(self):
@@ -125,6 +143,47 @@ class DocTests(unittest.TestCase):
                      "the vendor the planner did not use", "persisted data or migrations, auth or security",
                      "record the skip in Progress"):
             self.assertIn(rule, loop)
+
+    def test_planning_with_the_user_ends_in_one_fresh_eyes_check(self):
+        for rel in ("agents/aw-refuter.md", "codex-agents/aw-refuter.toml"):
+            with self.subTest(rel):
+                for rule in ("in your own words what it delivers", "list every decision you would have to guess",
+                             "arrives late, fails, repeats or races another tab or device"):
+                    self.assertIn(rule, flat(rel))
+        grilling = flat("references/grilling.md")
+        for rule in ("Never a summary of the conversation", "One check, one correction", '"We discussed it" is not evidence'):
+            self.assertIn(rule, grilling)
+        for rel in ("skills/aw-plan/SKILL.md", "skills/aw-discover/SKILL.md"):
+            with self.subTest(rel):
+                self.assertIn("grilling.md#fresh-eyes-check", flat(rel))
+        self.assertIn("parks its card", flat("skills/aw-resume/SKILL.md"))
+
+    def test_review_is_bounded_and_heavy_checks_take_turns(self):
+        review = flat("references/review.md")
+        for rule in ("they do not restart it", "one reviewer for a low-risk change", "purely visual difference is minor",
+                     "a test that fails before the fix"):
+            self.assertIn(rule, review)
+        for rel in ("references/loop.md", "skills/aw-next/SKILL.md", "skills/aw-review/SKILL.md", "references/delivery.md"):
+            with self.subTest(rel):
+                self.assertIn("`rereview`", flat(rel))
+                self.assertNotRegex(flat(rel), r"parallel, every round|Review loop, every round")
+        waiting = flat("references/workflow.md")
+        for rule in ("lockf -k /tmp/agentic-workflow-heavy.lock", "flock -o /tmp/agentic-workflow-heavy.lock", "Never wait in a `sleep` loop"):
+            self.assertIn(rule, waiting)
+        for rel in ("skills/aw-resume/SKILL.md", "skills/aw-execute/SKILL.md"):
+            self.assertIn("workflow.md#checks-and-waiting", flat(rel))
+        self.assertIn("**Read first**", flat("skills/aw-plan/SKILL.md"))
+
+    def test_every_relative_link_resolves(self):
+        slug = lambda h: re.sub(r"[^\w\- ]", "", h.strip().lower()).replace(" ", "-")  # noqa: E731
+        for path in [ROOT / "README.md", *(PLUGIN / "references").glob("*.md"), *(PLUGIN / "skills").glob("*/SKILL.md")]:
+            for target in re.findall(r"\]\((?!https?:|mailto:)([^)\s]+)\)", path.read_text()):
+                with self.subTest(path=path.relative_to(ROOT), target=target):
+                    rel, _, anchor = target.partition("#")
+                    dest = (path.parent / rel).resolve() if rel else path
+                    self.assertTrue(dest.exists())
+                    if anchor:
+                        self.assertIn(anchor, {slug(h) for h in re.findall(r"(?m)^#+ (.+)$", dest.read_text())})
 
     def test_claude_profile_frontmatter_quotes_values_with_a_colon(self):
         for path in sorted((PLUGIN / "agents").glob("*.md")):

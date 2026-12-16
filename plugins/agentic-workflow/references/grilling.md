@@ -48,6 +48,10 @@ coordinator's call, recorded with its reason.
 
 ## Moves
 
+- A new idea starts open, before any options: what problem, how it is handled today
+  and why that fails, how success will show. Options come once the problem is clear.
+- Stress-test before agreeing. Lead with the strongest objection or the simpler
+  alternative, not building it included; agree on evidence, not to be agreeable.
 - A term that conflicts with the domain document: say so at once. A fuzzy or
   overloaded word: propose one canonical term.
 - Invent a concrete edge case that forces a boundary: two concepts, a failure, a
@@ -77,6 +81,32 @@ instructions, else `docs/adr/NNNN-slug.md` with the next free number): a title a
 one to three sentences of context, decision and reason. Records are written only
 with the user present; a loop coordinator proposes one in its report instead. The
 domain document keeps terms and rules, not decision logs.
+
+## Fresh-eyes check
+
+You and the user know things the documents do not say; whoever builds from them has
+only the documents. So a reviewer that saw none of the conversation reads them before
+the user accepts. `aw-plan ahead` always runs it, because those cards are delivered
+without the user; elsewhere offer it for risky work, and the user may skip it.
+Inspired by google/elephant-goldfish-model (Apache-2.0).
+
+1. When the frontier is empty, dispatch one `aw-refuter` with target `plan` and a fresh
+   context. The brief holds paths only: the documents, their authority, project
+   instructions, code. Never a summary of the conversation, your reasoning or what you
+   expect it to find. Without a subagent the check did not run; rereading it yourself
+   is not a substitute.
+2. Sort every result:
+   - **ask**: a decision the builder would have to guess. It joins the frontier, with
+     a recommendation, for the user's next round.
+   - **fix**: valid and already decided; correct the document.
+   - **contest**: wrong, shown by something the reviewer could read (`file:line`, a
+     recorded decision). "We discussed it" is not evidence: write it down instead.
+     A part it could not explain is never contested.
+   - **decline**: a nit, recorded in one line.
+3. Show the user the reviewer's own-words account beside the sorted list. Where the
+   user says "that is not what I meant", the document is wrong.
+4. One check, one correction: verify the corrected lines yourself. A second reviewer
+   only when the user asks.
 
 ## Done
 

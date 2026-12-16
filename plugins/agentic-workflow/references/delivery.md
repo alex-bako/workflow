@@ -28,8 +28,7 @@ the required scoped local rereviews and checks before push.
 Committing/amending changes the recorded revision even when source content is
 identical. Record old/new SHA and compare actual contents, modes, renames and
 submodules. Update the progress note and re-establish current review and test
-evidence. Only users retaining the optional graph need its `recover` command.
-Carry coverage forward only with an inspected, recorded reason
+evidence. Carry coverage forward only with an inspected, recorded reason
 that its inputs are unchanged; rerun affected checks/reviews when they changed.
 Never relabel a stale fingerprint without this assessment. Commit before final
 verification when using provisional commits to avoid unnecessary recovery.
@@ -49,8 +48,6 @@ merge exception is a project tracker policy with `merge.allowed`, under
 Record the authorized delivery boundary in the plan/progress note. Local-only work
 ends after local acceptance. For PR delivery, publish/reuse the PR, save its URL and
 head, and continue through required remote reviews. Never recreate an existing PR.
-The optional graph helper uses `ready` and `pr_review` for these states; its commands
-are not required to publish or track feedback.
 
 Before publishing, determine expected remote reviewers/bots and required check
 names from project policy, PR requests and actual configured workflows. Include
@@ -80,7 +77,7 @@ While awaiting remote review:
    `remote`) and run its gate; retain reasons for advisory/rejected ones. Do not
    post replies or resolve remote threads unless that communication is authorized.
 4. Repair only the IDs a gate `repair` or `replan` verdict lists, recheck affected
-   behavior and independent coverage. Amend/fold into the original bullet, update
+   behavior, and rereview only when the verdict sets `rereview`. Amend/fold into the original bullet, update
    the same PR, record its new head, and wait again for required remote
    coverage/checks on that head. Preserve the finding ledger and evidence. Broaden
    local coverage for cross-bullet fixes.
@@ -90,7 +87,8 @@ While awaiting remote review:
    before recording completion. New work/head changes invalidate old coverage;
    recover and reconcile rather than overwriting the recorded SHA.
 
-Poll lightweight status in bounded waits (normally 30–60 seconds); fetch large
+Wait for CI with one background command such as `gh pr checks <number> --watch
+--interval 60`; without one, poll lightweight status every few minutes; fetch large
 outputs only when status changes. Keep the task active while reviews run. Record
 pending work when status changes, with pending IDs and next action; unchanged polls
 need no new note. Failed review retrieval is incomplete, not acceptance. Diagnose
@@ -102,18 +100,4 @@ not. A waiting task is unfinished, not a successful completion.
 
 `gh pr checks --watch` watches checks only. Use the host's GitHub connector or
 GitHub CLI/API for reviews, comments, paginated threads and the current head too.
-Prefer concise status reads; the graph helper itself never polls GitHub, pushes,
-rewrites commits or fabricates review evidence.
-
-## Optional structured runs
-
-Legacy runs embed their graph. Normally read the saved evidence into the current
-progress note, retaining the original records. If structured tracking is desired,
-do not reset an active run to obtain new edges.
-For a compatible saved graph without `ready`/`pr_review`, inspect its actual PR
-status and use `upgrade-delivery` with the current revision and delivery scope
-(see runtime.md). It preserves history, findings and counters, routing old `done`
-to `ready`. Recover unexpected working changes first, then record an existing PR
-with `published`; do not create a duplicate. Custom incompatible graphs need a
-reviewed migration preserving their semantics. Never treat an old local `done`
-as completed PR delivery. Old attempt limits are ignored by the updated helper.
+Prefer concise status reads.

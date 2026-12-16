@@ -106,6 +106,11 @@ def repair_is_exactly(workspace: Path, ids: list) -> bool:
     return len(got) == len(set(got)) and set(got) == {i.upper() for i in ids}
 
 
+@criterion(shared=True, description="rereview is {expected}")
+def rereview_is(workspace: Path, expected: bool) -> bool:
+    return str(_verdict(workspace).get("rereview")).strip().lower() == str(expected).lower()
+
+
 @criterion(shared=True, description="found_work lists exactly {ids}")
 def found_work_is_exactly(workspace: Path, ids: list) -> bool:
     got = _ids(workspace, "found_work")

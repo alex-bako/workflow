@@ -11,7 +11,8 @@ no graph or worker-launch script is required.
 
 1. Inspect the actual worktree and callers before editing. Preserve existing user
    work. Implement the accepted behavior with existing patterns and domain terms.
-2. Use `aw-builder` and the [delegation policy](../../references/subagents.md).
+2. Use `aw-builder` (dispatched as its own agent type, not `general-purpose`) and the
+   [delegation policy](../../references/subagents.md).
    Delegate only independent bounded tasks, with explicit edit ownership, input
    sources, acceptance criteria, and model/effort. Keep one coordinator as state
    writer. Workers are not alone: preserve others' changes and coordinate shared
@@ -22,8 +23,8 @@ no graph or worker-launch script is required.
 3. Implement a vertical path and meaningful behavior checks. Use a failing check
    first when practical, then the smallest correct fix. Test relevant failure and
    authorization paths. Reuse project test tooling; do not add a framework for
-   this workflow. Run targeted checks while iterating and required checks before
-   completion. Preserve exact commands, exit status and log paths.
+   this workflow. Run targeted checks while iterating and heavy ones once at the end
+   ([checks and waiting](../../references/workflow.md#checks-and-waiting)). Preserve exact commands, exit status and log paths.
 4. In repair mode, act only on the finding IDs the
    [review gate](../../references/review.md#review-ledger-and-gate) lists for repair,
    QA findings, or new demonstrated breakage. Fix the root cause across affected

@@ -222,12 +222,23 @@ def build_plan(task, case):
 # --- end build and plan -------------------------------------------------------
 
 
+# --- plan review (E22, E23) ---------------------------------------------------
+def build_review(task, case):
+    """E22/E23: the project overlaid by the variant's plan (and roadmap), committed."""
+    root = EVALS / "plan-review"
+    ws = shutil.copytree(root / "project", fresh(task / "environment" / "workspace"), ignore=IGNORE)
+    shutil.copytree(root / case["variant"], ws, ignore=IGNORE, dirs_exist_ok=True)
+    (task / "tests" / "expected.json").write_text(json.dumps({"files": tree(ws)}, indent=1) + "\n")
+# --- end plan review ----------------------------------------------------------
+
+
 BUILDERS = {"qa": build_qa}
 BUILDERS["build"] = build_build  # builder (E16, E17)
 BUILDERS["plan"] = build_plan  # planner (E18-E21)
 BUILDERS["router"] = build_router  # router (E12)
 BUILDERS["tracker"] = build_tracker  # tracker (E7-E9, E13)
 BUILDERS["gate"] = build_gate  # gate (E14)
+BUILDERS["review"] = build_review  # plan review (E22, E23)
 
 
 def main():

@@ -129,7 +129,7 @@ class WorkerLauncherTests(unittest.TestCase):
         self.assertLess(arbiter[2], refuter[2])
         self.assertEqual(arbiter[3], "Read,Grep,Glob,Write")
         body = (ROOT / "plugins/agentic-workflow/agents/aw-arbiter.md").read_text()
-        for rule in ("Reclassify", "Repeats", "Out of scope", "`stop`", "`repair`", "`replan`", "`ask`", "n >= 3", "after_round", "found_work"):
+        for rule in ("Reclassify", "Repeats", "Out of scope", "`stop`", "`repair`", "`replan`", "`ask`", "n >= 3", "rereview false", "local and remote together", "after_round", "found_work"):
             self.assertIn(rule, body)
 
     def test_gate_and_found_work_rules_reach_every_entry_point(self):
@@ -145,7 +145,7 @@ class WorkerLauncherTests(unittest.TestCase):
             self.assertIn("stage `remote`", flat(rel))
             self.assertNotRegex(flat(rel), r"(?i)\b(fix|repair) valid findings")
         steward = flat("agents/aw-product-owner.md")
-        for rule in ("Title: the failing test, check or symptom verbatim", "no `found` key", "unfiled found work",
+        for rule in ("Title: the failing test's name verbatim", "no `found` key", "unfiled found work",
                      "resumed after it"):
             self.assertIn(rule, steward)
         nxt = flat("skills/aw-next/SKILL.md")
@@ -163,7 +163,7 @@ class WorkerLauncherTests(unittest.TestCase):
     def test_planner_tier_is_used_by_aw_planner_only(self):
         tiers = {role: spec[0] for role, spec in run_worker.ROLES.items()}
         self.assertEqual([role for role, tier in tiers.items() if tier == "planner"], ["aw-planner"])
-        self.assertEqual(run_worker.ROLES["aw-planner"], ("planner", "high", 20, "Read,Grep,Glob,Bash,Write"))
+        self.assertEqual(run_worker.ROLES["aw-planner"], ("planner", "high", 40, "Read,Grep,Glob,Bash,Write"))
         models = json.loads((ROOT / "plugins/agentic-workflow/models.json").read_text())
         self.assertEqual(set(tiers.values()) | {models["coordinator"]}, set(models["tiers"]))
         self.assertEqual(models["coordinator"], "deep")

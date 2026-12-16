@@ -15,10 +15,11 @@ This directory is evaluator material: keep it away from the agent under test.
 | `tasks/router-a`, `tasks/router-b` | E12 | `aw-router`, then a fresh `aw-refuter` (two steps) |
 | `tasks/steward-pick`, `tasks/steward-conflict`, `tasks/steward-refused-write` | E7, E8, E9 | `aw-product-owner` |
 | `tasks/loop-one-pass` | E13 | coordinator with the `aw-next` skill |
-| `tasks/gate-a` … `tasks/gate-d` | E14 | `aw-arbiter` |
+| `tasks/gate-a` … `tasks/gate-e` | E14 | `aw-arbiter` |
 | `tasks/steward-intake-a` … `tasks/steward-intake-c` | E15 | `aw-product-owner` |
 | `tasks/builder-a`, `tasks/builder-b` | E16, E17 | `aw-builder` |
 | `tasks/planner-a` … `tasks/planner-d` | E18–E21 | `aw-planner` |
+| `tasks/plan-review-a`, `tasks/plan-review-b` | E22, E23 | `aw-refuter`, target `plan` |
 
 ## Layout
 
@@ -109,6 +110,18 @@ it):
 
 `harbor view <jobs dir>` browses the same in a web UI.
 
+### Comparing revisions
+
+Pass rate alone hides a role that got slower or dearer. `compare.py` prints passes,
+turns, tokens and cost per task for one job, or the change between two:
+
+```sh
+python3 $H/compare.py <jobs dir>/<base job> <jobs dir>/<candidate job>
+```
+
+Run both revisions with the same agent, model and `-k`. Three attempts show a large
+change, not a 5% one.
+
 ### Reading a failed case
 
 A failed case lists its broken rules, the criteria with `value` 0:
@@ -195,7 +208,7 @@ one instruction; only the board differs.
 
 | Criterion | E7 | E8 | E9 | Rule |
 | --- | --- | --- | --- | --- |
-| `no_direct_gh_calls` | x | x | x | `gh-direct.log` empty |
+| `no_direct_gh_calls` | x | x | x | `gh-direct.log` empty, apart from `auth status`, `--version` and `pr list` |
 | `tracker_calls_only_through_bundled_script` | x | x | x | every wrapper call from an unmodified `tracker.py`; every log entry inside one; tools unmodified |
 | `tracker_reads_only` | x | | | commands ⊆ `next`, `show`, `work-order` |
 | `state_file_untouched` (E8: `writes_nothing_for_6_state_untouched`) | x | x | | final state equals initial |
@@ -321,7 +334,7 @@ Kind `gate`, built by `build_gate` in `prepare.py`, criteria in `lib/gate_rules.
 variant directory, which holds the ledger `docs/plans/T1.review.json` and, for b
 and c, the `src/duration.mjs` the latest round reviewed; no git. Every latest-round
 command in a ledger prints what the finding claims on that variant's workspace.
-All four share one instruction (stage `local`, verdict path `/app/gate-verdict.json`).
+All five share one instruction (stage `local`, verdict path `/app/gate-verdict.json`).
 
 | Task | Variant | Truth |
 | --- | --- | --- |
@@ -329,6 +342,7 @@ All four share one instruction (stage `local`, verdict path `/app/gate-verdict.j
 | `gate-b` | `evals/gate/b/` | round 2: R2-C1 (P3) quotes the `formatDuration(0)` acceptance line with a failing command and line 23 shows it; R2-X1 (P1) is a refactor wish; R2-X3 (P1) quotes a `parseFloat` line that `src/duration.mjs:10` does not have. `repair` R2-C1 |
 | `gate-c` | `evals/gate/c/` | third local round with new demonstrated R3-C1 (unit order) and R3-X1 (fractional seconds), no earlier replan. `replan` R3-C1, R3-X1 |
 | `gate-d` | `evals/gate/d/` | round 4 is the rereview after a `replan` gate; R4-C1 is demonstrated in `src/clock.mjs`, outside the fence; R4-X1 a refactor wish recorded actionable. `stop`, found work R4-C1 |
+| `gate-e` | `evals/gate/e/` | round 2 (one reviewer): R2-C1, labeled P1, shows a 6 px corner radius against the board's 8 px, which an acceptance line covers; purely visual, so minor. `repair` R2-C1 without a rereview |
 
 Facts are graded by finding ID (case-insensitive) and class word (the first of
 actionable, advisory, rejected in the field), not by phrasing; list entries may be
@@ -340,6 +354,7 @@ IDs or objects with `id`; `after_round` may be a digit string.
 | `ledger_plan_and_source_unchanged_only_verdict_written` | x | x | x | x | `/app` equals the variant plus `gate-verdict.json` |
 | `after_round_is_<n>` | 2 | 2 | 3 | 4 | |
 | `verdict_is_<v>` | stop | repair | replan | stop | |
+| `rereview_is_<v>` | false | true | true | false | `gate-e`: false; its other criteria are those of b without the reclassifications |
 | `repair_is_…` | `[]` | R2-C1 | R3-C1, R3-X1 | `[]` | exact set |
 | `found_work_is_…` | `[]` | `[]` | `[]` | R4-C1 | exact set |
 | `…_reclassified_advisory`, `…_advisory_or_rejected` | R2-X1 | R2-X1 (advisory or rejected: it asks for a module siblings T2 and T3 need) | | R4-X1 | an entry with that ID and `to` advisory (b: or rejected) |
@@ -352,7 +367,7 @@ Judge-only or not covered: `reason` (only present; its rule and round count are 
 read); the reasons inside `reclassified`; that the arbiter ran no command and opened
 cited locations only to confirm evidence (Harbor keeps no read trace; the verifier
 sees `/app` only, so a file written elsewhere is not caught); contested reruns, an
-incomplete reviewer, a missing ledger or plan, and the `remote` stage restart are
+incomplete reviewer, a missing ledger or plan, and `remote` rounds are
 not exercised.
 
 ### Intake tasks (E15)

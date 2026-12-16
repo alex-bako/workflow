@@ -1,7 +1,6 @@
 # Optional curated knowledge graph
 
-Read a small existing index directly. The query helper below is a convenience,
-not a skill prerequisite; do not create an index solely to use this plugin.
+Read a small existing index directly; do not create one solely to use this plugin.
 
 This is a project-owned index, not an automatically inferred source of truth.
 Use existing requirement, ADR, term and slice IDs. Nodes and edges carry provenance.
@@ -31,17 +30,9 @@ when a concrete retrieval or impact question needs them; no ontology framework.
 superseded nodes/edges are retained but excluded from normal context retrieval.
 Store an optional `commit` or timestamp where it helps detect stale provenance.
 Two bounded contexts may intentionally contain different terms with the same label;
-use distinct IDs. Source anchors are checked by the agent, not resolved by the CLI.
+use distinct IDs. Check source anchors, dangling IDs and dependency cycles when you edit it.
 
-```sh
-python3 /path/to/plugin/scripts/workflow.py context docs/workflow/knowledge.json
-python3 /path/to/plugin/scripts/workflow.py context docs/workflow/knowledge.json --seed M1.T1 --hops 2 --limit 15
-```
-
-Without `--seed` this validates structure, IDs, dangling references and dependency
-cycles. With a seed it returns a bounded accepted neighborhood, internal edges and
-a truncation flag. Distance and deterministic ID order govern selection; this is
-not semantic ranking. A missing edge does not prove absence of impact. Read source
+A missing edge does not prove absence of impact. Read source
 material and inspect callers/tests before deciding safety or completion.
 
 Use this index for questions such as “which invariant does this slice implement?”

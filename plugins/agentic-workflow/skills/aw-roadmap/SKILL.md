@@ -40,4 +40,4 @@ dependencies are visible, and all in-scope requirements are covered or explicitl
 deferred. Produce actual roadmap and milestone file links plus a recommended next
 slice. Defer code-level detail to `aw-plan`. Record document links and the next
 action in the existing progress note. Planning-only scope stops before implementation;
-continue delivery only when already authorized. No graph commands are required.
+continue delivery only when already authorized.

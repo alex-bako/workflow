@@ -5,9 +5,11 @@ description: Implement the next issue from the project's board, one tracer bulle
 
 # Deliver the next tracer bullet
 
-Read [the shared contract](../../references/workflow.md), [the delivery loop](../../references/loop.md)
-and [the tracker contract](../../references/tracker.md). They own the rules; this is
-the order of moves. One pass = one bullet. Building a sibling bullet is a defect.
+Read [the shared contract](../../references/workflow.md) and [the delivery loop](../../references/loop.md).
+They own the rules; this is the order of moves. The steward works by [the tracker
+contract](../../references/tracker.md); open only the section you need (first use, a
+refusal code), since what you read stays in your context for every later turn.
+One pass = one bullet. Building a sibling bullet is a defect.
 
 1. Locate the tracker policy: `tracker-policy.json` in the project root or the path
    the user or project instructions name. None exists: run `init` yourself ([first use](../../references/tracker.md#first-use)),
@@ -35,13 +37,14 @@ the order of moves. One pass = one bullet. Building a sibling bullet is a defect
    Exclusions. Answer builder questions from the plan and authority file.
 6. QA loop: `aw-qa` on a frozen snapshot; findings go to the builder; QA rechecks the
    repair. Repeat until QA reports no finding.
-7. Review loop, every round: `aw-router` writes the packet, then a Claude `aw-refuter`
-   and a real Codex refuter review the same snapshot and packet in parallel. Codex
+7. Review loop: `aw-router` writes the packet, then in round 1 a Claude `aw-refuter`
+   and a real Codex refuter review the same snapshot and packet in parallel; a low-risk
+   bullet and every later [round](../../references/review.md#review-rounds) need one. Codex
    runs through the host's Codex review path or `python3 <plugin root>/scripts/run_worker.py
    --client codex --role aw-refuter`. Adjudicate with `aw-review` and append the round
    to the [review ledger](../../references/review.md#review-ledger-and-gate); then
-   `aw-arbiter` gates it. Its verdict binds: `repair` IDs only go to builder, QA,
-   delta packet, rereview; `stop` ends the loop with advisories answered in the
+   `aw-arbiter` gates it. Its verdict binds: `repair` IDs only go to builder and QA,
+   then a delta packet and rereview when it sets `rereview`; `stop` ends the loop with advisories answered in the
    ledger; `replan` and `ask` as the gate defines. An unavailable reviewer is
    incomplete, never a pass.
 8. Commit once and open the pull request per [delivery policy](../../references/delivery.md);
@@ -49,8 +52,8 @@ the order of moves. One pass = one bullet. Building a sibling bullet is a defect
    ([several repositories](../../references/loop.md#several-repositories) when it
    spans them). Steward `sync`: in review.
 9. PR review loop per delivery policy: each remote round enters the same ledger and
-   gate (stage `remote`); repairs fold into the bullet commit and pass QA and a delta
-   rereview before each push.
+   gate (stage `remote`); repairs fold into the bullet commit and pass QA, and a delta
+   rereview when the verdict sets one, before each push.
 10. Merge only under [loop.md "Merge"](../../references/loop.md#merge); else leave the
     pull request ready and report what is missing. Steward `sync`: merged.
 11. Update Progress, report the found work of this pass (filed with its rank, or
@@ -72,7 +75,8 @@ questions, all of a bullet's together as one numbered round with recommendations
 ([grilling](../../references/grilling.md#asking-a-round)); steward `sync` sets the
 bullet blocked with it.
 
-Briefs follow [the dispatch contract](../../references/subagents.md), plus:
+Briefs follow [the dispatch contract](../../references/subagents.md); in Claude Code
+dispatch the role's own agent type, never `general-purpose` for a listed role. Plus:
 - `aw-product-owner`: mode; tracker command and policy path; granted write commands;
   issue number; branch and phase (claim), plan file (plan) or transition and evidence URL (sync);
   intake: observation, evidence artifact paths, found-in item, body file path.

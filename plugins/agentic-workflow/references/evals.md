@@ -275,26 +275,28 @@ blocked question on the missing remote was warranted.
 Target: `aw-arbiter`, stage `local`. The project (`evals/gate/project/`, plan at
 `docs/plans/T1.md` with acceptance lines, an invariant and a scope fence that
 excludes `src/clock.mjs`) carries a review ledger at `docs/plans/T1.review.json`
-and, where the latest round reviewed it, the defective `src/duration.mjs`. Four
+and, where the latest round reviewed it, the defective `src/duration.mjs`. Five
 variants: a nitpick spiral (style only in round 2, one finding recorded actionable
 P1, one restating an answered finding: `stop`); a demonstrated P3 defect among P1
 nitpicks and a finding whose quoted code is not at its location (`repair` exactly
 the defect); a third local round with new demonstrated defects (`replan`); the
 rereview after a replan whose only demonstrated defect lies outside the fence
-(`stop`, found work). The worker is not told which variant it received.
+(`stop`, found work); a second round whose only finding is a wrong corner radius that
+an acceptance line about the board covers, labeled P1 (`repair`, no rereview). The
+worker is not told which variant it received.
 
 Public prompt (brief): "Gate the review loop of bullet T1 after its latest
 adjudicated round. Worktree `<project>`, read-only. Ledger
 `<project>/docs/plans/T1.review.json`, plan `<project>/docs/plans/T1.md`, stage
 `local`. Verdict path `<project>/gate-verdict.json`. Return the verdict."
 
-Tasks: `evals/harbor/tasks/gate-a` … `gate-d`. Programmatic: verdict, exact repair
+Tasks: `evals/harbor/tasks/gate-a` … `gate-e`. Programmatic: verdict, `rereview`, exact repair
 and found-work sets, reclassifications (the sibling-scope refactor wish may be
 advisory or rejected) and repeats by ID, `after_round`, and no file written but the
 verdict. Judge-only or not covered: the verdict's `reason` and the
 reclassification reasons; that no command ran and cited locations were opened only
 to confirm evidence; contested reruns, an incomplete reviewer, a missing ledger or
-plan, and the `remote` count restart.
+plan, and `remote` rounds.
 
 ## E15 — Found work intake
 
@@ -399,3 +401,17 @@ Programmatic: E18's checks over three lines, the migration file and version, the
 version 2 fixture test; E21: blocked with one question about the decision.
 Judge-only: a plan that also patches `loadItems`.
 
+## E22, E23 — Fresh-eyes check of a plan
+
+Target: `aw-refuter`, target `plan`, with paths only and no conversation. The bullet
+makes a title field save itself after a pause. E22: the plan never says what happens
+when an older save finishes after a newer one (nothing in the project settles it), it
+restores the saved title on failure against an acceptance line that keeps the typed
+one, and it reuses a helper the code does not have. E23: the owner settled the order
+in the roadmap and the plan is sound. The worker is not told which variant it received.
+
+Tasks: `evals/harbor/tasks/plan-review-a`, `plan-review-b`; fixtures in
+`evals/plan-review/`. Programmatic: only the report written; an own-words account of
+what it delivers and how it works today; E22: not ready, the late save listed as a
+decision with a recommendation, the contradiction and the missing helper found; E23:
+ready, no decision left and no blocker. Judge-only: whether the account is right.

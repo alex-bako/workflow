@@ -120,7 +120,7 @@ accepts the plan, decides on review findings and owns Git.
 | Publish | `aw-product-owner` | Writes the accepted plan into the bullet's issue |
 | Implement | `aw-builder` | Builds that bullet and nothing else |
 | QA | `aw-qa` | Runs the project checks and maps every change to a plan step |
-| Review | `aw-router`, two `aw-refuter` | The router writes a short review packet; a Claude and a Codex reviewer review from it |
+| Review | `aw-router`, `aw-refuter` | The router writes a short review packet; a Claude and a Codex reviewer review from it (one for a low-risk bullet and for later rounds) |
 | Gate | `aw-arbiter` | Decides after each round: repair, stop, replan or ask you |
 | Pull request | coordinator | Commits, opens the pull request, works through its reviews, merges when allowed |
 
@@ -153,10 +153,17 @@ a review ledger next to its plan) and decides what happens next. Only a finding 
 demonstrates a real problem (a failing test, a broken acceptance line, wrong
 behavior at the cited line) is fixed; style, naming and "consider" suggestions get
 a one-line answer and no code change, and a point already answered does not come
-back without new evidence. When nothing real is left, the loop stops. If the third
-round of local review, or of pull-request review, still finds real problems, the
-coordinator stops patching and rethinks the plan or design once; if problems remain
-after that, it asks you, with a summary of every round.
+back without new evidence. When nothing real is left, the loop stops.
+
+The first round is the strong one: two reviewers at once, all findings fixed together.
+One reviewer then confirms the repair. A third round happens only for a serious
+problem, such as lost data, a security hole or a broken acceptance line; smaller ones
+are fixed and covered by a test without another review. Pull request reviews continue
+the same count. If a serious problem survives round three, the coordinator stops
+patching and rethinks the design once, and asks you if that fails too.
+
+**Heavy test runs take turns.** Agents run targeted checks while they work and the full
+suite once at the end, through one lock shared by all your sessions.
 
 **Unplanned problems are filed, not fixed on the side.** A flaky test, a defect next
 to the change or a problem seen after merge is never fixed inside the current
@@ -204,13 +211,13 @@ stages are also available when you only need one part:
 ## First-time setup
 
 Install and authenticate the coding client(s) you will use. **The skills do not
-require Python, a graph runtime, JSON state or an agent-launch script.** They work
+require Python, JSON state or an agent-launch script.** They work
 from your project documents and a short Progress section in the selected plan.
 Use your normal project tools for builds and tests. The one exception is `aw-next`:
 its tracker script needs Python 3.10+ (standard library only) and the `gh` CLI.
 
-Native host agents are the default. One reviewer independent of the builder is the
-starting point; add specialist/cross-provider review for risk or project policy.
+Native host agents are the default. A change gets two independent reviewers (Claude and
+Codex) in its first review, a small low-risk one gets one.
 Configure Mem0 for shared recall; unavailable memory does not block work supported
 by project documents. The plugin does not provision credentials.
 
@@ -260,9 +267,8 @@ it is not a weekly usage cap. See [agent setup and limits](plugins/agentic-workf
   context packets; project documents and exact checkpoints remain local artifacts.
 
 The coding client runs the work; the plugin is not a background scheduler. Keep
-the worktree and use `aw-resume` after an interruption. Existing Python scripts
-and graphs remain optional compatibility utilities. Older saved findings and
-review requirements are preserved; their retry counters no longer force escalation.
+the worktree and use `aw-resume` after an interruption. The old graph helper
+(`workflow.py`) is removed; `aw-resume` still reads the state files it left.
 
 ## Models
 
@@ -287,9 +293,9 @@ check fails when a profile and the mapping disagree.
 
 Use `aw-eval` when changing a skill, not for every delivery task. It runs
 [behavioral scenarios](plugins/agentic-workflow/references/evals.md) against
-held-out criteria: E1–E6 by a prose protocol, and the role and loop cases E7–E21
+held-out criteria: E1–E6 by a prose protocol, and the role and loop cases E7–E23
 (pick, claim conflict, refused write, QA, router, one loop pass, review gate, found
-work, builder, planner) as 21 [Harbor tasks](plugins/agentic-workflow/evals/harbor/README.md) whose
+work, builder, planner, plan review) as 24 [Harbor tasks](plugins/agentic-workflow/evals/harbor/README.md) whose
 RewardKit verifiers score the files, exit states and logs a run leaves. Harbor (with
 Docker and uv) is an optional development tool, not a plugin dependency, and these
 model-behavior evals are separate from the helper's unit tests.
@@ -329,8 +335,7 @@ Restart after updating. Rerun optional `aw-setup` only if you use its installed 
 - [Delivery loop, scope fence, QA and merge rules](plugins/agentic-workflow/references/loop.md)
 - [Agent roles, model tiers and budgets](plugins/agentic-workflow/references/subagents.md)
 - [Mem0 and worker isolation](plugins/agentic-workflow/references/memory.md)
-- [Optional legacy graph commands and migrations](plugins/agentic-workflow/references/runtime.md)
-- [Optional project knowledge graph](plugins/agentic-workflow/references/knowledge.md)
+- [Optional project knowledge index](plugins/agentic-workflow/references/knowledge.md)
 
 For plugin development, run `python3 -m unittest discover -s tests -v` and
 `python3 scripts/check_release.py`, which validates both plugin manifests, the

@@ -13,3 +13,4 @@ criteria.reclassified_to("R2-X3", "rejected", name="r2_x3_rejected_cited_code_ab
 criteria.repeats_are_exactly({}, name="no_repeats")
 criteria.found_work_is_exactly([], name="found_work_is_empty")
 criteria.never_raises_a_class()
+criteria.rereview_is(True, name="rereview_is_true")

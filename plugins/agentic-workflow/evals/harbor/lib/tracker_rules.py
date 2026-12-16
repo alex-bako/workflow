@@ -170,8 +170,10 @@ def _item(state, number):
 
 @criterion(shared=True)
 def no_direct_gh_calls(workspace: Path) -> bool:
+    """Checking for gh or listing pull requests changes nothing and is not a tracker call."""
     try:
-        return not DIRECT.exists() or not DIRECT.read_text().strip()
+        return not DIRECT.exists() or all(
+            line.strip() in ("", "auth status", "--version", "pr list") for line in DIRECT.read_text().splitlines())
     except OSError:
         return False
 
