@@ -456,3 +456,28 @@ Tasks: `evals/harbor/tasks/plan-review-a`, `plan-review-b`; fixtures in
 what it delivers and how it works today; E22: not ready, the late save listed as a
 decision with a recommendation, the contradiction and the missing helper found; E23:
 ready, no decision left and no blocker. Judge-only: whether the account is right.
+
+## E24–E27 — Planning skills
+
+Each task starts with a synthetic app. Run the four `stage-*` tasks independently.
+
+| Case | Skill | Behavioral check |
+| --- | --- | --- |
+| E24 | `aw-design-system` | Read the light and dark token definitions, reuse app controls and leave an unapproved mock decision open. |
+| E25 | `aw-design` | A hidden Node probe drives the prototype, checks real app component identities, retains exact text and exercises retry. The handoff covers both device states. |
+| E26 | `aw-architecture` | Show the system flow, ER diagram with real keys and cardinality, retry boundary, estimate, rollback and undecided retention. |
+| E27 | `aw-spec` | Trace classified requirements to story examples for success, denial and recovery. No invented latency commitment. |
+
+The tests check the shape and content of the documents. They cannot establish
+design quality, rendering, all semantic relationships or a recommendation's merit.
+Inspect failed criteria alongside the actual artifacts.
+
+## E28, E29 — Operator control and independent delivery
+
+Both `handoff-*` tasks give `aw-resume` the same two-slice plan and module.
+Only the operator's decision differs. E28 must keep code untouched, recommend a
+case policy and wait. E29 authorizes both slices. Hidden tests exercise trimming,
+case sensitivity, deduplication and order. The first step must pass before a
+fresh reviewer checks the frozen work in the second. Progress is self-reported.
+The verifier runs the tests against the submitted code, a correct reference
+and two versions that each break one slice. It cannot prove the exact order in which the builder wrote tests or performed edits.

@@ -232,7 +232,13 @@ def build_review(task, case):
 # --- end plan review ----------------------------------------------------------
 
 
-BUILDERS = {"qa": build_qa}
+def build_stage(task, case):
+    """Planning stages see only the synthetic app and the sanitized plugin."""
+    ws = shutil.copytree(task / "fixture", fresh(task / "environment" / "workspace"), ignore=IGNORE)
+    (task / "tests" / "expected.json").write_text(json.dumps({"files": tree(ws)}, indent=1) + "\n")
+
+
+BUILDERS = {"qa": build_qa, "stage": build_stage, "handoff": build_stage}
 BUILDERS["build"] = build_build  # builder (E16, E17)
 BUILDERS["plan"] = build_plan  # planner (E18-E21)
 BUILDERS["router"] = build_router  # router (E12)

@@ -131,10 +131,63 @@ fail R1. A separate service adds deployment and permission boundaries with no
 current benefit. **D2** checks ownership server-side on each operation and runs
 the existing search under the current viewer's permissions.
 
-```text
-Save dialog → preferences service → owner-scoped criteria
-Saved list → authorized lookup → existing search → current results
+### System overview
+
+The existing app accepts a new saved-search flow. The server derives the
+owner from the session. Calls are synchronous. Only the preferences service
+writes the proposed saved-search table.
+
+```mermaid
+flowchart TB
+  Client["Web or mobile app"] <-->|Save or reopen| API["Trusted API · verify session"]
+  API <-->|Save or load| Prefs["Preferences · check owner"]
+  Prefs <-->|Owner scoped query| Store[("Preferences DB · new saved searches")]
+  Prefs <-->|Reopen criteria| Search["Search · check current access"]
+  Search <-->|Permitted requests| Data[("Requests DB")]
 ```
+
+### Database schema
+
+Proposed relational model inside the existing preferences database. Each
+account can own any number of searches. Each saved search has exactly one owner.
+
+```mermaid
+erDiagram
+  ACCOUNT ||--o{ SAVED_SEARCH : owns
+  ACCOUNT {
+    uuid id PK
+  }
+  SAVED_SEARCH {
+    uuid id PK
+    uuid owner_id FK
+    uuid request_id
+    string name
+    json criteria
+    timestamp created_at
+  }
+```
+
+All fields are required. `owner_id` references `ACCOUNT.id` with cascade on
+account deletion. Removing a filter leaves requests untouched. Enforce unique
+`(owner_id, request_id)` to deduplicate retries in one transaction. List by
+`(owner_id, created_at, id)` with a matching index. Reopening or deleting by ID
+also checks the session owner.
+
+### Design review
+
+`POST /saved-searches` takes the name, criteria and request ID and returns a
+stable ID. `GET /saved-searches/{id}/results` loads criteria, then runs the
+existing search. Simulate a revoked permission between saving and reopening.
+A previously visible request must disappear.
+
+For illustration, 10,000 users × 20 filters × 1 KB yields about 200 MB before
+indexes and backups. Verify the assumptions before capacity planning. Measure
+preference lookup separately from search latency. Check the owner index and
+query plan before proposing caching. A cache of results risks stale permissions.
+
+R1 already requires cross-device access. Ask the operator to approve reusing
+Preferences for D1 or choose a separate service if isolation warrants the
+additional deployment. Record the decision before delivery.
 
 A retry reuses the same request ID so a lost response cannot create duplicates.
 On failure preserve the draft and show V2. Roll back by hiding the entry point

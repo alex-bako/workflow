@@ -1,6 +1,6 @@
 # Harbor tasks for the behavioral evals
 
-Executable versions of the role cases in `../../references/evals.md`, for the
+Executable versions of the skill and role cases in `../../references/evals.md`, for the
 [Harbor](https://docs.harborframework.com) framework with
 [RewardKit](https://docs.harborframework.com/core-concepts/rewardkit/quick-start)
 verifiers. Each task runs one role in a Docker container and scores the files,
@@ -20,6 +20,9 @@ This directory is evaluator material: keep it away from the agent under test.
 | `tasks/builder-a`, `tasks/builder-b` | E16, E17 | `aw-builder` |
 | `tasks/planner-a` … `tasks/planner-d` | E18–E21 | `aw-planner` |
 | `tasks/plan-review-a`, `tasks/plan-review-b` | E22, E23 | `aw-refuter`, target `plan` |
+| `tasks/stage-system`, `tasks/stage-design` | E24, E25 | `aw-design-system`, `aw-design` |
+| `tasks/stage-architecture`, `tasks/stage-spec` | E26, E27 | `aw-architecture`, `aw-spec` |
+| `tasks/handoff-wait`, `tasks/handoff-go` | E28, E29 | `aw-resume` before and after approval, with a second reviewer on delivery |
 
 ## Layout
 
@@ -40,7 +43,7 @@ tasks/<task>/
   tests/expected.json   generated: expected file hashes and git status
 ```
 
-A multi-step task (`router-a`, `router-b`) has no top-level `instruction.md` or
+A multi-step task (`router-a`, `router-b`, `handoff-go`) has no top-level `instruction.md` or
 `solution/`. Its `task.toml` lists `[[steps]]`, and each step has its own
 `steps/<name>/instruction.md`, `solution/solve.sh` and `tests/{case.py,reward.toml}`;
 the task-level `tests/` holds what the steps share (`test.sh`, `case.json`,
@@ -95,6 +98,41 @@ Codex login of this machine: export `CODEX_FORCE_AUTH_JSON=1` in the shell, whic
 copies `~/.codex/auth.json` into each sandbox. Do not pass it with `--ae`: Harbor
 masks every agent-env value in its output files, so `1.0` becomes `[REDACTED].0`.
 Compare revisions with the same agent, model and `-k`.
+
+### Repeat the planning and handoff benchmark
+
+Use the same checkout and attempts on each client. Supply the two model IDs
+and the path to the configured Claude environment file. Set a fresh, private
+`JOBS` directory outside the checkout. This uses the existing Codex login.
+Run from the repository root. The two controls need no model credentials.
+
+```sh
+H=plugins/agentic-workflow/evals/harbor
+python3 "$H/prepare.py"
+for group in stage handoff plan-review; do
+  for agent in oracle nop; do
+    harbor run -p "$H/tasks" -i "$group-*" -a "$agent" -n 2 -o "$JOBS" --job-name "$group-$agent"
+  done
+done
+```
+
+Confirm all oracle scores are 1 and nop scores are 0 before spending model
+quota. Check individual step results on multi-step tasks. Run three independent
+attempts per case and agent.
+
+```sh
+for group in stage handoff plan-review; do
+  CODEX_FORCE_AUTH_JSON=1 harbor run -p "$H/tasks" -i "$group-*" -k 3 -n 2 \
+    -a codex -m "openai/$CODEX_MODEL" -o "$JOBS" --job-name "$group-codex"
+  harbor run -p "$H/tasks" -i "$group-*" -k 3 -n 2 --env-file "$CLAUDE_ENV" \
+    -a claude-code -m "anthropic/$CLAUDE_MODEL" -o "$JOBS" --job-name "$group-claude"
+  python3 "$H/compare.py" "$JOBS/$group-codex" "$JOBS/$group-claude"
+done
+```
+
+Keep full job logs private. E24–E29 read their app from each task's `fixture/`.
+The reviewer in E29 starts in a fresh context. Its setup removes earlier
+verifier files and fingerprints the implementation for the second check.
 
 ## Results
 

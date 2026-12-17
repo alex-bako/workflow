@@ -127,6 +127,17 @@ class DocTests(unittest.TestCase):
                 self.assertTrue(skill.startswith(f"---\nname: {name}\ndescription: "))
                 self.assertIn(f"| `{name}` |", (ROOT / "README.md").read_text())
 
+    def test_planning_hands_off_only_authorized_delivery(self):
+        for rel in ("references/planning.md", "skills/aw-feature/SKILL.md"):
+            self.assertIn("aw-resume/SKILL.md", flat(rel))
+        self.assertIn("Approval by itself stays planning-only", flat("references/workflow.md"))
+        self.assertIn("grilling.md#fresh-eyes-check", flat("skills/aw-feature/SKILL.md"))
+        self.assertIn("verify the integrated journey", flat("skills/aw-resume/SKILL.md"))
+        example = " ".join((ROOT / "docs/design-to-delivery.md").read_text().split())
+        for diagram in ("flowchart", "erDiagram"):
+            self.assertIn(diagram, flat("references/architecture.md"))
+            self.assertIn("```mermaid " + diagram, example)
+
     def test_delivery_paths_and_both_clients_carry_design_evidence(self):
         for stage in ("plan", "next", "execute", "resume"):
             with self.subTest(stage=stage):

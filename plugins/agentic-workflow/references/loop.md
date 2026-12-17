@@ -21,7 +21,8 @@ to the authority file's scope, or work on another bullet.
 
 Ask the user only for an **open question**: a decision the authority file (its
 `Decisions:` items included), accepted decision records, accepted plans, project
-instructions and the code do not settle. Ask every open question of the bullet
+instructions and the code do not settle. Code can establish current behavior.
+Changing an accepted decision requires the operator. Ask every open question of the bullet
 together as one [grilling](grilling.md#asking-a-round) round, numbered, each with
 a recommendation; set the bullet to blocked with the round in its comment, and
 wait. Never answer a decision on the user's behalf. Everything else is the
@@ -82,7 +83,9 @@ and enforced at every later stage.
    round, then a check of what changed. Without a trigger, record the skip in
    Progress. The coordinator accepts the plan when no `OPEN` decision remains and
    every acceptance line has a check, or returns it with corrections; there is no
-   user gate unless an open question exists.
+   user gate unless an open question exists. This accepts the implementation
+   plan within authorized scope. New product, design or architecture choices
+   [belong to the operator](workflow.md#operator-decisions-and-autonomous-delivery).
 4. **Publish the plan.** Steward `plan`: the accepted plan goes into the bullet
    issue body. The plan file stays the working copy and holds Progress. Republish
    after any accepted plan change.

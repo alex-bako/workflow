@@ -81,11 +81,11 @@ stays with the user or a granted steward `set`.
 5. Choose required checks and reviewer perspectives for the risk. Take each role's
    tier from the [delegation policy](../../references/subagents.md#model-tiers),
    checking actual availability; record role/tier/effort, scope, budget and
-   substitutions. Keep architecture judgment with the coordinator. Before coding,
+   substitutions. Keep architecture choices with the operator. Before coding,
    record one or two first-round reviewers with the [low-risk](../../references/review.md#review-rounds)
    reason, and which checks are heavy and run once at the end.
-6. Open decisions. Interactive: grill them in rounds and confirm the test seam
-   with the user when more than one fits; for a bullet with a
+6. Choose the test seam from existing evidence. Grill on open product, design
+   or architecture decisions only. For an interactive bullet with a
    [plan review](../../references/loop.md#stages) trigger run the fresh-eyes check
    before the user accepts the plan. Delegated: return every `OPEN` decision
    whose prerequisites are settled, each with its recommendation, and still write
