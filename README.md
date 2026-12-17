@@ -1,7 +1,18 @@
 # Agentic Workflow
 
-One plugin for **Claude Code and Codex**: turn an idea into a plan, implement it in
-small vertical slices, review the work, and resume where you left off.
+Plan with **Claude Code or Codex**. You decide what to build and approve the
+design, system architecture, database schema and scope. The agent turns those
+decisions into small vertical slices, implements the authorized work and
+verifies each outcome.
+
+| Where you are | Start here | What you get |
+| --- | --- | --- |
+| An idea or partial PRD | [`aw-feature`](#1-plan-a-new-feature-or-app) | A guided interview, proposals and a plan for approval |
+| Reviewing a technical proposal | [`aw-architecture`](docs/design-to-delivery.md#3-decide-the-architecture) | System and data diagrams, failure paths and tradeoffs |
+| Ready to authorize delivery in advance | [`aw-feature` with a goal](#one-request-through-verified-delivery) | Local implementation and verification after your approval |
+| Returning to approved work | [`aw-resume`](#4-resume-interrupted-work) | The next ready slice and evidence of what still needs checking |
+
+[First-time setup](#first-time-setup) · [All skills](#which-skill-should-i-use) · [Evaluation results](docs/2026-12-17-harbor-benchmark.md)
 
 ## Everyday use
 
@@ -66,6 +77,12 @@ This advance authorization starts delivery after your approval. The coordinator
 uses `aw-resume` and `aw-plan` itself. It resolves routine implementation and
 verification choices and continues independent slices when one is blocked.
 Only a new material decision, missing access or missing authority needs you.
+
+Before unattended delivery, a [fresh reviewer](plugins/agentic-workflow/references/grilling.md#fresh-eyes-check)
+checks whether the documents alone explain the plan. At handoff, look for a
+trace such as `R1 → US1 → AC2 → V2 + D1 → M1/T1 → retry test`. The final
+report should link each acceptance example to its result and list any missing
+evidence. A missing reviewer or device check stays unverified.
 
 ### 2. Prepare a specific tracer bullet
 
@@ -234,7 +251,7 @@ stages are also available when you only need one part:
 
 | Skill | Use it for |
 | --- | --- |
-| `aw-feature` | One planning conversation from idea to PR-sized tasks |
+| `aw-feature` | Plan through PR-sized tasks and hand approved work to delivery when authorized |
 | `aw-discover` | A PRD only |
 | `aw-domain` | Domain vocabulary, examples, invariants and boundaries |
 | `aw-design-system` | Reuse or define app-specific tokens, primitives, variants and usage rules |

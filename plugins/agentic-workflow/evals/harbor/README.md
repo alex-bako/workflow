@@ -3,9 +3,12 @@
 Executable versions of the skill and role cases in `../../references/evals.md`, for the
 [Harbor](https://docs.harborframework.com) framework with
 [RewardKit](https://docs.harborframework.com/core-concepts/rewardkit/quick-start)
-verifiers. Each task runs one role in a Docker container and scores the files,
-exit states and logs it leaves, one criterion per mandatory rule of the case. A
-case passes only when every criterion passes (`all-pass`).
+verifiers. Each task runs one or more steps in Docker and scores the resulting
+files, exit states and logs. A case passes only when every mandatory check passes.
+
+For the four planning skills, approval boundary and independent plan review,
+start with [the repeatable run](#repeat-the-planning-and-handoff-benchmark).
+Compare your results with the [recorded trials and limitations](../../../../docs/2026-12-17-harbor-benchmark.md).
 
 This directory is evaluator material: keep it away from the agent under test.
 
@@ -131,8 +134,11 @@ done
 ```
 
 Keep full job logs private. E24–E29 read their app from each task's `fixture/`.
-The reviewer in E29 starts in a fresh context. Its setup removes earlier
-verifier files and fingerprints the implementation for the second check.
+E28 checks that code stays untouched while approval is pending. E29 gives the
+same plan explicit approval. Harbor starts a fresh reviewer only after the
+build passes. Setup removes earlier verifier files and fingerprints the build.
+The submitted tests must pass on a reference and fail when each slice is broken
+in isolation. This checks regression coverage. It cannot prove the order of edits.
 
 ## Results
 
@@ -145,6 +151,13 @@ it):
 - `<task>__<id>/verifier/test-stdout.txt`: RewardKit output.
 - `<task>__<id>/artifacts/app/`: the role's reports (`qa-report.md`, `.json`).
 - `<task>__<id>/agent/`: agent logs and trajectory; QA evidence lands in `agent/qa/`.
+
+For multi-step tasks, inspect `steps/<step>/verifier/` and
+`steps/<step>/artifacts/app/` inside the trial. A missing E29 review after a
+failed build means the reviewer never ran. Preserve the first scores when a
+grader changes. Label replayed artifacts separately from fresh model trials.
+Retry infrastructure failures separately and reduce concurrency if Docker
+runs out of available networks.
 
 `harbor view <jobs dir>` browses the same in a web UI.
 
