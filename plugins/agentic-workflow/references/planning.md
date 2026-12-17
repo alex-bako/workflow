@@ -1,6 +1,6 @@
 # Guided feature planning
 
-`aw-feature` is the planning-only entry point in both clients. It owns the journey;
+`aw-feature` is the planning entry point in both clients. It owns the journey;
 `aw-discover` still works alone for a PRD and `aw-roadmap` alone for roadmap work.
 Use one conversation and one document owner combining Product Engineer judgment
 (user value, usability, scope, success) with Senior Staff Engineer judgment
@@ -57,8 +57,9 @@ whole product PRD. For new layouts, use:
 - `docs/design/<feature>.md`: selected states and revisions, prototypes and
   [verification references](handoff.md#state-rows). Omit both design outputs for
   non-visual work. Reuse existing app rules by link.
-- `docs/architecture/<feature>.md`: chosen boundaries, data flow, failure handling
-  and decisions. For a simple change use a section in the spec.
+- `docs/architecture/<feature>.md`: [system overview and database schema](architecture.md),
+  requirements, tradeoffs, failure handling and decisions. Link current views
+  when unchanged.
 - `docs/specs/<feature>.md`: classified requirements mapped to stories, acceptance
   examples and checks, with applicable design and architecture links.
 - `docs/roadmap/ROADMAP.md`: current product direction, user-value milestone order,
@@ -113,5 +114,7 @@ answered questions. No Git repo,
 Python helper, graph or structured evidence file is required.
 
 Planning completion requires the agreed document bundle, an empty frontier and
-the user's confirmation. Report actual paths and acceptance status, then stop before implementation.
-A later implementation request reuses the bundle and the selected slice's plan.
+the user's confirmation. Report actual paths and acceptance status. If the
+operator has already authorized delivery after approval, continue with
+[aw-resume](../skills/aw-resume/SKILL.md) within those limits. Otherwise stop
+before implementation. Reuse the bundle and any existing slice plans.

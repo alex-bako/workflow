@@ -17,6 +17,29 @@ question with a recommendation and tradeoff. Inspect evidence before asking. Reu
 preferences do not block unrelated work. Planning alone does not authorize code,
 publication, merge, deployment or external messages.
 
+## Operator decisions and autonomous delivery
+
+The operator decides product scope and exclusions, PRD, design direction and
+exceptions, system boundaries and data model, specification, milestones and
+slice boundaries. Bring a recommendation, a credible alternative and the
+consequence of each open choice. Ask for decisions together when independent.
+Show the actual drafts and diagrams. Record decision, scope, revision and source
+in the existing documents. An explicit approval can cover the whole named bundle.
+Silence, an agent's recommendation, code and a passing test cannot approve changes.
+
+Separate approval of intent from execution authority. Record the authorized
+slices, stop condition and allowed publication actions in Progress. A prior
+instruction to implement once the bundle is approved takes effect when the
+operator approves it. No extra start prompt. Approval by itself stays planning-only.
+
+Once authorized, the coordinator owns implementation details, tests, independent
+review, verification and repair. Work through every in-scope, dependency-ready
+slice. Do not ask the operator to run QA, choose test tools or authorize each
+step. Reuse accepted decisions. If a new material choice, missing access or
+authority prevents progress, hold the affected work and continue independent
+work within scope. Report what remains unverified. Never weaken a requirement
+or substitute an unapproved design or architecture to finish.
+
 ## Artifacts and context
 
 Prefer existing files. Otherwise use:

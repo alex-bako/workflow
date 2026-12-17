@@ -50,7 +50,7 @@ def check(root=ROOT, tag=None, after=None):
     for file in (*(f"skills/aw-{stage}/SKILL.md" for stage in (
                      "setup", "context", "feature", "discover", "domain", "design-system", "design",
                      "architecture", "spec", "roadmap", "plan", "execute", "resume", "review")),
-                 "references/handoff.md", "scripts/setup_agents.py",
+                 "references/handoff.md", "references/architecture.md", "scripts/setup_agents.py",
                  "skills/aw-eval/SKILL.md", "references/evals.md",
                  "evals/website/design.md", "evals/website/candidate.html",
                  "evals/website/control.html", "skills/aw-next/SKILL.md",
@@ -64,6 +64,10 @@ def check(root=ROOT, tag=None, after=None):
                  "evals/scope/plan.md", "evals/scope/state.json",
                  "evals/router/plan.md", "evals/router/change-a.patch",
                  "evals/harbor/README.md", "evals/harbor/prepare.py",
+                 "evals/harbor/lib/stage_rules.py", "evals/harbor/lib/handoff_rules.py",
+                 *(f"evals/harbor/tasks/{task}/task.toml" for task in (
+                     "stage-system", "stage-design", "stage-architecture", "stage-spec",
+                     "handoff-wait", "handoff-go")),
                  "evals/gate/project/docs/plans/T1.md", "evals/harbor/lib/gate_rules.py",
                  *(f"evals/gate/{v}/docs/plans/T1.review.json" for v in "abcde"),
                  *(f"evals/harbor/tasks/gate-{v}/task.toml" for v in "abcde"),

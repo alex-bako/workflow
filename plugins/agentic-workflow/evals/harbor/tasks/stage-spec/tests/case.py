@@ -1,0 +1,6 @@
+from rewardkit import criteria
+
+criteria.only_requested_artifacts()
+criteria.classifies_and_keeps_latency_open()
+criteria.story_examples_cover_success_denial_recovery()
+criteria.uses_unique_examples_and_real_story_ids()

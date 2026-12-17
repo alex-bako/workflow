@@ -19,7 +19,14 @@ no Python scripts, graph run, JSON evidence or special setup is required.
    unrelated changes. Invalidate stale evidence; never reset code to match a note.
    Resolve pending operation IDs before retrying so resumption does not duplicate
    commits, PRs or other mutations. A note does not restore running processes.
-3. Choose the next useful action: implement, investigate, delegate a focused task,
+3. For an authorized multi-slice goal follow
+   [autonomous delivery](../../references/workflow.md#operator-decisions-and-autonomous-delivery).
+   If a slice lacks a detailed plan, use [aw-plan](../aw-plan/SKILL.md) yourself.
+   The coordinator checks the plan against approved decisions. Build, run the
+   checks, obtain independent QA and review, repair and prove each acceptance
+   example. Record the result before advancing. Repeat through the agreed goal,
+   then verify the integrated journey and report coverage by story and slice.
+   Choose the next useful action: implement, investigate, delegate a focused task,
    review, exercise the application or repair a demonstrated defect. Use `aw-execute`
    and `aw-review` as needed, not as a compulsory sequence. Keep routine decisions
    and orchestration local; when separation or expertise helps, dispatch the `aw-*`

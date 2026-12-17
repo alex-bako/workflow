@@ -1,6 +1,6 @@
 # Focused delegation
 
-Coordinator owns product questions, architecture, slice contracts, dispatch,
+Coordinator prepares product and architecture decisions for the operator and owns slice contracts, dispatch,
 adjudication, integration and checkpoints. The coordinating session runs on the
 `coordinator` tier of [model tiers](#model-tiers). Delegate bounded work; handle
 one grep or a trivial edit locally. A graph node does not imply a new agent.

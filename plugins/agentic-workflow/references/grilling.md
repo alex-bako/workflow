@@ -43,8 +43,9 @@ hold back only the questions downstream of it. Never answer a decision on the
 user's behalf. Inside the delivery loop only an authority line, a settled
 `Decisions:` item, an accepted decision record, an accepted plan or code at
 `file:line` settles a material decision (behavior a user, a contract or the data
-would notice); anything else about it stays open. A non-material choice is the
-coordinator's call, recorded with its reason.
+would notice). Code establishes what exists. It cannot authorize a change to
+the product, design or architecture or override an accepted decision. A
+non-material choice is the coordinator's call, recorded with its reason.
 
 ## Moves
 

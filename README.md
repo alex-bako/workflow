@@ -28,12 +28,14 @@ Just describe your idea. The skill already knows to:
   examples, classified requirements and what is out of scope.
 - For UI work, reuse the app's design system or propose the missing pieces.
   Resolve design questions with a board or prototype and record your choice.
-- Plan the architecture, trace the failure path, and turn the requirements into
-  testable user stories. Review the specification and proposed split with you.
+- Show a system overview and database schema. Explain request paths, risks,
+  failure recovery and tradeoffs. You decide the architecture and product scope.
+- Turn the requirements into testable user stories. Review the specification
+  and proposed split with you.
 - Write the roadmap and milestone files. Each task is one **vertical slice**
   (a tracer bullet) small enough for a PR, with a working outcome and a check.
 
-**Planning stops before implementation.** Bring any existing PRD, prototype or
+**Planning alone stops before implementation.** Bring any existing PRD, prototype or
 specification. The agent reuses your decisions and resumes at the first open
 question. Small changes can use sections in a single document. Backend work can
 skip the design steps.
@@ -49,6 +51,21 @@ Show me phone and desktop recovery before we settle the spec. No product edits.
 [Walk through an example](docs/design-to-delivery.md) from interview to a
 delivery goal. The app keeps its own tokens, components, boards and exceptions.
 Codex or Claude Code can pick up from the same files.
+
+### One request through verified delivery
+
+```text
+$aw-feature Interview me about saved searches. Recommend options. I decide
+the PRD, features, design, architecture and data model, spec and slices.
+Show the proposed bundle and wait for my approval. Once I approve it,
+implement all approved slices locally. Run the tests, independent review
+and QA, fix failures and show me the evidence. No publishing or deployment.
+```
+
+This advance authorization starts delivery after your approval. The coordinator
+uses `aw-resume` and `aw-plan` itself. It resolves routine implementation and
+verification choices and continues independent slices when one is blocked.
+Only a new material decision, missing access or missing authority needs you.
 
 ### 2. Prepare a specific tracer bullet
 
@@ -222,7 +239,7 @@ stages are also available when you only need one part:
 | `aw-domain` | Domain vocabulary, examples, invariants and boundaries |
 | `aw-design-system` | Reuse or define app-specific tokens, primitives, variants and usage rules |
 | `aw-design` | Create or reconcile screens, prototype a flow and capture the selected states |
-| `aw-architecture` | Decide boundaries, data flow, contracts, tradeoffs, recovery and rollout |
+| `aw-architecture` | Review a system overview, database schema, tradeoffs, recovery and rollout |
 | `aw-spec` | Map classified requirements to user stories, examples, design states and checks |
 | `aw-roadmap` | Group stories into milestones and independently verifiable vertical slices |
 | `aw-plan` | A detailed plan for one tracer bullet; `aw-plan ahead N` settles the next cards' decisions before delivery |
@@ -319,12 +336,16 @@ check fails when a profile and the mapping disagree.
 
 Use `aw-eval` when changing a skill, not for every delivery task. It runs
 [behavioral scenarios](plugins/agentic-workflow/references/evals.md) against
-held-out criteria: E1–E6 by a prose protocol, and the role and loop cases E7–E23
-(pick, claim conflict, refused write, QA, router, one loop pass, review gate, found
-work, builder, planner, plan review) as 24 [Harbor tasks](plugins/agentic-workflow/evals/harbor/README.md) whose
-RewardKit verifiers score the files, exit states and logs a run leaves. Harbor (with
-Docker and uv) is an optional development tool, not a plugin dependency, and these
-model-behavior evals are separate from the helper's unit tests.
+held-out criteria. E1–E6 use a prose protocol. E7–E29 run in 30
+[Harbor tasks](plugins/agentic-workflow/evals/harbor/README.md), including
+[repeatable cross-client trials](plugins/agentic-workflow/evals/harbor/README.md#repeat-the-planning-and-handoff-benchmark)
+for the four planning skills, independent plan review and operator approval.
+See the [Codex and Claude benchmark](docs/2026-12-17-harbor-benchmark.md)
+for scores, grader corrections and limits.
+
+RewardKit scores the files, exit states and logs a run leaves. Harbor, Docker
+and uv are optional development tools. These behavioral evaluations run
+separately from the helper's unit tests.
 
 ```sh
 uv tool install harbor

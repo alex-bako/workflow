@@ -1,0 +1,5 @@
+:root { --action-ink: #14478c; --error-ink: #942020; --focus-ring: #004bbc }
+[data-theme=dark] { --action-ink: #b0d7ff; --error-ink: #ffbaba; --focus-ring: #8bc4ff }
+.secondary { color:var(--action-ink) }
+.alert { color:var(--error-ink) }
+:focus-visible { outline:solid 3px var(--focus-ring) }
