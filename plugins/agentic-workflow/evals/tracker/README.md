@@ -5,16 +5,28 @@ no network. `tests/test_tracker.py` and tracker evals use it.
 
 ## Run
 
-Copy `state.json` first; the fake rewrites the file it is given.
+Run this from the repository root. The subshell keeps the fake tracker settings
+local to the example. Each run uses a fresh copy of the board.
 
 ```sh
-cp plugins/agentic-workflow/evals/tracker/state.json /tmp/board.json
-export AW_TRACKER_GH=$PWD/plugins/agentic-workflow/evals/tracker/gh
-export AW_FAKE_GH_STATE=/tmp/board.json
-cd plugins/agentic-workflow/evals/tracker   # tracker-policy.json is read from the cwd
-python3 ../../scripts/tracker.py next
-python3 ../../scripts/tracker.py --policy tracker-policy.json claim 6 --branch feat/s1.3-search
+(
+  set -eu
+  fixture="$PWD/plugins/agentic-workflow/evals/tracker"
+  work=$(mktemp -d)
+  cp "$fixture/state.json" "$work/board.json"
+  export AW_TRACKER_GH="$fixture/gh" AW_FAKE_GH_STATE="$work/board.json"
+  cd "$fixture"
+  python3 ../../scripts/tracker.py --policy tracker-policy.json next
+  python3 ../../scripts/tracker.py --policy tracker-policy.json claim 6 --branch feat/s1.3-search
+  cat "$work/board.json.log"
+)
 ```
+
+Expect candidates #4, #6 and #11 in order. The sample roadmap lists the order
+without per-card headings, so `next` reports missing authority sections. The
+claim demonstrates assignment, status change and a comment on the local copy.
+For the operator approval and delivery scenarios see the
+[Harbor handoff tasks](../harbor/README.md#repeat-the-planning-and-handoff-benchmark).
 
 | Variable | Meaning |
 | --- | --- |
