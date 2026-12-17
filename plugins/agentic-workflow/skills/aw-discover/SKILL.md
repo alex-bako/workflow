@@ -15,6 +15,9 @@ still ends at this stage.
    unclear, open with the last time it happened. Ask who did what, where the
    workaround failed and what success would look like. Distinguish the operator's
    decisions from evidence about end users. Capture one concrete journey.
+   For a speculative solution, compare it with a smaller alternative. Name
+   the assumption most likely to invalidate the idea and the cheapest
+   observation or prototype that could settle it.
 2. Grill the frontier in rounds. Cover actual user scenarios, current
    alternatives, success measures, scope/non-goals, constraints, risky
    integrations, and failure behavior as relevant. Recommend an answer and

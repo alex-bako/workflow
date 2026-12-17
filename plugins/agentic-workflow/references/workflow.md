@@ -98,6 +98,10 @@ current handoff, and leave the original intact. Do not maintain competing state 
 
 ## Checks and waiting
 
+Carry applicable [project quality rules](quality.md) into the plan and worker
+briefs. Include the approved check, the evidence it must produce and any
+scoped exceptions. Report separately what was measured and what was required.
+
 Full suites, browser suites and production builds are **heavy**: several at once make
 every session on the machine slower. Everything else is targeted.
 

@@ -39,6 +39,7 @@ class ReleaseTests(unittest.TestCase):
             release.check(root)
             for name in ("skills/aw-design-system/SKILL.md", "skills/aw-design/SKILL.md",
                          "skills/aw-spec/SKILL.md", "skills/aw-architecture/SKILL.md", "references/handoff.md",
+                         "references/quality.md", "THIRD_PARTY_NOTICES.md",
                          "skills/aw-next/SKILL.md", "codex-agents/aw-arbiter.toml", "agents/aw-planner.md",
                          "codex-agents/aw-planner.toml", "models.json"):
                 with self.subTest(missing=name):

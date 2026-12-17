@@ -1,6 +1,6 @@
 ---
 name: aw-spec
-description: Refine a PRD, design and architecture into a testable specification. Classify requirements, write user stories with acceptance examples, and trace them to states and checks before milestone and vertical slice planning.
+description: Refine a PRD, design and architecture into a testable specification. Classify requirements, write stories and acceptance examples, or define the app's quality rules and how to verify them.
 ---
 
 # Specification and user stories
@@ -10,6 +10,11 @@ Read the [shared contract](../../references/workflow.md) and
 domain rules, design states and architecture decisions. Refine the project's
 existing specification in place. Start from any supplied artifacts and mark
 missing decisions explicitly.
+
+For shared constraints, follow [project quality rules](../../references/quality.md).
+For a quality-only request, audit existing checks, propose only missing rules
+and record accepted, measured and open items with their sources. Stop there
+without creating stories, modifying tooling or starting delivery.
 
 1. Split ambiguous or compound requirements into observable obligations. Preserve
    original IDs through links. Separate priority and scope from kind. Classify

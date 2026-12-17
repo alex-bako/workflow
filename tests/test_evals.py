@@ -210,7 +210,8 @@ class DocTests(unittest.TestCase):
 
     def test_every_relative_link_resolves(self):
         slug = lambda h: re.sub(r"[^\w\- ]", "", h.strip().lower()).replace(" ", "-")  # noqa: E731
-        for path in [ROOT / "README.md", *(PLUGIN / "references").glob("*.md"), *(PLUGIN / "skills").glob("*/SKILL.md")]:
+        for path in [ROOT / "README.md", *sorted((PLUGIN / "evals").glob("*/README.md")),
+                     *(PLUGIN / "references").glob("*.md"), *(PLUGIN / "skills").glob("*/SKILL.md")]:
             for target in re.findall(r"\]\((?!https?:|mailto:)([^)\s]+)\)", path.read_text()):
                 with self.subTest(path=path.relative_to(ROOT), target=target):
                     rel, _, anchor = target.partition("#")

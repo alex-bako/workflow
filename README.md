@@ -84,6 +84,25 @@ trace such as `R1 → US1 → AC2 → V2 + D1 → M1/T1 → retry test`. The fin
 report should link each acceptance example to its result and list any missing
 evidence. A missing reviewer or device check stays unverified.
 
+### Set quality rules for the app
+
+```text
+$aw-spec Review the app's quality rules and CI. Show me which checks
+actually run and where we need a decision. Recommend targets with their
+tradeoffs. Update the existing standards document only.
+```
+
+Use this on its own or during feature planning. The agent distinguishes
+approved requirements from observed baselines and proposed targets. It carries
+[the applicable rules](plugins/agentic-workflow/references/quality.md) into
+each slice and checks that required tests still run. If a change affects older
+clients or stored data, `aw-architecture` also shows the
+[compatibility and migration plan](plugins/agentic-workflow/references/architecture.md#compatibility-and-migration).
+
+For example, one slow startup on a test phone is a measurement. You decide
+whether to adopt a limit. Once accepted, the agent checks it under matching
+conditions and reports missing or inconclusive evidence.
+
 ### 2. Prepare a specific tracer bullet
 
 ```text
@@ -257,7 +276,7 @@ stages are also available when you only need one part:
 | `aw-design-system` | Reuse or define app-specific tokens, primitives, variants and usage rules |
 | `aw-design` | Create or reconcile screens, prototype a flow and capture the selected states |
 | `aw-architecture` | Review a system overview, database schema, tradeoffs, recovery and rollout |
-| `aw-spec` | Map classified requirements to user stories, examples, design states and checks |
+| `aw-spec` | Specify stories and acceptance examples, or audit the app’s quality rules |
 | `aw-roadmap` | Group stories into milestones and independently verifiable vertical slices |
 | `aw-plan` | A detailed plan for one tracer bullet; `aw-plan ahead N` settles the next cards' decisions before delivery |
 | `aw-execute` | A bounded implementation or repair stage |
@@ -393,6 +412,7 @@ Restart after updating. Rerun optional `aw-setup` only if you use its installed 
 ## Further details
 
 - [Releases, pinned versions and marketplace migration](docs/releases.md)
+- [Selected practices adapted from Addy Osmani’s Agent Skills](plugins/agentic-workflow/THIRD_PARTY_NOTICES.md)
 - [Planning interview and document outputs](plugins/agentic-workflow/references/planning.md)
 - [Commit history and PR review policy](plugins/agentic-workflow/references/delivery.md)
 - [Issue board tracker policy and script](plugins/agentic-workflow/references/tracker.md)

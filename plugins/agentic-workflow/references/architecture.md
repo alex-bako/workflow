@@ -43,3 +43,23 @@ a renderer. Report an unverified render honestly. Never upload private diagrams.
 - With existing documentation link the exact current diagrams and show the
   change. If a durable model is required but missing, propose it for review.
   Preserve open decisions until explicitly settled.
+
+## Compatibility and migration
+
+- Identify real producers and consumers, including older mobile builds, queued
+  events, offline writes and stored records where relevant. Show one current
+  and proposed request or record, the response, error behavior and retry
+  semantics. Check how a deployed consumer handles a new field or value.
+  Additive changes can still break strict decoders.
+- For a retried mutation, name the key scope, payload match rule, retention
+  window, concurrent duplicate behavior and outcome after a lost response.
+  Identify the atomic boundary between recording a key and doing the work.
+  Surface unresolved behavior for the operator.
+- When versions coexist, show how to introduce support, migrate consumers and
+  data, verify convergence and eventually remove the old path. Map supported
+  old/new reader and writer combinations to fixtures and contract checks.
+  Include interrupted backfill, restart and rollback after new writes. State
+  what evidence permits removal and where recovery becomes irreversible.
+  A migration proposal grants no permission to alter live data.
+- For operational risk, connect failure signals to the
+  [verification plan](quality.md#evidence-by-risk).

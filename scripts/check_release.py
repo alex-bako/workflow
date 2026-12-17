@@ -50,7 +50,8 @@ def check(root=ROOT, tag=None, after=None):
     for file in (*(f"skills/aw-{stage}/SKILL.md" for stage in (
                      "setup", "context", "feature", "discover", "domain", "design-system", "design",
                      "architecture", "spec", "roadmap", "plan", "execute", "resume", "review")),
-                 "references/handoff.md", "references/architecture.md", "scripts/setup_agents.py",
+                 "references/handoff.md", "references/architecture.md", "references/quality.md",
+                 "THIRD_PARTY_NOTICES.md", "scripts/setup_agents.py",
                  "skills/aw-eval/SKILL.md", "references/evals.md",
                  "evals/website/design.md", "evals/website/candidate.html",
                  "evals/website/control.html", "skills/aw-next/SKILL.md",
