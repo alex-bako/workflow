@@ -25,6 +25,8 @@ Surface feasibility constraints early, even while design is in progress.
    boundaries as well as a success. Cover authorization and privacy, state
    transitions, retries, concurrency, offline behavior, migration, compatibility,
    observability, recovery and rollback only where they affect the outcome.
+   For changed interfaces or persisted data, map [consumer compatibility and
+   migration](../../references/architecture.md#compatibility-and-migration).
    Tie risks to concrete tests or measurements. For uncertain feasibility propose
    a bounded spike with a question and exit evidence.
 4. Write or update the scoped architecture section. Link each decision to the

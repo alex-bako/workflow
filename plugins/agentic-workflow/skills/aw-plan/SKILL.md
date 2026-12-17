@@ -70,8 +70,11 @@ stays with the user or a granted steward `set`.
    architecture decisions, design revision, state IDs, required components and
    approved exceptions as concise sourced invariants for the review packet.
    For each visual line name the independent reference, route, fixture, device,
-   theme, interaction and expected observation. Include checks for constraints
-   that must keep passing, separate from the new behavior's red checks.
+   theme, interaction and expected observation. Map applicable
+   [project quality rules](../../references/quality.md) to checks and evidence,
+   separate from the new behavior's red checks. For version-sensitive integrations,
+   verify the installed version against its official documentation or shipped
+   source. Link evidence for material decisions and flag unverified behavior.
 3. Include concrete snippets for important interfaces, invariants, state changes,
    or difficult test cases. Label illustrative snippets; verify names/signatures
    against current code. Do not duplicate every implementation line in the plan.

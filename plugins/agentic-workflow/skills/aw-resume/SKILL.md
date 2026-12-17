@@ -15,7 +15,8 @@ no Python scripts, graph run, JSON evidence or special setup is required.
    For a goal record which slices it covers, its stop condition, required evidence
    and publication limits. Work through dependency-ready slices within that scope.
 2. [Reconcile accepted sources](../../references/handoff.md#before-building-or-resuming)
-   against the selected plan, then reconcile files, checks, agents and PR status. Preserve
+   against the selected plan. Check [project quality rules](../../references/quality.md)
+   even when resuming directly from a card. Reconcile files, checks, agents and PR status. Preserve
    unrelated changes. Invalidate stale evidence; never reset code to match a note.
    Resolve pending operation IDs before retrying so resumption does not duplicate
    commits, PRs or other mutations. A note does not restore running processes.

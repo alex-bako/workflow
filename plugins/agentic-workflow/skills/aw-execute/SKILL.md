@@ -26,7 +26,9 @@ no graph or worker-launch script is required.
 3. Implement a vertical path and meaningful behavior checks. Use a failing check
    first when practical, then the smallest correct fix. Test relevant failure and
    authorization paths. Reuse project test tooling; do not add a framework for
-   this workflow. Run targeted checks while iterating and heavy ones once at the end
+   this workflow. Preserve the [effectiveness of existing checks](../../references/quality.md#verify-the-checks)
+   when changing tests, configuration or CI. Run targeted checks while
+   iterating and heavy ones once at the end
    ([checks and waiting](../../references/workflow.md#checks-and-waiting)). Preserve exact commands, exit status and log paths.
 4. In repair mode, act only on the finding IDs the
    [review gate](../../references/review.md#review-ledger-and-gate) lists for repair,

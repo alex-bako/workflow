@@ -179,8 +179,10 @@ not complete leaves coverage incomplete whatever the verdict says.
 
 Run all planned required checks on the final snapshot: this is the one
 [full run](workflow.md#checks-and-waiting) of a bullet. Also inspect acceptance
-examples, terminology/invariants and changed interfaces. Check integration effects
-across completed slices when finishing a milestone. Reuse CI/local evidence only
+examples, terminology/invariants and changed interfaces. [Verify the checks](quality.md#verify-the-checks)
+against the accepted base and apply the relevant [evidence by risk](quality.md#evidence-by-risk).
+Check integration across completed slices at milestone completion.
+Reuse CI/local evidence only
 when code, environment and command scope still match. Do not duplicate a broad
 local and CI model review automatically when both would examine the same inputs.
 
