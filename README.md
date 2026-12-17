@@ -12,7 +12,7 @@ verifies each outcome.
 | Ready to authorize delivery in advance | [`aw-feature` with a goal](#one-request-through-verified-delivery) | Local implementation and verification after your approval |
 | Returning to approved work | [`aw-resume`](#4-resume-interrupted-work) | The next ready slice and evidence of what still needs checking |
 
-[First-time setup](#first-time-setup) · [All skills](#which-skill-should-i-use) · [Evaluation results](docs/2026-12-17-harbor-benchmark.md)
+[First-time setup](#first-time-setup) · [All skills](#which-skill-should-i-use) · [Evaluation results](docs/2026-12-17-full-harbor-benchmark.md)
 
 ## Everyday use
 
@@ -376,8 +376,9 @@ held-out criteria. E1–E6 use a prose protocol. E7–E29 run in 30
 [Harbor tasks](plugins/agentic-workflow/evals/harbor/README.md), including
 [repeatable cross-client trials](plugins/agentic-workflow/evals/harbor/README.md#repeat-the-planning-and-handoff-benchmark)
 for the four planning skills, independent plan review and operator approval.
-See the [Codex and Claude benchmark](docs/2026-12-17-harbor-benchmark.md)
-for scores, grader corrections and limits.
+See the [full Codex and Claude benchmark](docs/2026-12-17-full-harbor-benchmark.md)
+for all 30 tasks and the [earlier planning benchmark](docs/2026-12-17-harbor-benchmark.md)
+for the history of the specification and delivery checks.
 
 RewardKit scores the files, exit states and logs a run leaves. Harbor, Docker
 and uv are optional development tools. These behavioral evaluations run

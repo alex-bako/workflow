@@ -8,7 +8,9 @@ files, exit states and logs. A case passes only when every mandatory check passe
 
 For the four planning skills, approval boundary and independent plan review,
 start with [the repeatable run](#repeat-the-planning-and-handoff-benchmark).
-Compare your results with the [recorded trials and limitations](../../../../docs/2026-12-17-harbor-benchmark.md).
+The [full benchmark](../../../../docs/2026-12-17-full-harbor-benchmark.md)
+covers all 30 tasks on Codex and Claude. The [earlier planning benchmark](../../../../docs/2026-12-17-harbor-benchmark.md)
+documents the original eight tasks and grader changes.
 
 This directory is evaluator material: keep it away from the agent under test.
 
