@@ -47,8 +47,10 @@ def check(root=ROOT, tag=None, after=None):
         entry = entries[0]
         if entry.get("name") != NAME or entry.get("source") != source or "version" in entry:
             raise ValueError(f"Marketplace must reference the bundled plugin without duplicating version: {path}")
-    for file in ("skills/aw-setup/SKILL.md", "skills/aw-feature/SKILL.md",
-                 "scripts/setup_agents.py",
+    for file in (*(f"skills/aw-{stage}/SKILL.md" for stage in (
+                     "setup", "context", "feature", "discover", "domain", "design-system", "design",
+                     "architecture", "spec", "roadmap", "plan", "execute", "resume", "review")),
+                 "references/handoff.md", "scripts/setup_agents.py",
                  "skills/aw-eval/SKILL.md", "references/evals.md",
                  "evals/website/design.md", "evals/website/candidate.html",
                  "evals/website/control.html", "skills/aw-next/SKILL.md",

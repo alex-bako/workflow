@@ -6,16 +6,21 @@ description: Turn accepted product scope and domain language into dependency-ord
 # Roadmap
 
 Read [the shared contract](../../references/workflow.md), accepted PRD/domain
-sections, and existing architecture. Reuse an existing roadmap rather than reset it.
+sections, relevant architecture, stories, acceptance examples and design decisions.
+Reuse an existing roadmap. For a legacy brief, recover the same information from
+the available evidence without forcing a document migration.
 Follow the [planning output contract](../../references/planning.md#output-contract)
 for the roadmap index and milestone handoff documents.
 
-1. Define milestones by user-observable outcomes. Each tracer bullet exercises a
-   complete path through the layers it needs, including verification. Avoid
+1. Group user stories into milestones by user-observable outcome. Each tracer
+   bullet is one PR-sized task with an independently demonstrable path through
+   the layers it needs, including verification. Split a large story by scenario,
+   permission, platform or recovery path with a working result at each step. Avoid
    horizontal milestones such as “all tables, then all APIs, then all UI.” A wide
    mechanical change is its own prefactor bullet or an expand, migrate, contract
    sequence ([output contract](../../references/planning.md#output-contract)).
-2. For each stable slice ID record: outcome, requirement/term IDs, dependencies,
+2. For each stable slice ID record its outcome, story and acceptance IDs,
+   applicable design states and decisions, requirement/term IDs, dependencies,
    repository ownership, important contracts, acceptance examples and checks,
    exclusions, risks, and the sources to read first. Keep dependency relationships
    explicit and acyclic. Identify the earliest useful executable slice.
@@ -26,7 +31,8 @@ for the roadmap index and milestone handoff documents.
 4. Distinguish shipped/current behavior from intended behavior. Keep historical
    plans labeled as historical; maintain one current execution index. Update graph
    `depends_on` edges and requirement links if `aw-context` is in use.
-5. Write/update the product roadmap AND each milestone document (or the project's
+5. Check [coverage in both directions](../../references/handoff.md#coverage-check).
+   Write/update the product roadmap AND each milestone document (or the project's
    existing combined milestone sections). Link them by stable IDs. Each milestone
    must contain its outcome, entry dependencies, exit gate, scope/non-goals and
    vertical bullet specifications with requirement/domain references, acceptance

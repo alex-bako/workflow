@@ -24,12 +24,31 @@ Just describe your idea. The skill already knows to:
   numbered list you answer by number). It looks facts up in your code instead of
   asking, challenges terms that clash with the domain document and asks you to
   confirm before it calls planning done.
-- Establish domain vocabulary, examples, business rules and relevant boundaries.
-- Produce the PRD, product roadmap and milestone files, including vertical tracer
-  bullets, dependencies and acceptance criteria.
+- Write the PRD with you, including the user, success measure, business rules,
+  examples, classified requirements and what is out of scope.
+- For UI work, reuse the app's design system or propose the missing pieces.
+  Resolve design questions with a board or prototype and record your choice.
+- Plan the architecture, trace the failure path, and turn the requirements into
+  testable user stories. Review the specification and proposed split with you.
+- Write the roadmap and milestone files. Each task is one **vertical slice**
+  (a tracer bullet) small enough for a PR, with a working outcome and a check.
 
-**Planning stops before implementation.** You do not need to repeat these
-instructions in your prompt. Existing project documents and naming are reused.
+**Planning stops before implementation.** Bring any existing PRD, prototype or
+specification. The agent reuses your decisions and resumes at the first open
+question. Small changes can use sections in a single document. Backend work can
+skip the design steps.
+
+Include interactive prototyping in the request when you want to try the flow.
+
+```text
+$aw-feature Plan a retry flow for failed saves. Grill me on the PRD.
+Prototype the interaction locally with our existing components and sample data.
+Show me phone and desktop recovery before we settle the spec. No product edits.
+```
+
+[Walk through an example](docs/design-to-delivery.md) from interview to a
+delivery goal. The app keeps its own tokens, components, boards and exceptions.
+Codex or Claude Code can pick up from the same files.
 
 ### 2. Prepare a specific tracer bullet
 
@@ -41,7 +60,9 @@ Replace the ID and file path with yours. This checks current code and dependenci
 then produces the detailed implementation plan: the decisions it rests on with
 their sources, important contract snippets, and a check for every acceptance line
 with why it fails before the change. Use it when the selected bullet still needs
-detailed planning.
+detailed planning. The agent checks the selected design and specification
+against the actual references before work begins. If revisions disagree, it
+holds the affected work and shows you the difference.
 
 Before handing cards to `aw-next`, settle their open decisions while you are there:
 
@@ -196,10 +217,14 @@ stages are also available when you only need one part:
 
 | Skill | Use it for |
 | --- | --- |
-| `aw-feature` | An idea-to-planning interview, including domain and milestone documents |
+| `aw-feature` | One planning conversation from idea to PR-sized tasks |
 | `aw-discover` | A PRD only |
 | `aw-domain` | Domain vocabulary, examples, invariants and boundaries |
-| `aw-roadmap` | A roadmap and milestone files from accepted requirements |
+| `aw-design-system` | Reuse or define app-specific tokens, primitives, variants and usage rules |
+| `aw-design` | Create or reconcile screens, prototype a flow and capture the selected states |
+| `aw-architecture` | Decide boundaries, data flow, contracts, tradeoffs, recovery and rollout |
+| `aw-spec` | Map classified requirements to user stories, examples, design states and checks |
+| `aw-roadmap` | Group stories into milestones and independently verifiable vertical slices |
 | `aw-plan` | A detailed plan for one tracer bullet; `aw-plan ahead N` settles the next cards' decisions before delivery |
 | `aw-execute` | A bounded implementation or repair stage |
 | `aw-review` | Independent reviews, finding adjudication and verification |
@@ -207,6 +232,7 @@ stages are also available when you only need one part:
 | `aw-next` | Deliver the next tracer bullet from an issue board, then continue |
 | `aw-eval` | Evaluate a skill change against realistic scenarios; optional plugin development tool |
 | `aw-context` | Retrieve relevant Mem0 context and prepare worker briefs |
+| `aw-setup` | Install the bundled native profiles or configure Claude compaction |
 
 ## First-time setup
 

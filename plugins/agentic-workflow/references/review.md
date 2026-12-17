@@ -2,7 +2,8 @@
 
 ## Inputs to each independent reviewer
 
-- Slice objective, acceptance criteria, domain terms/invariants, explicit exclusions.
+- Slice objective, acceptance examples, domain and architecture invariants,
+  [approved design states](handoff.md#state-rows), exceptions and exclusions.
 - Repository/worktree and immutable base/head or working-tree fingerprint.
 - Changed files, relevant callers/contracts and instructions to inspect.
 - Evidence of checks already performed, with honest limitations.
@@ -100,7 +101,9 @@ records the choice; when the diff goes beyond it, or in doubt, use two reviewers
 user; an acceptance line or invariant shown not to hold. A purely visual difference is
 minor even when acceptance names the design, unless it hides or blocks something.
 Every other actionable finding is **minor**. The demonstrated impact decides, not the
-severity label.
+severity label. This classification controls rereview. A gate that stops with
+a known unmet design requirement still leaves acceptance blocked. Report the
+mismatch and ask for an explicit resolution before completion or merge.
 
 **A repair without a rereview** still needs proof: a test that fails before the fix and
 passes after, or for a visual difference a comparison with the approved design, and QA
@@ -187,16 +190,21 @@ finding IDs and resolution evidence across local and remote feedback.
 
 ## Browser and design QA
 
-For UI work, a verifier separate from the builder opens the preview of the reviewed
-version using available browser tools (native, CLI or MCP). The optional isolated
-worker launcher does not supply browser MCP tools; choose a capable native worker
-or shell-driven browser tooling rather than silently skipping QA.
+A verifier separate from the builder opens the reviewed version in a browser,
+simulator or device. Choose a worker with access to the required tools. The
+optional isolated launcher lacks browser MCP tools.
 
-Use the approved design/reference and acceptance criteria: routes, viewports,
-important interaction states and test data. Exercise controls and error paths;
-check layout, typography, content, overflow, keyboard access and relevant console/
-network failures. Save screenshots and expected/actual findings tied to criteria
-and the tested version. Recheck affected behavior after fixes.
+1. Open the approved reference independently. Reproduce each relevant
+   [state row](handoff.md#state-rows) with matching fixture, viewport, font,
+   scale and theme. Check existing component use and token bindings in source,
+   then compare rendered layout, type, color, spacing, content and overflow.
+   Use the app's visual diff tools or side-by-side captures and measurements.
+2. Exercise input, focus, error and recovery paths, platform accessibility and
+   relevant console or network failures. Verify motion and reduced motion by
+   interaction, recording or timing checks. Still images cannot prove transitions.
+3. Save reference and actual captures or links, expected versus actual results,
+   devices and tested revision per acceptance ID. Apply only scoped approved
+   exceptions. Recheck affected states and shared component consumers after fixes.
 
 A screenshot baseline detects changes; it does not prove a new design is correct.
 Compare with the approved artifact before accepting a new baseline. Do not weaken

@@ -32,12 +32,15 @@ docs and checkpoints are exact task artifacts. Do not save a duplicate transcrip
 or invoke another interviewer/model for every answer. Use a bounded scout/researcher
 only for an actual unknown; workers receive the existing compact context packet.
 
-A draft may use provisional choices, but a material open decision blocks accepted
-planning completion. Reuse explicit acceptance already present in the
-conversation. At the end show the concrete bundle and the slicing review below,
-and ask only for remaining material decisions and the user's confirmation;
-optional details can be explicitly deferred.
-Planning authorization permits writing these documents, not implementing the feature.
+Use provisional choices in drafts. Confirm the PRD's scope and success with the
+operator. Get a choice on material design alternatives before a builder relies
+on them. Show the resulting specification and slicing together when practical.
+Earlier explicit answers count across stages. Material questions block acceptance
+of affected work. Defer optional details explicitly.
+
+A planning request permits scoped documents and design artifacts. A runnable
+prototype needs prototyping scope and stays isolated from production code.
+Implementation and publication each require their own authority.
 
 ## Output contract
 
@@ -50,6 +53,14 @@ whole product PRD. For new layouts, use:
   accepted scope/non-goals, constraints, assumptions and open decisions.
 - `docs/domain/DOMAIN.md`: ubiquitous language, examples/counterexamples, invariants
   and boundaries only where meanings/rules differ. Reuse these terms everywhere.
+- `docs/design/SYSTEM.md`: app-owned token sources, components and usage rules.
+- `docs/design/<feature>.md`: selected states and revisions, prototypes and
+  [verification references](handoff.md#state-rows). Omit both design outputs for
+  non-visual work. Reuse existing app rules by link.
+- `docs/architecture/<feature>.md`: chosen boundaries, data flow, failure handling
+  and decisions. For a simple change use a section in the spec.
+- `docs/specs/<feature>.md`: classified requirements mapped to stories, acceptance
+  examples and checks, with applicable design and architecture links.
 - `docs/roadmap/ROADMAP.md`: current product direction, user-value milestone order,
   stable IDs, outcome/status, dependencies, scope/requirement links and links to
   each milestone document. This is the navigation index, not a second full spec.
@@ -65,8 +76,9 @@ verification approach, exclusions and first sources to inspect. Include negative
 permission and recovery behavior when relevant. Mark spikes with exit evidence.
 Do not turn layers such as database/API/UI into separate delivery milestones.
 
-Each acceptance line must be false before its bullet lands: not already true, not
-satisfiable only by a sibling, not a restatement of the request. A wide
+Each acceptance line describes an observable change that is false before its
+bullet lands. Keep already-passing constraints as regression checks. Apply the
+[coverage check](handoff.md#coverage-check) before accepting the split. A wide
 mechanical change (rename, signature or data migration) that cannot land as one
 green vertical slice is its own first bullet, a prefactor that makes the later
 bullets easy, or an expand, migrate and contract sequence of bullets.

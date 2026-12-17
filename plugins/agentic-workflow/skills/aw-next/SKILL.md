@@ -24,7 +24,9 @@ One pass = one bullet. Building a sibling bullet is a defect.
    resolved (`show` it); steward `sync` sets it in progress. Until then, or else,
    steward `claim` the first candidate. None: stop, report reasons and drift; for
    cards skipped with `open_decisions`, recommend `aw-plan ahead`.
-4. Dispatch `aw-planner` with the work order; the plan carries the acceptance lines
+4. [Reconcile accepted sources](../../references/handoff.md#before-building-or-resuming)
+   for the claimed work. Carry the applicable story, architecture and design
+   invariants into planning, builder, QA and router briefs. Dispatch `aw-planner` with the work order; the plan carries the acceptance lines
    verbatim, its decisions with sources, scope fence, acceptance checks that fail
    at the base commit and QA baselines. Answer its open decisions from the
    authority file, records and code, or raise the rest as open questions. Run the

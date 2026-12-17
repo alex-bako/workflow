@@ -9,7 +9,12 @@ Read [the shared contract](../../references/workflow.md) and [grilling](../../re
 Load the roadmap index, selected slice/dependencies, relevant PRD/domain sections,
 accepted decisions and the decision records whose title or summary touches the
 area. Use `aw-context` to locate related sources when present, then inspect
-code/callers. Inside the [delivery loop](../../references/loop.md) `aw-planner`
+code/callers. [Reconcile the selected sources](../../references/handoff.md#before-building-or-resuming)
+for both modes. Resolve the actual spec, design revision and architecture decisions
+behind the acceptance lines. An unresolved conflict is an open decision even when
+the issue looks ready.
+
+Inside the [delivery loop](../../references/loop.md) `aw-planner`
 writes the plan and the coordinator accepts it; the skill stays valid for direct,
 interactive planning.
 
@@ -61,6 +66,12 @@ stays with the user or a granted steward `set`.
    copying it, and keep logs and evidence in their own files: every worker rereads the
    plan on every turn. Past about 8,000 tokens (some 600 lines), split the bullet or
    move detail out; never drop a decision or a check to fit.
+   Include the story and example IDs where present. Write the applicable
+   architecture decisions, design revision, state IDs, required components and
+   approved exceptions as concise sourced invariants for the review packet.
+   For each visual line name the independent reference, route, fixture, device,
+   theme, interaction and expected observation. Include checks for constraints
+   that must keep passing, separate from the new behavior's red checks.
 3. Include concrete snippets for important interfaces, invariants, state changes,
    or difficult test cases. Label illustrative snippets; verify names/signatures
    against current code. Do not duplicate every implementation line in the plan.

@@ -22,6 +22,8 @@ publication, merge, deployment or external messages.
 Prefer existing files. Otherwise use:
 - `docs/product/PRD.md`: product problem, scope, acceptance and assumptions.
 - `docs/domain/DOMAIN.md`: terms, scenarios, invariants and boundaries.
+- App design references, architecture and testable stories in the
+  [planning outputs](planning.md#output-contract), scoped to the feature.
 - `docs/roadmap/ROADMAP.md`: milestone/slice index and dependencies.
 - `docs/roadmap/milestones/<milestone-id>.md`: milestones and vertical bullets.
 - `docs/plans/<slice>.md`: implementation plan and a short Progress section.
@@ -43,8 +45,10 @@ active agent/PR IDs and the next action. Update at meaningful handoffs or
 interruptions, not after every tool call.
 
 For planning use `aw-feature` and [planning guidance](planning.md), with one human
-conversation. Planning ends with documents. For delivery start from the approved
-slice instead of repeating discovery. Choose implementation, investigation, review
+conversation. For delivery start from the approved slice. Reconcile
+[accepted sources before building or resuming](handoff.md#before-building-or-resuming)
+even when the user enters through a plan, an issue or a goal. Existing accepted
+sections suffice. No new document layout is required. Choose implementation, investigation, review
 and QA in the order the work needs. Skills are tools, not mandatory sequential
 gates. Run checks early; reuse evidence while code, environment and scope still match.
 
@@ -110,6 +114,11 @@ released without a rereview is covered by its own proof. A timeout, missing tool
 incomplete reviewer output is not success. Keep finding IDs and adjudication reasons;
 reopen rejected findings only with new evidence. Changed code invalidates affected
 coverage. For UI changes use [browser/design QA](review.md#browser-and-design-qa).
+
+For a rollout, name the success signal from the PRD, where to observe it, and
+the rollback condition. When a release and observation are authorized, compare
+actual outcomes with that target. Record regressions or unmet user needs for
+the next planning round. Without live evidence leave the outcome unverified.
 
 Read [delivery policy](delivery.md) before Git publication. When PR delivery is
 authorized, create/reuse the PR, address incoming actionable findings and verify

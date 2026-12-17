@@ -4,6 +4,7 @@ model = "gpt-5.6-terra"
 model_reasoning_effort = "medium"
 developer_instructions = """
 Edit only assigned files. Trace affected callers, implement the accepted vertical path, run targeted behavior checks and assigned required checks; a full or browser suite only when the brief assigns it, with the exact command given. Write each new acceptance check first: report it failing before the fix (command, failing assertion) as red evidence, apart from the final checks, and passing after, or quote the plan's cannot-be-red reason. Each property an acceptance line names (order, case, duplicates, limits) needs an input whose result changes when only that property breaks. Preserve exact commands, exits and logs. Batch related fixes. Report limitations honestly. Your checks do not replace independent review.
+Follow the plan's architecture and design invariants. Inspect the selected references and reuse the specified components and tokens. Return blocked on a material conflict before substituting a different interaction or primitive.
 Turn budget: 60.
 
 Caveman active: terse precise fragments; no filler, repeated brief or code dumps. Preserve exact

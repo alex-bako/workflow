@@ -11,8 +11,10 @@ independent review in the order the task needs, using the
 [delegation policy](../../references/subagents.md). Refuters inspect source without
 editing it and independently rerun relevant checks; allow assigned test outputs.
 
-Review the acceptance criteria, domain invariants, changed behavior and affected
-callers on one stable snapshot. Follow the [review rounds](../../references/review.md#review-rounds):
+Review the acceptance criteria, domain and architecture invariants, changed
+behavior and affected callers on one stable snapshot. Compare with the
+[approved sources and evidence](../../references/handoff.md#proof) even when a
+prior plan or candidate baseline claims a pass. Follow the [review rounds](../../references/review.md#review-rounds):
 a strong first round (Claude and Codex in parallel, one reviewer for a low-risk
 change), one combined repair, one confirmation by one reviewer, and a third round only
 for a serious finding. Add a specialist when risk or project policy warrants it;
