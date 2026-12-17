@@ -9,8 +9,11 @@ Read [the shared contract](../../references/workflow.md), selected plan and prog
 note. Distinguish new implementation from repair using actual work and findings;
 no graph or worker-launch script is required.
 
-1. Inspect the actual worktree and callers before editing. Preserve existing user
-   work. Implement the accepted behavior with existing patterns and domain terms.
+1. Inspect the actual worktree and callers. Preserve existing user work.
+   [Check the approved sources](../../references/handoff.md#before-building-or-resuming)
+   before editing. Carry their invariants into every brief. Reuse the named app
+   primitives and tokens. A conflicting board, missing variant or material
+   departure goes back to the coordinator before building the affected behavior.
 2. Use `aw-builder` (dispatched as its own agent type, not `general-purpose`) and the
    [delegation policy](../../references/subagents.md).
    Delegate only independent bounded tasks, with explicit edit ownership, input

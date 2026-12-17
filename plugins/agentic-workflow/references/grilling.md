@@ -1,7 +1,7 @@
 # Grilling: the planning interview
 
-Every aw planning conversation (`aw-feature`, `aw-discover`, `aw-domain`,
-`aw-roadmap`, interactive `aw-plan` and `aw-plan ahead`) interviews this way.
+Use this interview for every planning skill, including design, architecture,
+specification and interactive slice planning.
 Adapted from the `grilling` skill in mattpocock/skills (MIT).
 
 ## Design tree and frontier
@@ -59,8 +59,8 @@ coordinator's call, recorded with its reason.
 - When the user states how something works, check the code and raise a
   contradiction as a question.
 - A question talk cannot settle (look and feel, a flow, how an API reads) leaves
-  the interview for a throwaway prototype or a spike with exit evidence and comes
-  back as a one-line answer.
+  the interview for [design and prototyping](../skills/aw-design/SKILL.md) or
+  a scoped spike with exit evidence. Record the choice and the selected revision.
 - Proportion: a small feature gets a short interview. Do not grill code-level
   detail of distant milestones. Round after round of new branches means the scope
   is too big: split it and grill the pieces. There is no question cap; the user

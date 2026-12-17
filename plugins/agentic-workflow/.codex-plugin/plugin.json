@@ -1,18 +1,18 @@
 {
   "name": "agentic-workflow",
-  "version": "0.10.0",
-  "description": "Human-led planning, coordinator-led delivery and recovery, independent verification and optional behavioral skill evals.",
+  "version": "0.11.0",
+  "description": "Interview the operator, design and specify a feature, plan its architecture and deliver verified vertical slices.",
   "author": {
     "name": "Alex Bako"
   },
   "skills": "./skills/",
   "interface": {
     "displayName": "Agentic Workflow",
-    "shortDescription": "Plan, build and resume with shared domain language.",
-    "longDescription": "Shared skills for feature interviews, domain language, roadmaps, slice planning, autonomous recovery, review and browser QA. Works directly from project documents without a scripted runtime; includes optional skill evals.",
+    "shortDescription": "Plan, design and verify vertical slices.",
+    "longDescription": "Shared skills turn a PRD into app-specific design decisions, architecture, testable user stories and PR-sized tasks. Resume from project documents and verify behavior against approved designs.",
     "developerName": "Alex Bako",
     "category": "Productivity",
     "capabilities": [],
-    "defaultPrompt": "Use aw-feature to turn my idea into product and milestone plans, or aw-resume to continue development."
+    "defaultPrompt": "Use aw-feature to interview me and plan my idea through design, architecture, specification and milestones."
   }
 }

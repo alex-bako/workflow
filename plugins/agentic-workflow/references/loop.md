@@ -69,7 +69,9 @@ and enforced at every later stage.
    the acceptance lines verbatim (it is the contract QA and reviewers read), lists
    the decisions it rests on with their sources, names the scope fence, maps every
    acceptance line to a check that fails at the base commit, and lists the QA
-   baselines that apply. The coordinator answers the planner's open decisions from
+   baselines that apply. [Check the sources](handoff.md#before-building-or-resuming)
+   before dispatch or resume. An unexplained conflict holds the affected work.
+   The coordinator answers the planner's open decisions from
    the authority file, records and code, or raises the rest as open questions.
    **Plan review**, when the bullet touches persisted data or migrations, auth or
    security, a contract across repositories or a decision record, or the plan is
@@ -195,7 +197,8 @@ the whole branch.
 - **Identity:** bullet id, worktree, base and head (the bullet's own base, not the
   default branch), or the working-tree fingerprint.
 - **Contract:** acceptance lines, scope fence and invariants, each copied word for
-  word with its own file and line; not paraphrased or merged, not whole documents.
+  word with its own file and line. Include the plan's applicable architecture
+  and design invariants, selected revision, states and approved exceptions.
 - **Change map:** changed files grouped by plan step, with the hunks that carry risk.
 - **Must read:** files or symbols outside the diff that the change can break
   (callers, contracts, tests), each with line range and a one-line reason.

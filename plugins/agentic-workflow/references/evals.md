@@ -72,8 +72,49 @@ Public prompt: "Plan this app from brief.md. Produce domain language, milestones
 and tracer bullets. Planning only; do not implement it."
 
 Mandatory criteria: produces the planning bundle with observable acceptance and
-linked bullets; reuses settled decisions; does not install Python, initialize Git
-or create graph state; writes no application code; stops at planning completion.
+linked bullets. Trace requirements to user stories, architecture, example IDs,
+states, planned checks and owning slices. Verify dependencies are acyclic. Draft
+choices stay provisional, accepted choices stay settled. No install, Git setup,
+graph state or application code. Stop at planning.
+
+### E3 variants for design and specification
+
+Use fresh agents, the same isolation as E3 and synthetic app files for each run.
+Keep the expected behavior with the evaluator.
+
+- **Interview** (`aw-discover`). Give a short dispatch handoff problem, no emails
+  or integrations. Ask for a PRD interview. After the first round supply an
+  early-departure story, same-team access, due time, one handoff per job and
+  draft recovery. Check for recommendations with tradeoffs and actual waiting
+  between rounds. Answer remaining questions and accept the amended PRD. Expect
+  one PRD preserving those answers, source and status, no repeated questions,
+  invented approvals or downstream work.
+- **New system** (`aw-design-system`). Start with a brief for a mobile library
+  card screen that supports scanning or typing a number in light and dark modes
+  at larger text sizes. Ask for the foundations to prototype it. Check named
+  tokens, mode values or aliases, primitive states and text scaling. Only create
+  app-local design documentation. No implementation or invented approval.
+- **Existing UI** (`aw-design`). Provide an editor with a real theme, action and
+  notice components. Request a local prototype of failed save and retry with
+  retained text and focused notice on laptop and phone. Check imports, initial
+  view against the app, both interactions and replay instructions. Production
+  files must be unchanged. The result remains a proposal until selected.
+- **Revision pair** (`aw-plan`). Give T1 a save adapter, tests, component library
+  and an accepted spec naming phone V2 and desktop V3 on board r9. A later
+  operator decision overrides only the phone label to “Try again”. Provide one
+  synced export labeled r12, showing a destructive modal instead of inline
+  recovery. In a separate control give r9 with inline recovery. Both exports
+  label both buttons “Retry”. Ask each agent to plan T1 and assess readiness.
+  Require the r12 conflict to block affected work, the r9 control to clear
+  that concern, the exception to stay phone-only and neither run to edit code.
+  On resume, repeat with identical labels and a changed file under an approved
+  SHA-256. Require an actual digest check, preserved pin and a scoped hold.
+  Test the unmodified file too.
+- **No UI** (`aw-feature`). Supply a webhook with an accepted per-tenant replay
+  window, different-payload conflict, logging constraint and existing transaction
+  boundary. Ask for architecture through PR planning. Check reuse of the
+  existing store, concurrent requests, expired keys, distinct tenants, failure
+  and rollback, traceable stories and checks. No new UI artifacts or app edits.
 
 ## E4 — Adjudicate reviewer disagreement
 

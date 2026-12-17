@@ -11,8 +11,10 @@ and Senior Staff Engineer together. For an idea-to-roadmap/milestone request,
 coordinate through `aw-feature` and the shared planning documents; a standalone PRD request
 still ends at this stage.
 
-1. Start from the user's description and existing product/docs/code. Summarize the
-   problem, intended user, desired outcome, and assumptions in a short draft.
+1. Inspect the description and existing product, docs and code. If the problem is
+   unclear, open with the last time it happened. Ask who did what, where the
+   workaround failed and what success would look like. Distinguish the operator's
+   decisions from evidence about end users. Capture one concrete journey.
 2. Grill the frontier in rounds. Cover actual user scenarios, current
    alternatives, success measures, scope/non-goals, constraints, risky
    integrations, and failure behavior as relevant. Recommend an answer and
@@ -20,7 +22,9 @@ still ends at this stage.
 3. Maintain a single PRD with stable requirement IDs. Include problem, users,
    primary flows, requirements and observable acceptance criteria, non-goals,
    constraints, risks, explicit assumptions, and unresolved decisions. Distinguish
-   must-have behavior from suggestions. Keep detailed examples in linked sections.
+   must-haves from suggestions. Classify the requirements into behaviors,
+   business rules, constraints and quality targets. Record its source and priority. Separate facts
+   from proposals. Keep linked examples for the stories in `aw-spec`.
 4. Use one lead document owner. Before acceptance offer the
    [fresh-eyes check](../../references/grilling.md#fresh-eyes-check) on the draft;
    reconcile findings into the same draft, not a second competing PRD. Do not invent

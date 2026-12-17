@@ -1,7 +1,7 @@
 {
   "name": "agentic-workflow",
-  "version": "0.10.0",
-  "description": "Human-led planning, coordinator-led delivery and recovery, independent verification and optional behavioral skill evals.",
+  "version": "0.11.0",
+  "description": "Interview the operator, design and specify a feature, plan its architecture and deliver verified vertical slices.",
   "author": {
     "name": "Alex Bako"
   }

@@ -105,7 +105,8 @@ class DocTests(unittest.TestCase):
     def test_every_planning_entry_point_grills_in_rounds(self):
         for rel in ("references/workflow.md", "references/planning.md", "skills/aw-feature/SKILL.md",
                     "skills/aw-discover/SKILL.md", "skills/aw-domain/SKILL.md", "skills/aw-roadmap/SKILL.md",
-                    "skills/aw-plan/SKILL.md"):
+                    "skills/aw-design-system/SKILL.md", "skills/aw-design/SKILL.md",
+                    "skills/aw-architecture/SKILL.md", "skills/aw-spec/SKILL.md", "skills/aw-plan/SKILL.md"):
             with self.subTest(rel):
                 self.assertIn("grilling.md", flat(rel))
                 self.assertNotRegex(flat(rel), r"(?i)one[- ](?:material |guided )?question[- ](?:at a time|per turn)|pending question")
@@ -114,6 +115,28 @@ class DocTests(unittest.TestCase):
                      "hard to reverse, surprising without its context and the result of a real tradeoff",
                      "The user then confirms", "A non-material choice is the coordinator's call"):
             self.assertIn(rule, grilling)
+
+    def test_planning_stages_are_discoverable_from_the_installed_entry_point(self):
+        journey = flat("skills/aw-feature/SKILL.md")
+        stages = ("discover", "domain", "design-system", "design", "architecture", "spec", "roadmap")
+        for stage in stages:
+            name = f"aw-{stage}"
+            with self.subTest(stage=name):
+                self.assertIn(f"(../{name}/SKILL.md)", journey)
+                skill = (PLUGIN / "skills" / name / "SKILL.md").read_text()
+                self.assertTrue(skill.startswith(f"---\nname: {name}\ndescription: "))
+                self.assertIn(f"| `{name}` |", (ROOT / "README.md").read_text())
+
+    def test_delivery_paths_and_both_clients_carry_design_evidence(self):
+        for stage in ("plan", "next", "execute", "resume"):
+            with self.subTest(stage=stage):
+                self.assertIn("handoff.md#before-building-or-resuming", flat(f"skills/aw-{stage}/SKILL.md"))
+        for role, phrase in (("builder", "specified components and tokens"),
+                             ("qa", "approved revision for each required state"),
+                             ("router", "state IDs and approved exceptions")):
+            for path in (f"agents/aw-{role}.md", f"codex-agents/aw-{role}.toml"):
+                with self.subTest(path=path):
+                    self.assertIn(phrase, flat(path))
 
     def test_loop_asks_open_decisions_in_one_round_and_gates_cards_with_open_decisions(self):
         for rel in ("agents/aw-planner.md", "codex-agents/aw-planner.toml"):

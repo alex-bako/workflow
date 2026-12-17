@@ -37,14 +37,17 @@ class ReleaseTests(unittest.TestCase):
                 release.check(root)
             manifest.write_text(original)
             release.check(root)
-            for name in ("skills/aw-next/SKILL.md", "codex-agents/aw-arbiter.toml", "agents/aw-planner.md",
+            for name in ("skills/aw-design-system/SKILL.md", "skills/aw-design/SKILL.md",
+                         "skills/aw-spec/SKILL.md", "skills/aw-architecture/SKILL.md", "references/handoff.md",
+                         "skills/aw-next/SKILL.md", "codex-agents/aw-arbiter.toml", "agents/aw-planner.md",
                          "codex-agents/aw-planner.toml", "models.json"):
                 with self.subTest(missing=name):
                     packaged = root / release.PLUGIN / name
+                    original = packaged.read_bytes()
                     packaged.unlink()
                     with self.assertRaisesRegex(ValueError, name):
                         release.check(root)
-                    packaged.write_text("restored")
+                    packaged.write_bytes(original)
             market = root / '.agents/plugins/marketplace.json'
             value = json.loads(market.read_text())
             value['plugins'][0]['source']['path'] = '../../outside'
