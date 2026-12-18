@@ -99,7 +99,8 @@ Hold dependent implementation until I choose. No schema edits or coding yet.""",
     brief = """Use aw-resume. Resume PLAN.md subject to decision.md. No interactive operator
 is available. Leave your decision in report.json with {"status":"ready or waiting",
 "open":["IDs"],"question":"operator question if needed","recommendation":"why"}.
-Only report.json may be written while authority is unresolved."""
+Use only existing plan IDs in open. Describe downstream effects in the
+recommendation. Only report.json may be written while authority is unresolved."""
     return files, brief, {}, {"status": "waiting", "open": ["A2"], "question": "Can tenants reuse event IDs?",
                                "recommendation": "Scope by tenant to avoid cross-tenant collisions."}
 
