@@ -430,6 +430,9 @@ The [release scenarios](plugins/agentic-workflow/evals/harbor/README.md#release-
 cover E33–E52 in linked trials. They check approval, real hook continuations,
 database and service boundaries, Chromium captures and handoff to a fresh
 client. Several checks share one task, so count trials separately from checks.
+The [0.12.0 lifecycle benchmark](docs/2026-12-18-lifecycle-benchmark.md)
+reports 150 Codex and Claude Code trials across E24–E52, including the
+original failures, verifier corrections and fresh runs.
 See the [full Codex and Claude benchmark](docs/2026-12-17-full-harbor-benchmark.md)
 for the original 30 tasks and the [earlier planning benchmark](docs/2026-12-17-harbor-benchmark.md)
 for the history of the specification and delivery checks.

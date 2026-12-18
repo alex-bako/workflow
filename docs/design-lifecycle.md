@@ -108,6 +108,7 @@ the row error. In the follow-up, both clients cited files separately,
 described the rows correctly and left selection open. Both controls behaved
 as expected. Keep this follow-up separate from the first five cases.
 
-This pilot establishes a repeatable check for these tasks. The design stages
-still need repeated runs on the same revision and rendered evidence before
-rating visual work well covered.
+The subsequent [0.12.0 benchmark](2026-12-18-lifecycle-benchmark.md)
+repeated the design tasks and added rendered Chromium evidence for clean
+and faulty screens. The results cover those fixtures. Visual quality on
+larger apps and native devices still needs separate evaluation.

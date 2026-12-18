@@ -1,6 +1,6 @@
 {
   "name": "agentic-workflow",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "description": "Interview the operator, design and specify a feature, plan its architecture and deliver verified vertical slices.",
   "author": {
     "name": "Alex Bako"
