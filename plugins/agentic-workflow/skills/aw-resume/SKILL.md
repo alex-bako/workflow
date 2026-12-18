@@ -10,7 +10,10 @@ no Python scripts, graph run, JSON evidence or special setup is required.
 
 1. Locate the requested plan and its Progress section or existing handoff. Inspect
    repository/worktree, code changes and dependencies. Reuse accepted product/domain
-   decisions. For a partially planned feature use the
+   decisions. Keep existing requirement and decision IDs. List unsettled
+   decisions separately from the work they hold. A blocked downstream step
+   does not reopen its approved requirements. Do not invent IDs to label it.
+   For a partially planned feature use the
    [execution graph](../../references/planning.md#execution-graph) to locate
    the first unmet condition in scope. Start a brief progress note if absent;
    do not restart feature discovery.
