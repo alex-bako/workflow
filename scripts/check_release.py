@@ -52,6 +52,7 @@ def check(root=ROOT, tag=None, after=None):
                      "design-research", "design-direction", "design-system", "design", "prototype", "design-review",
                      "architecture", "spec", "roadmap", "plan", "execute", "resume", "review")),
                  "references/handoff.md", "references/architecture.md", "references/quality.md",
+                 "references/completion.md", "hooks/hooks.json", "hooks/workflow.py",
                  "THIRD_PARTY_NOTICES.md", "scripts/setup_agents.py",
                  "skills/aw-eval/SKILL.md", "references/evals.md",
                  "evals/website/design.md", "evals/website/candidate.html",

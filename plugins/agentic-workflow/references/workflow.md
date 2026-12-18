@@ -40,6 +40,12 @@ authority prevents progress, hold the affected work and continue independent
 work within scope. Report what remains unverified. Never weaken a requirement
 or substitute an unapproved design or architecture to finish.
 
+## Optional completion check
+
+If the operator enabled workflow hooks, follow the [checkpoint protocol](completion.md)
+for this task. Otherwise keep using Progress directly. The same approval,
+testing, independent review and QA requirements apply either way.
+
 ## Artifacts and context
 
 Prefer existing files. Otherwise use:
