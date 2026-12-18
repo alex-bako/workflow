@@ -10,7 +10,10 @@ no Python scripts, graph run, JSON evidence or special setup is required.
 
 1. Locate the requested plan and its Progress section or existing handoff. Inspect
    repository/worktree, code changes and dependencies. Reuse accepted product/domain
-   decisions. Start a brief progress note if absent; do not restart feature discovery.
+   decisions. For a partially planned feature use the
+   [execution graph](../../references/planning.md#execution-graph) to locate
+   the first unmet condition in scope. Start a brief progress note if absent;
+   do not restart feature discovery.
    A planning-only request stays planning-only until implementation is authorized.
    For a goal record which slices it covers, its stop condition, required evidence
    and publication limits. Work through dependency-ready slices within that scope.

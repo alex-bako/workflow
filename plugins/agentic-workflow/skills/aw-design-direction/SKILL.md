@@ -17,11 +17,18 @@ the existing system unless the operator asks to explore a departure.
    Show how type, color, imagery and motion support each choice. Label each
    alternative with a stable ID and revision. Within document-only scope use
    existing artifacts or annotated wireframes and flag missing render proof.
-3. Compare task success, readability, accessibility, platform fit and reuse
-   costs. Recommend one and explain a reason to choose the other. Present
-   the actual artifacts together. Identify which questions require interaction.
+3. Show the studies together at the same scale. Start with the first thing
+   the user should notice and the action they should take. For each option
+   point to the design choice that helps and the one that could get in the
+   way. Stress the deciding difference with the same hard case, such as a
+   long translation or interrupted task. If the alternatives behave and read
+   identically, revise them or explain why only one is viable.
+   Compare readability, accessibility, platform fit and reuse costs.
+   Separate predicted effects from observed task results. Recommend one,
+   explain when the other wins and ask one concrete tradeoff question.
 4. [Ask for selection](../../references/grilling.md). Leave the direction
-   open until the operator chooses. For a hybrid, compose and show the new
+   open until the operator chooses. A comment on a single property settles
+   only that property. For a hybrid, compose and show the new
    revision before treating it as selected. Record sources, rejected options,
    rationale and decision scope in the feature document or
    `docs/design/DIRECTION.md`. Direction approval covers only the named

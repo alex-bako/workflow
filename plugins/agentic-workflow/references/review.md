@@ -208,6 +208,21 @@ optional isolated launcher lacks browser MCP tools.
    devices and tested revision per acceptance ID. Apply only scoped approved
    exceptions. Recheck affected states and shared component consumers after fixes.
 
+If captures differ, first repeat with the same data, loaded fonts, animation
+phase and display scale. Inspect computed values or native properties to
+separate rendering noise from changed layout, typography or token use. Check
+the behavior behind similar pixels, including tab order and retained input.
+Do not silently expand tolerances, mask differences or change the reference.
+If the environment cannot be matched, report the affected comparison as
+unverified and retain any independent behavioral findings.
+
+Give each required state a result with its evidence. A demonstrated mismatch
+is a failure. A missing required check stays unverified even when other
+checks passed. An accepted exception covers only its named difference.
+For repairs preserve the failing evidence, replay the original reproduction
+on the new snapshot and check an adjacent unaffected state when shared logic
+changed. Leave the repair to the authorized builder.
+
 A screenshot baseline detects changes; it does not prove a new design is correct.
 Compare with the approved artifact before accepting a new baseline. Do not weaken
 assertions or refresh baselines merely to make failures disappear. If design intent

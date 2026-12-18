@@ -19,13 +19,20 @@ revision read-only. For shipped code use [implementation QA](../../references/re
    Inspect hierarchy, language, contrast, text scaling, reachability, keyboard
    and focus, supported widths, motion and component reuse where evidence
    permits. Check feasibility against platform and app constraints.
-3. For each actionable issue give the state, requirement or invariant, expected
+3. On rendered work, inspect the whole screen first. Name the apparent
+   primary action and reading order before zooming in. Compare those with
+   the task. Inspect alignment, type hierarchy, density, spacing and grouping
+   across adjacent states. Check whether a competing action, truncated label
+   or change of position could cause a mistake. Point to a specific element
+   and consequence. A predicted usability risk stays a hypothesis until
+   tested. With a trace alone, limit findings to recorded behavior.
+4. For each actionable issue give the state, requirement or invariant, expected
    and observed result, reproducible evidence, impact and smallest correction.
    A blocked task is a blocker. A substantial obstacle with a workaround is
    major. A smaller demonstrated mismatch is minor. Keep taste and optional
    improvements advisory. Missing evidence is unverified. Do not invent a
    defect, an approval or a pass.
-4. Return findings, advisories, coverage gaps and checked states separately.
+5. Return findings, advisories, coverage gaps and checked states separately.
    A clean review requires the relevant checks to have run. The coordinator
    fixes verified discrepancies within scope and rechecks affected states.
    Reopen a closed finding only with new evidence. If a fix changes intent,

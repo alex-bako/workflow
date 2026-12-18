@@ -25,6 +25,10 @@ feature, limit work to its surfaces, modes and states. Skip non-visual work.
    semantic roles over raw values at the point of use. Name the states and behavior
    each primitive owns, including focus, contrast, touch targets, text scaling and
    reduced motion where applicable. Show them together in a sample or state table.
+   For each proposed primitive, label its parts, what the caller supplies,
+   allowed combinations and fallback when content grows. Exercise the same
+   control in contrasting states on the representative screen before
+   generalizing. Document where a composition is sufficient.
    Keep the proposal provisional until the operator accepts it.
 4. Write or update the app's system reference. For each relevant role give its
    token/alias, mode values or source, component and variant, usage, and how to
@@ -37,7 +41,13 @@ feature, limit work to its surfaces, modes and states. Skip non-visual work.
    When interchange helps, map types, units, aliases and modes explicitly using
    the [design handoff](../../references/handoff.md#portable-design-sources).
    Keep app-specific values and instructions out of the plugin and global profile.
-5. Check every proposed screen element maps to an existing or proposed primitive.
+5. Follow each changed alias to a resolved value in each affected mode.
+   Flag cycles, missing values, unintended fallbacks and overrides that
+   bypass the role even when the current colors match. For a migration,
+   compare the same consumer before and after the change. Verify an
+   unaffected consumer too. If only a proposal exists, specify the check
+   and leave its result open.
+   Check every proposed screen element maps to an existing or proposed primitive.
    Report gaps, decisions, status and the app-local path. Under planning scope,
    leave production tokens, code and dependencies untouched. Implementing a
    reusable primitive belongs to its first consuming slice unless separately

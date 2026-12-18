@@ -14,7 +14,11 @@ the choices. Skip work if existing evidence answers it.
    use a runnable preview. Prefer the app's component explorer or native
    preview, then a disposable local screen. A headless model can demonstrate
    state transitions only. In documents-only scope supply an annotated
-   walkthrough and name what remains unverified.
+   walkthrough and name what remains unverified. For a new product without
+   a component library, use a small isolated mock with the proposed tokens.
+   Mark each substitute and which claims depend on replacing it. Choose the
+   target runtime for native keyboard, back navigation and gesture questions.
+   A phone-sized browser cannot settle those questions for a native app.
 2. With prototyping authority, use the app's actual tokens, variants and
    import paths. Isolate files from production entry points and builds.
    Use synthetic fixtures, stub side effects, and provide a reset. Keep real
@@ -24,7 +28,11 @@ the choices. Skip work if existing evidence answers it.
    interruption through recovery, including repeated actions where relevant.
    Observe retained input, focus and feedback. Check the relevant input,
    theme and motion settings on a capable surface. Record missing coverage.
-4. Deliver the preview location, start and reset steps, fixture, revision,
+4. Reset, then repeat the decisive interaction from the documented entry
+   point. Check that the second attempt starts clean. If ephemeral tool
+   state is required, provide a portable export or record the replay gap.
+   Say which hypothesis the observation supports, contradicts or leaves open.
+   Deliver the preview location, start and reset steps, fixture, revision,
    expected and observed behavior by state, evidence and limitations.
    [Ask only about unresolved choices](../../references/grilling.md).
    Return results to the design owner. Prototype files remain disposable

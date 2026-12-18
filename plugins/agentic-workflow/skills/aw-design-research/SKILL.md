@@ -19,7 +19,10 @@ general survey when an existing decision already answers it.
    inaccessible, mark it unavailable. Never fill gaps from memory. Check
    each citation opens independently and verify quantities, labels and
    relationships against the original before presenting the comparison.
-3. Explain which constraint each pattern addresses, where it breaks down
+3. Check for a counterexample under the user's constraints. If sources
+   disagree, name the differing context and what a small trial could settle.
+   A popular pattern alone says nothing about task success.
+   Explain which constraint each pattern addresses, where it breaks down
    for this audience and how to test the transferable idea in this app.
    Keep the app's visual identity and avoid importing other products' assets.
 4. Give a recommendation with a credible alternative and the remaining

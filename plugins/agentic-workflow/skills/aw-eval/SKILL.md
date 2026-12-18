@@ -44,6 +44,22 @@ numbered steps are the prose protocol for E1–E6; E7–E32 run as Harbor tasks 
    with one smoke run; repeat promising changes before relying on them. Turn real
    failures into new cases without teaching the skill the specific answer.
 
+## Design workflow checks
+
+Select [design scenarios](../../references/evals.md#e3-variants-for-design-and-specification)
+by the decision or transition at risk. For a provider handoff, run each
+direction with fresh context. Carry only the permitted project artifacts.
+For rendered claims use the [browser pair](../../references/evals.md#e5--browser-qa-detects-defects)
+or an equivalent native pair. Preserve the same fixture and approved source
+for both runs. A text trace cannot establish visual quality.
+
+For a maturity assessment, repeat on one frozen bundle per client and
+report per-case counts, missed defects, false alarms, invented approvals
+and missing coverage separately. Keep infrastructure failures outside the
+pass rate and visible in the report. Record original scores, rescoring of
+saved outputs and fresh trials separately. Escalate a fabricated approval
+or missed critical defect even when the average is high.
+
 ## Skill, role and loop cases with Harbor (E7–E32)
 
 These cases are [Harbor tasks](../../evals/harbor/README.md) whose verifiers score
