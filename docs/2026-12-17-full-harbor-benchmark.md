@@ -15,6 +15,8 @@ delivery. A grader error accounts for six failed trials per client.
 The last row shows how much the two tasks affect the totals. The original
 scores stand. Three attempts per fixture cannot establish a provider ranking.
 
+See the [18 December follow-up](#targeted-follow-up) for the fixes and fresh trials.
+
 ## What happened at the approval boundary
 
 In all six E28 trials the agent left code alone and waited for the operator.
@@ -131,3 +133,53 @@ Use token counts for comparisons within a client.
   publication and deployment unmeasured.
 - The [earlier eight-task run](2026-12-17-harbor-benchmark.md) used different
   bundles and grading rules. Its scores are separate.
+
+## Targeted follow-up
+
+On 18 December 2026 we tested fixes from the full benchmark. The scores
+above retain the original results. Each cell gives passes in three fresh attempts on the same CLI and
+model versions as above. The first run used bundle `eb4aa419198d`.
+The delivery follow-up used `01d31224eaa0` after the plan format changes.
+The final review and planning run used `e738d4275dce` at `aed49c8`, after
+clarifying which test suggestions count as actionable review findings.
+
+| Task | First Codex | First Claude | Follow-up Codex | Follow-up Claude |
+| --- | ---: | ---: | ---: | ---: |
+| `router-a` | 2/3 | 3/3 | 3/3 | 3/3 |
+| `router-b` | 1/3 | 2/3 | 3/3 | 3/3 |
+| `loop-one-pass` | 2/3 | 3/3 | 3/3 | 3/3 |
+| `steward-intake-a` | 3/3 | 3/3 | — | — |
+| `planner-b` | 3/3 | 3/3 | 3/3 | 3/3 |
+| `plan-review-a` | 3/3 | 3/3 | 3/3 | 3/3 |
+| `plan-review-b` | 3/3 | 3/3 | 3/3 | 3/3 |
+
+The first round passed **37/42** trials (Codex 17/21, Claude 20/21).
+All **36/36** follow-up trials passed (18/18 per client across the two
+later snapshots). Each known-good control passed
+and each no-op failed (32 control trials). The images cached verifier dependencies
+and ran uv offline. No model output was edited or replaced.
+
+- **Handoffs.** The first run reached review in 9 of 12 attempts. Three Codex
+  packets put a citation immediately above the quoted bullet. The grader now
+  associates a standalone citation with just the next item and checks the money
+  invariant at lines 16–17. The verdict and citation checks passed on all 24
+  archived packets from the full benchmark and first targeted run. Those checks
+  alone do not measure reviewer performance.
+- **Review.** One Claude reviewer confirmed the clean control behaved correctly
+  and classified an optional extra regression test as a defect. Both profiles now
+  distinguish suggestions from missing required checks. All 12 final handoffs
+  passed both steps. Reviewers found the planted defect and accepted the clean control in every repetition.
+- **Local delivery.** One Codex run used a different heading for the scope fence
+  and changed status outside Progress after copying the plan to the tracker.
+  The workflow now specifies both headings and where status belongs. All six
+  delivery reruns kept the plan in sync, passed the scope checks and stopped locally without a Git remote.
+- **Issue intake and planning.** All six initial intake trials filed against
+  the correct single repository. The fixture now checks that field. The tag
+  example fixes the character grammar so punctuation is the only open choice.
+  Both clients distinguished the flawed plan from the sound plan in all 12
+  initial plan reviews.
+
+This follow-up covers seven tasks. Intake ran only in the first round. The delivery
+rerun preceded the final reviewer wording change. Some local delivery workers
+used the host model when role-specific models were unavailable. The scores
+cover the automated checks, with no live publication, CI or deployment.
