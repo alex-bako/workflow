@@ -39,7 +39,7 @@ class WorkflowHooks(unittest.TestCase):
         data = {"mode": "verify", "phase": phase, "status": "active", "snapshot": "r3", "ui": False}
         self.file.write_text(json.dumps(data))
         context = self.run_hook("SessionStart", source="startup")["hookSpecificOutput"]["additionalContext"]
-        data["session"] = re.search(r"session key ([0-9a-f]{16})", context)[1]
+        data["session"] = re.search(r'"session": "([0-9a-f]{16})"', context)[1]
         self.file.write_text(json.dumps(data))
         return data
 

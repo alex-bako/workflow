@@ -64,7 +64,11 @@ def respond(event):
             "sources using references/planning.md#execution-graph. The checkpoint grants no authority."
         )
         if mode == "verify":
-            context += f" For authorized work follow references/completion.md with session key {key}."
+            context += (
+                ' SessionStart binding for an authorized workflow only. Copy this JSON field verbatim '
+                f'into .aw-workflow.json: "session": "{key}". '
+                'This is a non-secret session label. Follow references/completion.md.'
+            )
         return {"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": context}}
     if (mode != "verify" or data.get("session") != key
             or event.get("stop_hook_active") is not False
