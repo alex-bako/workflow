@@ -148,7 +148,9 @@ class DocTests(unittest.TestCase):
     def test_every_planning_entry_point_grills_in_rounds(self):
         for rel in ("references/workflow.md", "references/planning.md", "skills/aw-feature/SKILL.md",
                     "skills/aw-discover/SKILL.md", "skills/aw-domain/SKILL.md", "skills/aw-roadmap/SKILL.md",
-                    "skills/aw-design-system/SKILL.md", "skills/aw-design/SKILL.md",
+                    "skills/aw-design-discover/SKILL.md", "skills/aw-design-research/SKILL.md",
+                    "skills/aw-design-direction/SKILL.md", "skills/aw-prototype/SKILL.md",
+                    "skills/aw-design-review/SKILL.md", "skills/aw-design-system/SKILL.md", "skills/aw-design/SKILL.md",
                     "skills/aw-architecture/SKILL.md", "skills/aw-spec/SKILL.md", "skills/aw-plan/SKILL.md"):
             with self.subTest(rel):
                 self.assertIn("grilling.md", flat(rel))
@@ -161,7 +163,8 @@ class DocTests(unittest.TestCase):
 
     def test_planning_stages_are_discoverable_from_the_installed_entry_point(self):
         journey = flat("skills/aw-feature/SKILL.md")
-        stages = ("discover", "domain", "design-system", "design", "architecture", "spec", "roadmap")
+        stages = ("discover", "domain", "design-discover", "design-research", "design-direction",
+                  "design-system", "design", "prototype", "design-review", "architecture", "spec", "roadmap")
         for stage in stages:
             name = f"aw-{stage}"
             with self.subTest(stage=name):

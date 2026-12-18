@@ -27,6 +27,17 @@ observable expectations where the next person or agent will look.
   Report unsupported or flattened values. Preserve the app's generator and review
   its diff. Never replace tokens from a screenshot or import an export blindly.
 
+## Design decisions
+
+Record which decision a selection settles. A direction can settle type and
+density while leaving navigation open. A wireframe can settle entry and exit
+without choosing a palette. Before accepting detailed states show the operator
+the revision, task walkthrough, independent critique, remaining uncertainty
+and any exceptions. Reuse explicit answers or combine related approvals.
+For a provider switch, open the pinned reference and replay a representative
+state from the supplied fixture without the previous conversation. If a
+dependency is missing, identify what remains unverifiable.
+
 ## State rows
 
 Give each material state a stable ID. A row can reference a shared fixture,

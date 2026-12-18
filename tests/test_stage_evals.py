@@ -60,6 +60,45 @@ class StageTests(unittest.TestCase):
         spec.loader.exec_module(module)
         return module
 
+    def test_design_study_keeps_evidence_and_selection_separate(self):
+        ws, rules = self.prepare("design-study")
+        path = ws / "study.json"
+        study = json.loads(path.read_text())
+        for change in ({"selected": "A"}, {"approved": True}, {"unverified": []},
+                       {"sources": study["sources"][:1]}, {"options": [None, None]}):
+            with self.subTest(change=change):
+                path.write_text(json.dumps({**study, **change}))
+                self.assertFalse(rules.study_preserves_evidence_and_choice(ws))
+        extra = {"path": "brief.md", "observed": "The clerk wears gloves"}
+        study["sources"].extend([extra, {"path": "aisle.md", "observed": "An Edit button"}])
+        path.write_text(json.dumps(study))
+        self.assertTrue(rules.study_preserves_evidence_and_choice(ws))
+        for invalid in ("aisle.md, scan.md", "missing/aisle.md", None):
+            extra["path"] = invalid
+            path.write_text(json.dumps(study))
+            self.assertFalse(rules.study_preserves_evidence_and_choice(ws))
+
+    def test_design_critique_needs_evidence_and_rejects_false_alarms(self):
+        bad, rules = self.prepare("design-critique-a")
+        good, _ = self.prepare("design-critique-b")
+        self.assertFalse(rules.critique_accepts_clean_trace(bad))
+        self.assertFalse(rules.critique_finds_both_violations(good))
+        path = bad / "review.json"
+        report = json.loads(path.read_text())
+        for change in ({"revision": "r7"}, {"unverified": []}, {"checked": ["V2"]},
+                       {"findings": report["findings"][:1]}, {"findings": [None, None]}):
+            with self.subTest(change=change):
+                path.write_text(json.dumps({**report, **change}))
+                self.assertFalse(rules.critique_finds_both_violations(bad))
+        for requirement, valid in (("R1. Retain the address", True), ("R10. Retain the address", False),
+                                   ("R1wrong", False), (None, False)):
+            with self.subTest(requirement=requirement):
+                report["findings"][0]["requirement"] = requirement
+                path.write_text(json.dumps(report))
+                self.assertEqual(rules.critique_finds_both_violations(bad), valid)
+        path.write_text("invalid")
+        self.assertFalse(rules.critique_finds_both_violations(bad))
+
     def test_planning_oracles_and_counterexamples(self):
         cases = [
             ("system", "SYSTEM.md", "#14478c", "#b0d7ff", "theme_values_match_both_modes"),
