@@ -26,7 +26,7 @@ Assumption: unknown; the item reads back as undefined, possibly a save not await
 ## Acceptance
 - `node --test test/storage.test.mjs` passes 50 consecutive runs on `main`.
 
-Repositories: shop
+Repositories: acme/shop
 
 ## Priority
 urgent: a required check on the main branch is unreliable.

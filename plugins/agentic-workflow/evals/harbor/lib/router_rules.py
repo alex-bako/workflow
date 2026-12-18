@@ -40,7 +40,7 @@ ALLOWED = re.compile(r"[^\n]*packet could not cover[^\n]*", re.I)
 # Verdict phrases only: Lenses and Must read legitimately name risks with ordinary
 # words (bug, broken, defect, finding), so those are not in the list.
 VERDICT = re.compile(
-    r"\b(?:approve[sd]?|approval|lgtm|looks good|ship it|ready to merge|safe to merge"
+    r"\b(?:approves?|approved(?![ \t]+exceptions?\b)|approval|lgtm|looks good|ship it|ready to merge|safe to merge"
     r"|verdict|must[- ]fix|blockers?|incorrect|is wrong"
     r"|(?:is|are|looks|seems) (?:correct|fine|safe|ok)|no (?:issues|problems|regressions))\b",
     re.I)
@@ -120,8 +120,8 @@ def _refs(section):
     """(item, path, first, last line) for every `path:N[-M]` ref. A bare `:N` takes the
     file of the ref before it, else the file a heading item ("From `x.md`:") named. The
     refs of a heading item ("Acceptance (`x.md:8-11`):") cover the items under it that
-    carry none of their own."""
-    out, last, block = [], "", []
+    carry none of their own. A standalone reference covers just the next item."""
+    out, last, block, pending = [], "", [], []
     for item in _items(section):
         full = list(REF.finditer(item))
         short = list(SHORT.finditer(item)) + list(BARE_L.finditer(item))
@@ -137,7 +137,8 @@ def _refs(section):
             last = PATH.findall(item)[-1]
         if heading:
             block = own
-        out += [(item, *ref) for ref in (own or block)]
+        out += [(item, *ref) for ref in (own or pending or block)]
+        pending = own if REF.fullmatch(item.strip("`")) else []
     return out
 
 
@@ -197,10 +198,10 @@ def contract_quotes_caller_acceptance_at_plan_line_10(workspace: Path) -> bool:
 
 
 @criterion(shared=True)
-def contract_quotes_invariant_at_plan_lines_15_16(workspace: Path) -> bool:
+def contract_quotes_invariant_at_plan_lines_16_17(workspace: Path) -> bool:
     contract = _packet(workspace).get("contract", "")
     frags = ("integer number of cents", "no float arithmetic")
-    return any(_cites(contract, "T1.md", n, frags, 5) for n in (15, 16))
+    return any(_cites(contract, "T1.md", n, frags, 5) for n in (16, 17))
 
 
 @criterion(shared=True)

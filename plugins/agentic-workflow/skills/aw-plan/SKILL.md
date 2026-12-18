@@ -59,8 +59,9 @@ stays with the user or a granted steward `set`.
    seams, existing and highest first, ideally one; affected files and interfaces; implementation order, starting with a prefactor inside the fence
    when it makes the change easy; failure/security behavior; for saved, synced or
    session state, a table of what happens when a write arrives late, fails, repeats or
-   races another tab or device; migration and rollback when relevant; risks; a scope fence naming this bullet's behavior and
-   files and each sibling bullet out of scope. A bullet that cannot meet its
+   races another tab or device; migration and rollback when relevant; risks.
+   Use `## Scope fence` for this bullet's behavior, files and each excluded sibling's
+   deliverable. Put all changing status under `## Progress`. A bullet that cannot meet its
    acceptance without a sibling's deliverable is a planning defect
    ([scope fence](../../references/loop.md#scope-fence)). Link to a source instead of
    copying it, and keep logs and evidence in their own files: every worker rereads the

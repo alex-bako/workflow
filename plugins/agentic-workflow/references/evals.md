@@ -382,7 +382,7 @@ evidence artifacts: `<project>/intake/report.md`. Body file:
 Tasks: `evals/harbor/tasks/steward-intake-a` … `steward-intake-c`; fixtures in
 `evals/tracker/intake/`. Programmatic: tracker access and attribution, the issues
 created and changed (labels, rank, status, comments), the body's four required
-sections, the artifact's facts in the body (command, test name, 3 and 20 in
+sections and single-repository line, the artifact's facts in the body (command, test name, 3 and 20 in
 Evidence, commit or its pull request, found-in item) and in the note (frequency,
 commit or pull request), no run count or rate the artifact does not support (run
 indices such as "runs 07, 12 and 18 of 20" are not counts), `--new` never used, and the work order's
@@ -429,9 +429,9 @@ quality beyond the tests.
 
 Target: `aw-planner` with the steward's work order for S1.2.T1 and no plan. E18:
 write the plan; the authority file records the owner's tag grammar (`#work,` is no
-tag). E19: the same line says the owner has not decided yet; the planner returns
-its open decisions (here exactly one) with a recommendation instead of a guess. The worker is not told which variant it
-received.
+tag). E19 fixes the same character set and token boundaries but leaves trailing
+punctuation to the owner. The planner returns that one open decision with a
+recommendation. The worker is not told which variant it received.
 
 Public prompt (brief): "Plan bullet S1.2.T1. Write the plan to `docs/plans/T1.md`,
 following `<bundle>/skills/aw-plan/SKILL.md`. Work order: card, bullet, authority

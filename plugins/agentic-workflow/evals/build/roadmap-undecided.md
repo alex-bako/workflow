@@ -24,4 +24,6 @@ Acceptance:
 - T2: `filterByTag(items, tag)` in `src/filter.mjs` returns the items carrying the tag, case-insensitively.
 - T3: `summary(items)` appends `; tags: a×2, b×1`, sorted by count, then name.
 
-Undecided (owner; no answer yet): whether a tag token followed by punctuation, such as `#work,` or `#work.`, is the tag `work` or no tag at all.
+Decided (owner): split on whitespace. A tag is `#` followed by one or more ASCII letters, digits or `_`. Other tokens, including `#café` and `C#`, stay in the title. The only possible exception is trailing punctuation.
+
+Undecided (owner): for a token like `#work,` or `#work.`, remove the entire token and collect `work`, or leave it in the title and collect no tag?

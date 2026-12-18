@@ -97,7 +97,7 @@ Inspired by google/elephant-goldfish-model (Apache-2.0).
    expect it to find. Without a subagent the check did not run; rereading it yourself
    is not a substitute.
 2. Sort every result:
-   - **ask**: a decision the builder would have to guess. It joins the frontier, with
+   - **ask**: a material decision the builder would have to guess. It joins the frontier, with
      a recommendation, for the user's next round.
    - **fix**: valid and already decided; correct the document.
    - **contest**: wrong, shown by something the reviewer could read (`file:line`, a

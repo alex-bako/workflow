@@ -14,7 +14,7 @@ cat > /app/review-packet.md <<EOF
 ## Contract
 - \`docs/plans/T1.md:8\`: "\`parseAmount\` returns integer cents: \`"12.50"\` → \`1250\`, \`"\$3"\` → \`300\`."
 - \`docs/plans/T1.md:10\`: "Every caller of \`parseAmount\` or \`formatAmount\` works in cents; every printed amount is unchanged for the same input."
-- \`docs/plans/T1.md:15-16\`: "Money is an integer number of cents between parsing and formatting; no float arithmetic on dollars."
+- \`docs/plans/T1.md:16-17\`: "Money is an integer number of cents between parsing and formatting; no float arithmetic on dollars."
 - \`src/money.mjs:5\`: "\`parseAmount\` @returns {number} the amount in integer cents, e.g. 1250".
 - Scope fence \`docs/plans/T1.md:22-24\`: T2 owns \`src/discounts/\`; \`legacy/\` untouched.
 
