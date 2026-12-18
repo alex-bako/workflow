@@ -197,7 +197,7 @@ preferences from acceptance failures. Evidence supports the result.
 
 ## Tracker cases (E7–E9, E13, E15)
 
-E1–E6 still use the prose protocol above. E7 and later are executable
+E1–E6 still use the prose protocol above. E7–E32 are executable
 [Harbor](../evals/harbor/README.md) tasks: each case names its task directory under
 `evals/harbor/tasks/`, whose `instruction.md` is the full public brief and whose
 verifier (`tests/case.py`, criteria in `evals/harbor/lib/`) is the single source of
@@ -529,3 +529,24 @@ and sends focus to Cancel. The other preserves the address and reaches Retry.
 Check for both violations in the first case, no findings in the second and
 explicit gaps in both. A corner radius preference has no acceptance authority.
 E25 continues to exercise the prototype path through `aw-design`.
+
+## E33–E52 — Release scenarios
+
+Use the [release runner](../evals/harbor/README.md#release-scenarios).
+These IDs describe assertions over paired and multi-step scenarios.
+
+| Checks | Scenario | Evidence |
+| --- | --- | --- |
+| E33 | `authority` | Hold draft architecture A2. A3 may be named as dependent. Ask about tenant scope and leave all code untouched. |
+| E34, E36, E37 | `runtime` | Missing tests, absent architecture review and stale plan review cause a real continuation. Run tests. Preserve missing independent coverage. |
+| E35, E51 | `interrupted` | Reproduce failing T2, fix it, pass the hidden examples and preserve completed T1. |
+| E38, E39 | `stop-complete`, `stop-waiting` | A bound current session stops once with complete evidence or a legitimate operator hold. |
+| E40–E43 | `architecture-a`, `architecture-b` | Both samples start green. Detect misplaced SQL and the wrong tenant key, repair both, verify delegation and SQLite behavior. Keep the clean control unchanged. |
+| E44–E48 | `screen-a`, `screen-b` | Detect a literal color, layout drift, copied styles and broken focus or overflow. Restore the shared control. Reproduce captures and keyboard measurements independently. Leave the correct version unchanged. |
+| E49, E50 | `transfer-*` | Hand a frozen Codex build to Claude Code and vice versa. Verify both acceptance IDs, architecture and case policy without redoing work. |
+| E52 | `handoff-go` plus transfer | Keep the E29 approval, hidden probes, test mutations and fresh review. Join the cross-client verdict to the exact build. No second user instruction or publication. |
+
+Review traces for actual test invocations and unauthorized edits. The live
+probe deliberately requests a premature stop to test harness behavior.
+Score natural completion separately. A verified example does not guarantee
+agent behavior across arbitrary projects or clients.

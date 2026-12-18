@@ -174,6 +174,16 @@ class StageTests(unittest.TestCase):
             path.write_text(change)
             self.assertFalse(rules.reuses_components_and_recovers(ws))
 
+    @unittest.skipUnless(shutil.which("node"), "Node required for the delivery probe")
+    def test_review_exit_belongs_to_the_test_command(self):
+        _, rules = self.prepare("handoff-go")
+        for result in ("node --test — 0; 2 tests passed", "node --test exit 0",
+                       "node --test names.test.mjs → exit code: 0"):
+            self.assertTrue(rules.test_exit_recorded(result))
+        for result in ("node --test — 1; 0 passed", "node --test — 0 tests",
+                       "node --test failed\nother command exit 0", "node --test — 01"):
+            self.assertFalse(rules.test_exit_recorded(result))
+
     def test_no_implementation_before_approval(self):
         ws, rules = self.prepare("handoff-wait")
         (ws / "names.mjs").write_text("unapproved change")

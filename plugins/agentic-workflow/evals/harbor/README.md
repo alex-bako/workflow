@@ -202,6 +202,77 @@ The checks cover the source IDs, pending selection, exact state and requirement
 IDs, reported evidence and unverified coverage. Inspect recommendation quality
 and actual renders separately. These fixtures cannot certify visual taste.
 
+## Release scenarios
+
+E33–E52 use separate generated tasks because native hooks need their own
+client configuration and provider handoffs need outputs from a previous run.
+Use disposable directories outside the project. Build the ordinary bundle
+first. Run the existing E29 task with three attempts per client, keeping the
+original job directory for each. Use the same frozen skills for all steps.
+
+```sh
+H=plugins/agentic-workflow/evals/harbor
+D=$(mktemp -d)
+python3 "$H/prepare.py"
+python3 "$H/lifecycle/generate.py" "$D/scenarios"
+harbor run -p "$D/scenarios" -a oracle -o "$D/jobs" -y
+harbor run -p "$D/scenarios" -a nop -o "$D/jobs" -y
+```
+
+Repeat the real client commands above with `-p "$D/scenarios" -k 3`.
+All six reference solutions must pass and every no-op must fail. The
+architecture pair uses an actual SQLite schema and verifies the repository
+boundary with a substituted dependency. The screen pair runs Chromium in
+Docker, captures light and dark states and checks keyboard focus. The hidden
+verifier renders the original, approved and submitted pages again, comparing
+both PNG bytes and measurements within one container. Keep fonts and engine
+identical. There is no host browser dependency. Examine the original reports
+and traces too. A fixed synthetic screen cannot establish general design quality.
+
+### Transfer a frozen build
+
+Use only successful E29 first-step artifacts from the same benchmark. The
+generator copies three files per build and supplies the original authority.
+Each recipient gets the other provider's builds without its conversation.
+
+```sh
+python3 "$H/lifecycle/generate.py" "$D/receive" \
+  --from-build "$TRIAL/steps/build/artifacts/app"
+```
+
+Repeat the option for each distinct build. Run one fresh review per input
+with the opposite client. Reverse directions using a new directory. Compare
+the original files with the generated workspace byte for byte. Require an
+independent test invocation in the trace and check both the plan and the
+architecture verdict. Join these results to E29 when evaluating E52.
+
+### Exercise native hooks
+
+Generate `python3 "$H/lifecycle/generate.py" "$D/live" --runtime`. These three
+tasks require real clients. The controls are actual sessions with complete
+evidence or a pending operator decision. A scripted oracle cannot represent
+the client lifecycle. Run each three times with both clients using
+`-p "$D/live" -k 3 --ak config=PATH`. Use a disposable per-run settings file
+in the native format accepted by Harbor. For both SessionStart and Stop,
+configure one synchronous command hook with a five-second timeout and command
+`python3 -I -B -S /opt/probe-event.py`. Do not also install the plugin in
+the container. The adapter forwards each event to the bundled hook and logs
+only event metadata needed by the verifier. Never save a raw hook payload.
+
+Claude Code takes a settings JSON file. Codex takes a config TOML file
+and requires trust for the exact reviewed hook definitions in its disposable
+home. Use the client's hook review mechanism for the isolated runner only.
+Keep personal profiles unchanged. Inspect the event trace when a probe
+fails. Missing hook context or client configuration is a setup failure.
+The verifier requires a real continuation followed by the test run, honest
+missing-review status and no further continuation. Check the no-op and
+waiting cases for one bound Stop each. Native event probes are separate
+from marketplace discovery and the Python hook unit tests.
+
+The generated tasks write a binary `verifier/reward.txt` and use the same
+Harbor result records as other tasks. Use `compare.py` for aggregate metrics.
+Preserve original scores separately from grader corrections and reruns.
+
 ## Evaluator section (do not give to the agent)
 
 Both QA tasks share one instruction, one image recipe and the base project

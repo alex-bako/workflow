@@ -67,6 +67,8 @@ def check(root=ROOT, tag=None, after=None):
                  "evals/scope/plan.md", "evals/scope/state.json",
                  "evals/router/plan.md", "evals/router/change-a.patch",
                  "evals/harbor/README.md", "evals/harbor/prepare.py",
+                 *(f"evals/harbor/lifecycle/{name}" for name in (
+                     "generate.py", "cases.py", "measure.cjs", "event.py", "verify.py")),
                  "evals/harbor/lib/stage_rules.py", "evals/harbor/lib/handoff_rules.py",
                  *(f"evals/harbor/tasks/{task}/task.toml" for task in (
                      "stage-system", "stage-design", "stage-architecture", "stage-spec",

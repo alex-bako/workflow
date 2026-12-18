@@ -43,6 +43,7 @@ class ReleaseTests(unittest.TestCase):
                          "skills/aw-spec/SKILL.md", "skills/aw-architecture/SKILL.md", "references/handoff.md",
                          "references/quality.md", "references/completion.md", "hooks/hooks.json",
                          "hooks/workflow.py", "THIRD_PARTY_NOTICES.md",
+                         "evals/harbor/lifecycle/verify.py", "evals/harbor/lifecycle/event.py",
                          "skills/aw-next/SKILL.md", "codex-agents/aw-arbiter.toml", "agents/aw-planner.md",
                          "codex-agents/aw-planner.toml", "models.json"):
                 with self.subTest(missing=name):

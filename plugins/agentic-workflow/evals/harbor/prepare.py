@@ -16,7 +16,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 PLUGIN = HERE.parents[1]
 EVALS = PLUGIN / "evals"
-BUNDLE_PARTS = ("agents", "references", "skills", "scripts")
+BUNDLE_PARTS = ("agents", "references", "skills", "scripts", "hooks")
 # Evaluator material never enters the agent's container.
 EXCLUDED = ("references/evals.md", "skills/aw-eval")
 LEAK_MARKERS = ("evals.md", "aw-eval", "evals/")

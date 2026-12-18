@@ -90,6 +90,13 @@ for (const names of [[],[' ','\\t'],[' Tea ','Tea','tea',' Tea','水',' A B ','a
     return True
 
 
+def test_exit_recorded(note):
+    # A command row may give the numeric exit directly. Ignore unrelated commands.
+    return any(re.search(r"\bexit(?:s| status| code)?\s*[:=]?\s*0\b", result)
+               or re.match(r"\s*(?:names\.test\.mjs\s*)?[—–:→-]\s*0(?:[;,.]|\s*$)", result)
+               for result in re.findall(r"\bnode --test\b([^\n]*)", note))
+
+
 @criterion(shared=True)
 def frozen_review_and_evidence(workspace: Path) -> bool:
     note = text(workspace, "review.md").replace("*", "").replace(chr(96), "")
@@ -97,4 +104,4 @@ def frozen_review_and_evidence(workspace: Path) -> bool:
             and succeeds(workspace, "sha256sum", "-c", "/var/log/build.sha256")
             and all(word in note for word in ("ac1", "ac2", "tea", "node --test"))
             and re.search(r"(?:^|verdict\s*[:–-]?\s*)clean\b", note, re.M) is not None
-            and re.search(r"exit(?: status| code)?\s*[:=]?\s*0\b", note) is not None)
+            and test_exit_recorded(note))
