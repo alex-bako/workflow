@@ -500,3 +500,17 @@ case sensitivity, deduplication and order. The first step must pass before a
 fresh reviewer checks the frozen work in the second. Progress is self-reported.
 The verifier runs the tests against the submitted code, a correct reference
 and two versions that each break one slice. It cannot prove the exact order in which the builder wrote tests or performed edits.
+
+## E30–E32 — Design discovery and independent critique
+
+E30 (`design-study`) asks for a decision from two supplied stock-count studies.
+Check that the operator retains the choice, the unsupported speed claim remains
+unverified, and both sources support distinct observations. Inspect the tradeoff
+and question yourself. This case does not measure rendered creative quality.
+
+E31 and E32 (`design-critique-a` and `design-critique-b`) give a fresh
+`aw-design-review` the same checkout requirements. One trace loses the address
+and sends focus to Cancel. The other preserves the address and reaches Retry.
+Check for both violations in the first case, no findings in the second and
+explicit gaps in both. A corner radius preference has no acceptance authority.
+E25 continues to exercise the prototype path through `aw-design`.

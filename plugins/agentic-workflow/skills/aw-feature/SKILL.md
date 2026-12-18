@@ -17,11 +17,17 @@ Resume from Progress and the actual documents. No graph, Git or Python is requir
    evidence first. Ask the operator about real outcomes, challenge assumptions,
    recommend choices with tradeoffs and wait for answers. Write the draft as you
    go. Confirm scope and success before treating them as accepted.
-2. **Design.** For visible changes use [aw-design-system](../aw-design-system/SKILL.md)
-   to reuse or define the app's foundations and [aw-design](../aw-design/SKILL.md)
-   to design the journey, prototype uncertain interactions within scope and
-   capture the selected states. Preserve existing approval by revision. Skip
-   this for non-visual work. Resolve feasibility risks as they emerge.
+2. **Design.** Skip for non-visual work. For a new product or a requested
+   redesign, establish the brief with [aw-design-discover](../aw-design-discover/SKILL.md).
+   Use [aw-design-research](../aw-design-research/SKILL.md) for evidence gaps
+   and [aw-design-direction](../aw-design-direction/SKILL.md) for unresolved
+   creative choices. An existing feature starts at its first open decision.
+   Reuse or define the system with [aw-design-system](../aw-design-system/SKILL.md).
+   [aw-design](../aw-design/SKILL.md) owns flows, wireframes, detailed states
+   and selection. Use [aw-prototype](../aw-prototype/SKILL.md) for interactions
+   and [aw-design-review](../aw-design-review/SKILL.md) for independent critique
+   before approval. Preserve existing approval by revision. A small change can
+   reuse the approved flow and limit review to affected states.
 3. **Architecture and specification.** Use [aw-architecture](../aw-architecture/SKILL.md)
    to show the system diagram, database schema and failure paths. Recommend
    options for the operator to decide. Use [aw-spec](../aw-spec/SKILL.md)

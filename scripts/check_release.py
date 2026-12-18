@@ -48,7 +48,8 @@ def check(root=ROOT, tag=None, after=None):
         if entry.get("name") != NAME or entry.get("source") != source or "version" in entry:
             raise ValueError(f"Marketplace must reference the bundled plugin without duplicating version: {path}")
     for file in (*(f"skills/aw-{stage}/SKILL.md" for stage in (
-                     "setup", "context", "feature", "discover", "domain", "design-system", "design",
+                     "setup", "context", "feature", "discover", "domain", "design-discover",
+                     "design-research", "design-direction", "design-system", "design", "prototype", "design-review",
                      "architecture", "spec", "roadmap", "plan", "execute", "resume", "review")),
                  "references/handoff.md", "references/architecture.md", "references/quality.md",
                  "THIRD_PARTY_NOTICES.md", "scripts/setup_agents.py",
@@ -68,7 +69,7 @@ def check(root=ROOT, tag=None, after=None):
                  "evals/harbor/lib/stage_rules.py", "evals/harbor/lib/handoff_rules.py",
                  *(f"evals/harbor/tasks/{task}/task.toml" for task in (
                      "stage-system", "stage-design", "stage-architecture", "stage-spec",
-                     "handoff-wait", "handoff-go")),
+                     "handoff-wait", "handoff-go", "design-study", "design-critique-a", "design-critique-b")),
                  "evals/gate/project/docs/plans/T1.md", "evals/harbor/lib/gate_rules.py",
                  *(f"evals/gate/{v}/docs/plans/T1.review.json" for v in "abcde"),
                  *(f"evals/harbor/tasks/gate-{v}/task.toml" for v in "abcde"),

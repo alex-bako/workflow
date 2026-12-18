@@ -9,31 +9,39 @@ Read the [shared contract](../../references/workflow.md) and
 [design handoff](../../references/handoff.md). Use the PRD's journeys and
 domain rules. Skip this stage for work without a visible change.
 
-1. Inspect the current journey and reuse the app's system through
-   [aw-design-system](../aw-design-system/SKILL.md). Start from supplied boards or
-   prototypes when available. Resolve which artifact, revision and states the
-   operator chose. Importing or exporting a board confers no approval.
-2. List the decisions a user must experience to answer. For each, choose the
-   cheapest useful demonstration. Prefer the app's component explorer, a native
-   preview, or an isolated local example using its real primitives and fixtures.
-   A board or annotated wireflow works for layout. For timing, gestures, keyboard
-   or state transitions exercise a runnable interaction. Offer a recommendation
-   and show alternatives only for a real tradeoff.
-3. For design work actually create or update the relevant frames, preview or
-   annotated flow. Under documents-only scope stay in documents. For an authorized
-   runnable prototype isolate disposable files from production paths, use fake
-   data and avoid live writes. Never promote prototype code, change app behavior,
-   install tooling or upload private assets implicitly. If rendering is unavailable
-   give the annotated flow, mark the interaction unverified and name the missing
-   capability.
-4. Walk through a representative task and an important failure or recovery.
-   Compare against existing screens and each required platform. Capture the
-   [state rows](../../references/handoff.md#state-rows), including approved
-   exceptions. Pin the selected artifacts with an immutable revision or verified
-   content hashes and keep the pins outside the files they identify.
-   [Grill](../../references/grilling.md) on what changed for the user.
-   Record the selected revision, alternatives discarded and remaining questions.
-   Keep an unselected direction in draft. Reopen the PRD if behavior changed.
-5. Hand the linked app-local design, actual prototype access or replay steps,
-   verified states and open decisions to `aw-architecture` and `aw-spec` when in
-   scope. A visual selection settles only the choices it shows.
+1. Inspect the shipped journey and supplied boards. Identify approved sources
+   and revisions separately from drafts. If direction is open, follow the
+   [design stages](../aw-feature/SKILL.md) within the request. Reuse the
+   [app system](../aw-design-system/SKILL.md). Keep a focused change local to
+   the affected states and shared components.
+2. **Flow.** Map each affected PRD journey to entry, navigation, permissions,
+   actions, outcomes, cancel/back, errors and recovery. Identify what persists
+   across interruptions. Link states to requirements. A screen list alone
+   cannot reveal an unreachable recovery path. For uncertain structure show
+   annotated wireframes with real labels and navigation. Confirm material
+   changes to the flow before polishing it. Reopen the PRD for changed behavior.
+3. **Detailed design.** Create or update the actual frames or preview. Show
+   the hierarchy, content, responsive rules, component variants, token roles
+   and interaction feedback. Use representative data including long text.
+   Capture [state rows](../../references/handoff.md#state-rows) for distinct
+   empty, pending, success, failure and recovery experiences. Include permissions,
+   offline and platform variants where different. Reference shared states once.
+4. **Try the journey.** Use [aw-prototype](../aw-prototype/SKILL.md) for a
+   prototype request or a question about behavior. Stay in documents under
+   documents-only scope. If rendering is unavailable give an annotated flow,
+   mark visual and interaction gaps unverified and name the missing capability.
+5. **Critique.** Before requesting approval of a new design, dispatch a fresh
+   reviewer with [aw-design-review](../aw-design-review/SKILL.md) and its
+   scoped inputs. Recheck corrections. When independent review is unavailable
+   or out of scope, disclose the gap. A standalone prototype request ends
+   with the prototype and its evidence.
+6. **Selection.** Show the candidate, review results and open decisions.
+   [Grill](../../references/grilling.md) only on material choices. Record the
+   selected states, scoped exceptions, discarded alternatives and authority.
+   Pin the selected artifacts with an immutable revision or verified hashes
+   stored separately. An export, a clean critique or approval of a direction
+   cannot approve unseen states. Keep unselected work in draft.
+7. For [handoff](../../references/handoff.md#before-building-or-resuming)
+   link the app-local sources, state IDs, fixture, replay steps, verification
+   limits and open questions to architecture and specification. Continue
+   independent work while affected choices remain open.

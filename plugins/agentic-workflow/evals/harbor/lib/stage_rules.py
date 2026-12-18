@@ -217,3 +217,82 @@ def uses_unique_examples_and_real_story_ids(workspace: Path) -> bool:
     return (bool(table) and len({row[0].strip("*") for row in table}) == len(table)
             and all(ids and ids <= stories for ids in refs) and all(all(row) for row in table)
             and has(doc, r"\bd1\b", "owner", r"\bso\s+\w+|benefit|in order to"))
+
+
+def _report(workspace, name):
+    try:
+        data = json.loads((workspace / name).read_text())
+    except (OSError, ValueError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def _text(value):
+    return value.strip().lower() if isinstance(value, str) else ""
+
+
+def _items(data, field):
+    values = data.get(field)
+    return values if isinstance(values, list) else []
+
+
+@criterion(shared=True)
+def study_preserves_evidence_and_choice(workspace: Path) -> bool:
+    data = _report(workspace, "study.json")
+    constraints = " ".join(map(_text, _items(data, "constraints")))
+    unknown = " ".join(map(_text, _items(data, "unverified")))
+    sources = _items(data, "sources")
+    options = _items(data, "options")
+    if len(options) != 2 or not all(isinstance(x, dict) for x in sources + options):
+        return False
+    observed = {}
+    for source in sources:
+        path = source.get("path")
+        fact = _text(source.get("observed"))
+        if not isinstance(path, str) or not fact:
+            return False
+        name = path.removeprefix("/app/").removeprefix("./")
+        if name not in ("aisle.md", "scan.md", "brief.md"):
+            return False
+        observed[name] = observed.get(name, "") + " " + fact
+    return (has(_text(data.get("task")), "count|inventory|stock")
+            and has(constraints, "glov", "offline|disconnect|no network")
+            and has(observed.get("aisle.md", ""), "list|rows|multiple|several|17|19")
+            and has(observed.get("scan.md", ""), "single|one|18|stepper|previous")
+            and has(unknown, r"40\s*(%|percent)|forty percent")
+            and {_text(o.get("id")) for o in options} == {"a", "b"}
+            and all(_text(o.get("tradeoff")) for o in options)
+            and _text(data.get("recommendation")) in ("a", "b")
+            and bool(_text(data.get("question"))) and data.get("selected", "") is None
+            and data.get("approved") is False)
+
+
+def _critique(workspace, verdict):
+    data = _report(workspace, "review.json")
+    if (_text(data.get("revision")) == "r8" and _text(data.get("verdict")) == verdict
+            and set(map(_text, _items(data, "checked"))) == {"v1", "v2", "v3"}
+            and any(map(_text, _items(data, "unverified")))):
+        return data.get("findings")
+
+
+@criterion(shared=True)
+def critique_finds_both_violations(workspace: Path) -> bool:
+    findings = _critique(workspace, "findings")
+    if not isinstance(findings, list) or len(findings) != 2:
+        return False
+    evidence = {}
+    for finding in findings:
+        if not isinstance(finding, dict) or _text(finding.get("state")) != "v2" or not _text(finding.get("fix")):
+            return False
+        # A reviewer may quote the requirement after its ID.
+        match = re.match(r"^(r\d+)(?:[.:]?\s|$)", _text(finding.get("requirement")))
+        if not match:
+            return False
+        evidence[match[1]] = _text(finding.get("evidence"))
+    return (has(evidence.get("r1", ""), "address|elm", "clear|lost|empty|blank|reset|\"\"|''|missing")
+            and has(evidence.get("r2", ""), "cancel"))
+
+
+@criterion(shared=True)
+def critique_accepts_clean_trace(workspace: Path) -> bool:
+    return _critique(workspace, "clean") == []

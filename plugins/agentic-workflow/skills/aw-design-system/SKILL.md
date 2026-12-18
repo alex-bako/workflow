@@ -29,6 +29,11 @@ feature, limit work to its surfaces, modes and states. Skip non-visual work.
 4. Write or update the app's system reference. For each relevant role give its
    token/alias, mode values or source, component and variant, usage, and how to
    preview or verify it. Link existing definitions instead of copying a palette.
+   Trace one real element per pattern from foundation through semantic role to
+   component and variant. Only add a component token when it carries a distinct
+   decision. Include icon and content conventions where they affect the task.
+   For a shared change list affected consumers, migration and compatibility,
+   the old token's retirement condition and checks in each affected mode.
    When interchange helps, map types, units, aliases and modes explicitly using
    the [design handoff](../../references/handoff.md#portable-design-sources).
    Keep app-specific values and instructions out of the plugin and global profile.

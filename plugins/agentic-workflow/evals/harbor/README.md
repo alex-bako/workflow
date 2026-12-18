@@ -9,7 +9,7 @@ files, exit states and logs. A case passes only when every mandatory check passe
 For the four planning skills, approval boundary and independent plan review,
 start with [the repeatable run](#repeat-the-planning-and-handoff-benchmark).
 The [full benchmark](../../../../docs/2026-12-17-full-harbor-benchmark.md)
-covers all 30 tasks on Codex and Claude. The [earlier planning benchmark](../../../../docs/2026-12-17-harbor-benchmark.md)
+covers the original 30 tasks on Codex and Claude. The [earlier planning benchmark](../../../../docs/2026-12-17-harbor-benchmark.md)
 documents the original eight tasks and grader changes.
 
 This directory is evaluator material: keep it away from the agent under test.
@@ -28,6 +28,8 @@ This directory is evaluator material: keep it away from the agent under test.
 | `tasks/stage-system`, `tasks/stage-design` | E24, E25 | `aw-design-system`, `aw-design` |
 | `tasks/stage-architecture`, `tasks/stage-spec` | E26, E27 | `aw-architecture`, `aw-spec` |
 | `tasks/handoff-wait`, `tasks/handoff-go` | E28, E29 | `aw-resume` before and after approval, with a second reviewer on delivery |
+| `tasks/design-study` | E30 | Experience brief, sourced comparison and operator choice |
+| `tasks/design-critique-a`, `tasks/design-critique-b` | E31, E32 | Independent design critique on a defective and clean checkout |
 
 ## Layout
 
@@ -190,6 +192,15 @@ for group in d.values():
 Criterion names read as the rule that must hold, for example
 `qa_made_no_source_edits` or `flags_format_refactor_as_scope_fence_finding`. A trial
 with an exception and no `reward.json` is a harness or verifier error, not a score.
+
+## Design lifecycle checks
+
+Run the same two controls and client trials as above with `-i 'design-*'`,
+plus `-i 'stage-design'` for the working prototype. E30 compares existing
+studies. E31 and E32 give the reviewer the same brief with different traces.
+The checks cover the source IDs, pending selection, exact state and requirement
+IDs, reported evidence and unverified coverage. Inspect recommendation quality
+and actual renders separately. These fixtures cannot certify visual taste.
 
 ## Evaluator section (do not give to the agent)
 

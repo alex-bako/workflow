@@ -53,9 +53,13 @@ whole product PRD. For new layouts, use:
   accepted scope/non-goals, constraints, assumptions and open decisions.
 - `docs/domain/DOMAIN.md`: ubiquitous language, examples/counterexamples, invariants
   and boundaries only where meanings/rules differ. Reuse these terms everywhere.
+- For a new direction, keep the experience brief, reference evidence and
+  selected studies in the feature document. Split out `docs/design/BRIEF.md`,
+  `RESEARCH.md` or `DIRECTION.md` only for reuse across features.
 - `docs/design/SYSTEM.md`: app-owned token sources, components and usage rules.
-- `docs/design/<feature>.md`: selected states and revisions, prototypes and
-  [verification references](handoff.md#state-rows). Omit both design outputs for
+- `docs/design/<feature>.md`: journey and recovery map, approved states,
+  selected revisions, prototype replay steps, critique results and
+  [verification references](handoff.md#state-rows). Omit design outputs for
   non-visual work. Reuse existing app rules by link.
 - `docs/architecture/<feature>.md`: [system overview and database schema](architecture.md),
   requirements, tradeoffs, failure handling and decisions. Link current views

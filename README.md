@@ -37,8 +37,10 @@ Just describe your idea. The skill already knows to:
   confirm before it calls planning done.
 - Write the PRD with you, including the user, success measure, business rules,
   examples, classified requirements and what is out of scope.
-- For UI work, reuse the app's design system or propose the missing pieces.
-  Resolve design questions with a board or prototype and record your choice.
+- For a new visual direction, prepare a brief, investigate open questions
+  and show comparable studies. For an existing feature, reuse its design
+  system. Check the flow, prototype uncertain interactions within scope
+  and critique the proposed states before recording your selection.
 - Show a system overview and database schema. Explain request paths, risks,
   failure recovery and tradeoffs. You decide the architecture and product scope.
 - Turn the requirements into testable user stories. Review the specification
@@ -59,7 +61,15 @@ Prototype the interaction locally with our existing components and sample data.
 Show me phone and desktop recovery before we settle the spec. No product edits.
 ```
 
-[Walk through an example](docs/design-to-delivery.md) from interview to a
+For a new app, try this in Codex or adapt it for Claude Code.
+
+```text
+$aw-feature Plan a stock-count app for warehouse staff. Explore two directions
+for resuming an interrupted count on a phone. Keep the content identical.
+Explain the tradeoffs and wait for my choice before refining the screens.
+```
+
+[Design stages and evidence](docs/design-lifecycle.md) · [Walk through an example](docs/design-to-delivery.md) from interview to a
 delivery goal. The app keeps its own tokens, components, boards and exceptions.
 Codex or Claude Code can pick up from the same files.
 
@@ -276,8 +286,13 @@ stages are also available when you only need one part:
 | `aw-feature` | Plan through PR-sized tasks and hand approved work to delivery when authorized |
 | `aw-discover` | A PRD only |
 | `aw-domain` | Domain vocabulary, examples, invariants and boundaries |
+| `aw-design-discover` | Turn a user task, constraints and preferences into a design brief |
+| `aw-design-research` | Investigate an interface question and cite the evidence and its limits |
+| `aw-design-direction` | Show comparable creative directions for the operator to choose |
 | `aw-design-system` | Reuse or define app-specific tokens, primitives, variants and usage rules |
 | `aw-design` | Create or reconcile screens, prototype a flow and capture the selected states |
+| `aw-prototype` | Exercise an uncertain interaction in an isolated preview with synthetic data |
+| `aw-design-review` | Critique a candidate against the requirements before approval |
 | `aw-architecture` | Review a system overview, database schema, tradeoffs, recovery and rollout |
 | `aw-spec` | Specify stories and acceptance examples, or audit the app’s quality rules |
 | `aw-roadmap` | Group stories into milestones and independently verifiable vertical slices |
@@ -375,12 +390,12 @@ check fails when a profile and the mapping disagree.
 
 Use `aw-eval` when changing a skill, not for every delivery task. It runs
 [behavioral scenarios](plugins/agentic-workflow/references/evals.md) against
-held-out criteria. E1–E6 use a prose protocol. E7–E29 run in 30
+held-out criteria. E1–E6 use a prose protocol. E7–E32 run in 33
 [Harbor tasks](plugins/agentic-workflow/evals/harbor/README.md), including
 [repeatable cross-client trials](plugins/agentic-workflow/evals/harbor/README.md#repeat-the-planning-and-handoff-benchmark)
 for the four planning skills, independent plan review and operator approval.
 See the [full Codex and Claude benchmark](docs/2026-12-17-full-harbor-benchmark.md)
-for all 30 tasks and the [earlier planning benchmark](docs/2026-12-17-harbor-benchmark.md)
+for the original 30 tasks and the [earlier planning benchmark](docs/2026-12-17-harbor-benchmark.md)
 for the history of the specification and delivery checks.
 
 RewardKit scores the files, exit states and logs a run leaves. Harbor, Docker
