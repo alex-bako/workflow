@@ -11,6 +11,18 @@ independent review in the order the task needs, using the
 [delegation policy](../../references/subagents.md). Refuters inspect source without
 editing it and independently rerun relevant checks; allow assigned test outputs.
 
+Give a separate verdict for each of these comparisons, even when the same
+independent reviewer covers both. Cite the approved source and the actual
+code or test evidence on the frozen revision.
+
+- **Plan review.** Map each acceptance example to its behavior and check.
+  Identify missing paths, extra scope and unverified assumptions.
+- **Architecture review.** Trace the changed call and its failure path.
+  Compare dependency direction, ownership, interface contracts, schema,
+  permissions and rollback with applicable decisions. For unchanged
+  boundaries show why the existing contract still holds. A conflict with
+  accepted intent blocks the affected slice until resolved.
+
 Review the acceptance criteria, domain and architecture invariants, changed
 behavior and affected callers on one stable snapshot. Compare with the
 [approved sources and evidence](../../references/handoff.md#proof) even when a

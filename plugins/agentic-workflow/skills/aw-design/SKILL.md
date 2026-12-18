@@ -40,7 +40,8 @@ domain rules. Skip this stage for work without a visible change.
    reviewer with [aw-design-review](../aw-design-review/SKILL.md) and its
    scoped inputs. Recheck corrections. When independent review is unavailable
    or out of scope, disclose the gap. A standalone prototype request ends
-   with the prototype and its evidence.
+   with the prototype and its evidence. For an opted-in design workflow,
+   record [state and critique evidence](../../references/completion.md).
 6. **Selection.** Show the candidate, review results and open decisions.
    [Grill](../../references/grilling.md) only on material choices. Record the
    selected states, scoped exceptions, discarded alternatives and authority.

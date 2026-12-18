@@ -73,6 +73,38 @@ Explain the tradeoffs and wait for my choice before refining the screens.
 delivery goal. The app keeps its own tokens, components, boards and exceptions.
 Codex or Claude Code can pick up from the same files.
 
+### Optional workflow hooks
+
+Codex and Claude Code share the [execution graph](plugins/agentic-workflow/references/planning.md#execution-graph).
+The skills work without hooks. For reminders, create a local `.aw-workflow.json`
+in the directory where you start the client. Keep it out of Git.
+
+```json
+{"mode": "resume", "phase": "architecture"}
+```
+
+Choose `design`, `architecture` or `development`. Set `mode` to `verify` to
+also check for missing evidence when the coordinator tries to finish. Start
+a new session and request the workflow. The coordinator maintains the
+[checkpoint](plugins/agentic-workflow/references/completion.md) for the
+authorized task. Use one active task per working directory. Remove the file
+to disable both behaviors. No parent directories are searched.
+
+The clients discover [the same hooks](plugins/agentic-workflow/hooks/hooks.json).
+They invoke a read-only Python 3 command at session start and stop. Without
+an opt-in file it returns silently. In Codex, review the plugin hooks in
+`/hooks` before relying on them. Avoid registering another copy in settings.
+See [Codex plugin hooks](https://developers.openai.com/plugins/build/plugins)
+and [Claude Code plugin hooks](https://code.claude.com/docs/en/plugins/components).
+
+In development the agent runs tests and obtains independent review against
+the plan and architecture, plus acceptance and applicable design QA.
+The coordinator also runs the check before advancing within a single turn.
+If the recorded results are missing, failed or for a different snapshot,
+the Stop hook requests one continuation. A real blocker or a decision can
+still end the turn. This check cannot prove the evidence is genuine or
+enforce a merge policy. Keep required CI checks in place.
+
 ### One request through verified delivery
 
 ```text

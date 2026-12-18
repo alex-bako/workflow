@@ -39,4 +39,8 @@ Surface feasibility constraints early, even while design is in progress.
    changes the experience returns to the operator. Verify diagrams against each
    other and the sources. Link the overview and schema directly. Report status,
    assumptions, blockers and implications for `aw-spec`. Defer the file-by-file
-   plan to `aw-plan`.
+   plan to `aw-plan`. Before handing off a settled architecture, trace one
+   success and one failure against both views. Confirm each changed owner,
+   interface and data invariant has an acceptance check. List unresolved
+   decisions separately and hold the affected implementation. When enabled,
+   record [architecture evidence](../../references/workflow.md#optional-completion-check).

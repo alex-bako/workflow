@@ -52,8 +52,9 @@ the next action and any blocked branch with the exact condition to resume.
 On a handoff, [reconcile sources](handoff.md#before-building-or-resuming)
 before taking that action. A changed requirement reopens only dependent
 decisions and checks. A missing tool leaves its check pending. Neither
-ending a turn nor invoking a skill proves a transition. A hold clears when
-its condition is satisfied. Re-enter at the affected step. Publication
+ending a turn nor invoking a skill proves a transition. In opt-in verify
+mode run the [completion check](completion.md) at each covered transition.
+A hold clears when its condition is satisfied. Re-enter at the affected step. Publication
 requires separate authority.
 
 ## Interview and progressive detail

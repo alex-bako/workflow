@@ -36,10 +36,16 @@ no graph or worker-launch script is required.
    callers. Keep advisory/refactoring work outside the repair unless necessary for
    correctness. Record each finding's
    disposition and evidence; do not silently drop unresolved findings.
-5. Freeze edits while independent reviewers inspect a snapshot. Hand off a small
+5. After implementation run the plan's required tests, including integration
+   checks for changed boundaries. Record commands, exit codes and failures.
+   Fix in-scope failures and rerun. A skipped suite or a proposed command
+   leaves coverage open. Freeze edits while independent reviewers inspect
+   a snapshot. Hand off a small
    brief: slice, accepted contracts/domain terms, base/head/snapshot, changed areas,
    tests, and known limitations. Use `aw-review`; never review your own output
-   under an invented second-model identity.
+   under an invented second-model identity. Require both the plan and
+   architecture comparisons, then QA. Record the [completion evidence](../../references/workflow.md#optional-completion-check)
+   when enabled. A passing test run alone cannot close the slice.
 6. At a boundary or interruption checkpoint next action, files, test evidence,
    outstanding findings and worker handles. Keep the worktree. A checkpoint is
    not a backup, and a past test result does not cover a new code snapshot.

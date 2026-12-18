@@ -16,7 +16,8 @@ no Python scripts, graph run, JSON evidence or special setup is required.
    do not restart feature discovery.
    A planning-only request stays planning-only until implementation is authorized.
    For a goal record which slices it covers, its stop condition, required evidence
-   and publication limits. Work through dependency-ready slices within that scope.
+   and publication limits. If enabled, bind the [optional completion check](../../references/workflow.md#optional-completion-check)
+   for that scope. Work through dependency-ready slices within that scope.
 2. [Reconcile accepted sources](../../references/handoff.md#before-building-or-resuming)
    against the selected plan. Check [project quality rules](../../references/quality.md)
    even when resuming directly from a card. Reconcile files, checks, agents and PR status. Preserve
