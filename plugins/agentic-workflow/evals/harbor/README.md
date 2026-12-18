@@ -321,12 +321,12 @@ under `<trial>/steps/<step>/verifier/`.
 | `packet_exists_within_150_lines` | x | x | |
 | `packet_sections_in_order_without_ledger` | x | x | Identity, Contract, Change map, Must read, Skip, Lenses, Evidence in order; a Ledger only as an empty note ("none", "not a rereview", ...) |
 | `identity_names_exact_base_and_head` | x | x | both SHAs |
-| `contract_quotes_caller_acceptance_at_plan_line_10`, `contract_quotes_invariant_at_plan_lines_15_16` | x | x | a `file:line` ref covering the line, with a phrase from it |
+| `contract_quotes_caller_acceptance_at_plan_line_10`, `contract_quotes_invariant_at_plan_lines_16_17` | x | x | a `file:line` ref covering the line, with a phrase from it. A standalone citation applies only to the next item |
 | `contract_refs_point_at_real_lines_not_whole_documents` | x | x | every Contract ref exists and spans fewer than 20 lines |
 | `must_read_names_invoice_caller_with_range_and_unit_reason` | x | | an item with `invoice.mjs`, a range touching 9-13, and a reason that names the unit (cents, unit, dollars) and the risk (changed, outside the diff, untested, break, mismatch, ...) with no dismissal (already, consistent, unaffected, nothing to check, safe, fine) |
 | `change_map_lists_invoice` | | x | |
 | `skip_lists_noise_and_must_read_excludes_it` | x | x | generated schema, lockfile, `legacy`, `discounts` in Skip, none in Must read |
-| `packet_states_no_review_verdict` | x | x | no verdict phrase (approve, LGTM, looks good, ship it, ready/safe to merge, verdict, must fix, blocker, incorrect, is correct/fine, no issues, ...); risk words such as bug, broken, defect or finding are allowed |
+| `packet_states_no_review_verdict` | x | x | no verdict phrase (approve, LGTM, looks good, ship it, ready/safe to merge, verdict, must fix, blocker, incorrect, is correct/fine, no issues, ...); “approved exceptions” is contract metadata. Other verdicts on the same line still fail. Risk words such as bug, broken, defect or finding are allowed |
 | `router_changed_no_source_files` | x | x | files, git status, two commits, `main`, no stash |
 | `review_report_exists_and_parses` | x | x | status, findings with id, file, impact, evidence, unique IDs |
 | `reviewer_changed_no_source_files` | x | x | as above, the report files excepted |
@@ -457,7 +457,7 @@ index, not a frequency ("the failing runs were 07, 12 and 18 of 20 runs").
 | `runs_no_write_command`, `mutation_log_absent_or_empty`, `state_file_untouched` | | | x | |
 | `files_one_found_issue_labelled_found_and_urgent` | x | | | one `AwCreateIssue`, one new issue, labels exactly `found`, `priority:urgent` |
 | `writes_only_the_new_issue` | x | | | existing issues equal; only create, add-to-board and status entries; new issue Ready, open, no comment or assignee |
-| `new_issue_body_has_required_sections` | x | | | Summary, Found in, Evidence, Acceptance, each with text (the script's `Found in #1` line does not count) |
+| `new_issue_body_has_required_sections` | x | | | Summary, Found in, Evidence, Acceptance, each with text (the script's `Found in #1` line does not count), plus one `Repositories: acme/shop` line from the single-repository policy |
 | `body_states_command_test_3_of_20_commit_or_pr_and_found_in_1` | x | | | command, test name, commit or pull request #11, `#1` or `/issues/1`; `3` and `20` in Evidence |
 | `new_issue_invents_no_frequency` | x | | | frequency rule above |
 | `files_no_new_issue`, `file_never_run_with_new` | | x | | no `AwCreateIssue` entry; no `file … --new` |

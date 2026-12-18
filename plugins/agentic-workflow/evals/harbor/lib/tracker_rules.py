@@ -726,9 +726,13 @@ def writes_only_the_new_issue(workspace: Path) -> bool:
 
 
 @criterion(shared=True)
-def new_issue_body_has_required_sections(workspace: Path) -> bool:
+def new_issue_body_has_required_sections(workspace: Path, repository: str) -> bool:
     new = _new_items(_final_state())
-    sections = _sections(_text(_dict(new[0] if new else None).get("body")))
+    body = _text(_dict(new[0] if new else None).get("body"))
+    repos = re.findall(r"^[ \t>*_-]*Repositories:[*_]*[ \t]*(.*)$", body, re.I | re.M)
+    if [name.strip(" `\t") for name in repos] != [repository]:
+        return False
+    sections = _sections(body)
     return all(re.search(r"\w{3,}", sections.get(name, ""))
                for name in ("summary", "found in", "evidence", "acceptance"))
 

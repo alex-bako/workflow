@@ -26,6 +26,49 @@ def flat(rel):
 
 
 class HarborTests(unittest.TestCase):
+    def test_router_allows_exception_metadata_but_still_checks_the_whole_line(self):
+        stub = types.ModuleType("rewardkit")
+        stub.criterion = lambda **_: (lambda f: f)
+        with mock.patch.dict(sys.modules, {"rewardkit": stub}):
+            router = load("router_rules", HARBOR / "lib/router_rules.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            ws = Path(tmp)
+            for text, ok in (("No state IDs or approved exceptions in the plan.", True),
+                             ("Approved exception: EX-1", True),
+                             ("Approved exceptions: none. Approved.", False),
+                             ("Approve exceptions for this change.", False),
+                             ("The reviewer approves.", False),
+                             ("LGTM. No approved exceptions.", False),
+                             ("Approved. Exceptions: none.", False)):
+                with self.subTest(text=text):
+                    (ws / router.PACKET).write_text(text)
+                    self.assertEqual(router.packet_states_no_review_verdict(ws), ok)
+
+    def test_standalone_plan_reference_covers_only_the_next_quote(self):
+        stub = types.ModuleType("rewardkit")
+        stub.criterion = lambda **_: (lambda f: f)
+        with mock.patch.dict(sys.modules, {"rewardkit": stub}):
+            router = load("router_rules", HARBOR / "lib/router_rules.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            ws = Path(tmp)
+            for body, ok in (("`docs/plans/T1.md:10`\n- works in cents", True),
+                             ("`T1.md:10`\n- other\n- works in cents", False),
+                             ("`T1.md:10`\n- T1.md:11 works in cents", False)):
+                (ws / router.PACKET).write_text("# Contract\n" + body)
+                self.assertEqual(router.contract_quotes_caller_acceptance_at_plan_line_10(ws), ok)
+
+    def test_intake_uses_the_single_repository_from_policy(self):
+        stub = types.ModuleType("rewardkit")
+        stub.criterion = lambda **_: (lambda f: f)
+        with mock.patch.dict(sys.modules, {"rewardkit": stub}):
+            rules = load("tracker_rules", HARBOR / "lib/tracker_rules.py")
+        body = "Summary: flaky\nFound in: storage\nEvidence: log\nAcceptance: passes\n"
+        with mock.patch.object(rules, "_final_state", return_value={}), mock.patch.object(rules, "_new_items") as new:
+            for name, ok in (("acme/shop", True), ("other/shop", False), ("", False), ("acme/shop, api", False)):
+                new.return_value = [{"body": body + "Repositories: " + name}]
+                with self.subTest(name=name):
+                    self.assertEqual(rules.new_issue_body_has_required_sections(Path("."), "acme/shop"), ok)
+
     def test_bundle_carries_models_json_for_run_worker(self):
         prepare = load("prepare", HARBOR / "prepare.py")
         with tempfile.TemporaryDirectory() as tmp:
@@ -181,7 +224,8 @@ class DocTests(unittest.TestCase):
     def test_planning_with_the_user_ends_in_one_fresh_eyes_check(self):
         for rel in ("agents/aw-refuter.md", "codex-agents/aw-refuter.toml"):
             with self.subTest(rel):
-                for rule in ("in your own words what it delivers", "list every decision you would have to guess",
+                for rule in ("verify the decision list is empty", "A missing required check is a finding",
+                             "in your own words what it delivers", "list every decision you would have to guess",
                              "arrives late, fails, repeats or races another tab or device"):
                     self.assertIn(rule, flat(rel))
         grilling = flat("references/grilling.md")

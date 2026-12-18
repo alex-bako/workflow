@@ -225,7 +225,8 @@ filed again is refused `similar`.
 - **Suspected cause:** labeled as an assumption; "unknown" is acceptable.
 - **Acceptance:** verifiable lines ("the test passes 50 consecutive runs").
 - **Repositories:** one line, `Repositories: cloud, adoc`, naming the code
-  repositories it touches from the policy's `repos`.
+  repositories it touches from `repos.known`. Without `repos`, use the policy’s
+  `repo` verbatim, e.g. `Repositories: acme/shop`. No branch lookup is needed.
 - **Priority:** the rank and the reason.
 
 Summary, Found in, Evidence and Acceptance are required; without them the steward

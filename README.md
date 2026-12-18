@@ -200,8 +200,11 @@ accepts the plan, decides on review findings and owns Git.
 
 It stops and reports when the board has nothing ready or access is missing, and
 asks you when a decision is not settled by your roadmap, plans or code, all of a
-bullet's open questions together as one numbered round. For a
-product spread over several repositories, list them under `repos` in the policy. It merges only
+bullet's open questions together as one numbered round. Routine test mechanics
+stay with the agent. A single repository needs only `repo` for issue routing.
+For a product spread over several repositories, list them under `repos`.
+Without a configured Git remote, delivery stops at the local commit.
+The workflow merges only
 when you set `"merge": {"allowed": true}` and every review and check has passed;
 with `false` it leaves each pull request ready for you. The script uses your `gh`
 login, which needs the `repo` and `project` scopes (`gh auth refresh -s project`).

@@ -46,8 +46,12 @@ merge exception is a project tracker policy with `merge.allowed`, under
 ## Publication and review
 
 Record the authorized delivery boundary in the plan/progress note. Local-only work
-ends after local acceptance. For PR delivery, publish/reuse the PR, save its URL and
-head, and continue through required remote reviews. Never recreate an existing PR.
+ends after local acceptance. For PR delivery, check the configured Git remotes
+locally first. If the intended remote is missing or ambiguous, keep the local
+commit and report the missing destination and pending checks. Stop before any
+network lookup, push or tracker transition. Never infer a push URL from an
+issue repository. With a confirmed remote, reuse the existing PR or open one if none
+exists. Save its URL and head, and continue through required remote reviews.
 
 Before publishing, determine expected remote reviewers/bots and required check
 names from project policy, PR requests and actual configured workflows. Include

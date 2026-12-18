@@ -34,7 +34,8 @@ One pass = one bullet. Building a sibling bullet is a defect.
    vendor's `aw-refuter`, target `plan`); else record the skip. Accept the plan
    when no `OPEN` decision remains and every acceptance line has a check, else
    return it with corrections. Steward `plan` writes it into the bullet issue;
-   republish after accepted changes.
+   republish after accepted changes. Keep status updates inside `## Progress` so
+   the published contract stays identical to the local plan.
 5. `aw-execute`: builder briefs carry plan path, acceptance lines and the fence under
    Exclusions. Answer builder questions from the plan and authority file.
 6. QA loop: `aw-qa` on a frozen snapshot; findings go to the builder; QA rechecks the
@@ -49,8 +50,9 @@ One pass = one bullet. Building a sibling bullet is a defect.
    then a delta packet and rereview when it sets `rereview`; `stop` ends the loop with advisories answered in the
    ledger; `replan` and `ask` as the gate defines. An unavailable reviewer is
    incomplete, never a pass.
-8. Commit once and open the pull request per [delivery policy](../../references/delivery.md);
-   it closes the bullet, and the card too when this is its last open bullet
+8. Commit once. Without a configured Git remote, stop locally before any remote
+   lookup or publication. Otherwise follow [delivery policy](../../references/delivery.md).
+   The authorized pull request closes the bullet, and the card too when this is its last open bullet
    ([several repositories](../../references/loop.md#several-repositories) when it
    spans them). Steward `sync`: in review.
 9. PR review loop per delivery policy: each remote round enters the same ledger and

@@ -13,8 +13,9 @@ pick -> plan -> publish plan -> implement -> QA loop -> review loop
 
 ## Authority
 
-The user's request to deliver the next issue, together with the project's tracker
-policy, authorizes: tracker writes, local implementation, commits on the bullet's
+Respect any narrower user instructions, including local-only work and required
+approval before publication. The user's request to deliver the next issue,
+together with the project's tracker policy, authorizes: tracker writes, local implementation, commits on the bullet's
 branch, publishing its pull request, replying on that pull request, and merge only
 when the policy sets `merge.allowed`. Nothing here authorizes deployment, changes
 to the authority file's scope, or work on another bullet.
@@ -87,8 +88,8 @@ and enforced at every later stage.
    plan within authorized scope. New product, design or architecture choices
    [belong to the operator](workflow.md#operator-decisions-and-autonomous-delivery).
 4. **Publish the plan.** Steward `plan`: the accepted plan goes into the bullet
-   issue body. The plan file stays the working copy and holds Progress. Republish
-   after any accepted plan change.
+   issue body. Keep status and evidence updates under `## Progress` in the local
+   plan. Republish any accepted change outside that section before continuing.
 5. **Implement.** `aw-execute` with `aw-builder`. The brief gives the plan path,
    the fence and the acceptance lines, so the builder starts without rediscovery.
    Builders' questions come back to the coordinator, which answers from the plan
@@ -109,6 +110,8 @@ and enforced at every later stage.
    handled as the gate defines. An unavailable reviewer is incomplete coverage,
    never a pass.
 8. **Pull request.** One coherent commit for the bullet ([delivery policy](delivery.md)).
+   If the destination remote is missing, stop at the local commit without a network
+   lookup or state change. Report publication and remote checks as pending.
    The pull request closes the bullet issue and links the plan and evidence; for
    the card's last open bullet it also closes the card, so cards that depend on it
    unblock (`set` never closes issues).
