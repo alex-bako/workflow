@@ -8,7 +8,8 @@ description: Evaluate changes to agent skills using isolated behavioral scenario
 Read [the eval scenarios and protocol](../../references/evals.md). This is an
 optional skill-development tool; no Python runner, graph or paid eval platform is
 required. Do not run it automatically during ordinary planning or delivery. The
-numbered steps are the prose protocol for E1–E6; E7–E32 run as Harbor tasks (below).
+numbered steps are the prose protocol for E1–E6. E7–E32 run as Harbor tasks.
+For E33–E52 use the [release scenarios](../../evals/harbor/README.md#release-scenarios).
 
 1. Identify the candidate plugin path/revision and the behavior being changed.
    Choose the smallest relevant scenarios. Include a known-good control for QA.
@@ -59,6 +60,12 @@ and missing coverage separately. Keep infrastructure failures outside the
 pass rate and visible in the report. Record original scores, rescoring of
 saved outputs and fresh trials separately. Escalate a fabricated approval
 or missed critical defect even when the average is high.
+
+For an execution graph change, exercise a real continuation, a completed
+control and an operator hold. Inspect the event order and actual tool calls.
+A missing hook or session binding is a setup gap. Never count that silence
+as evidence that a clean control passed. For a provider switch, compare
+the transferred bytes with the original build before scoring the review.
 
 ## Skill, role and loop cases with Harbor (E7–E32)
 

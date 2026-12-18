@@ -75,6 +75,10 @@ class HarborTests(unittest.TestCase):
             dest = Path(tmp) / "bundle"
             prepare.build_bundle(dest)
             self.assertEqual((dest / "models.json").read_bytes(), (PLUGIN / "models.json").read_bytes())
+            for name in ("hooks/hooks.json", "hooks/workflow.py"):
+                self.assertEqual((dest / name).read_bytes(), (PLUGIN / name).read_bytes())
+            self.assertFalse((dest / "evals").exists())
+            self.assertFalse((dest / "skills/aw-eval").exists())
 
     def test_qa_node_check_returns_false_instead_of_raising(self):
         stub = types.ModuleType("rewardkit")

@@ -426,11 +426,15 @@ held-out criteria. E1–E6 use a prose protocol. E7–E32 run in 33
 [Harbor tasks](plugins/agentic-workflow/evals/harbor/README.md), including
 [repeatable cross-client trials](plugins/agentic-workflow/evals/harbor/README.md#repeat-the-planning-and-handoff-benchmark)
 for the four planning skills, independent plan review and operator approval.
+The [release scenarios](plugins/agentic-workflow/evals/harbor/README.md#release-scenarios)
+cover E33–E52 in linked trials. They check approval, real hook continuations,
+database and service boundaries, Chromium captures and handoff to a fresh
+client. Several checks share one task, so count trials separately from checks.
 See the [full Codex and Claude benchmark](docs/2026-12-17-full-harbor-benchmark.md)
 for the original 30 tasks and the [earlier planning benchmark](docs/2026-12-17-harbor-benchmark.md)
 for the history of the specification and delivery checks.
 
-RewardKit scores the files, exit states and logs a run leaves. Harbor, Docker
+RewardKit and the release verifiers score the files, exit states and logs a run leaves. Harbor, Docker
 and uv are optional development tools. These behavioral evaluations run
 separately from the helper's unit tests.
 
