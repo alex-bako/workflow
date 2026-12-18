@@ -38,7 +38,11 @@ For final verification, check required reviews still cover the current snapshot,
 all acceptance criteria are satisfied, and required checks passed. Record actual
 command results in the progress note. Disclose unverified environments. Complete
 only when the evidence supports acceptance; otherwise continue investigation or
-repair. For UI changes perform browser/design QA from the review protocol.
+repair. For UI changes perform [browser/design QA](../../references/review.md#browser-and-design-qa).
+Keep a result per required state. Send verified discrepancies through the
+existing review gate. Route missing evidence to a capable verifier within
+scope before asking the operator for anything. Only a change of intent or
+an exception needs a design decision.
 
 When PR delivery is authorized, follow [delivery policy](../../references/delivery.md): wait for
 expected remote reviews, inspect all incoming findings and checks on the latest

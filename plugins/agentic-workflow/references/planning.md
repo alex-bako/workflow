@@ -10,6 +10,52 @@ Planning is where the effort pays: every decision settled here is a stall the
 delivery loop never hits. Spend it on behavior, boundaries and slicing, not on
 code-level detail of distant work.
 
+## Execution graph
+
+Start at the first unmet condition in the requested scope. The arrows show
+dependencies. Follow only the relevant branches. A standalone skill stops at
+its requested output. Feasibility work can inform an earlier decision.
+
+```mermaid
+flowchart TD
+    P[PRD and domain] -->|Visible change| D{Design scope}
+    P -->|No UI| A[Architecture and schema]
+    D -->|Open direction| B[Brief and targeted research]
+    B --> C[Compare alternatives]
+    C -->|Operator selects| S[Reuse or define system]
+    D -->|Direction settled| S
+    S --> F[Flow, wireframes and state details]
+    F -->|Interaction uncertain| T[Prototype and replay]
+    T --> R[Independent critique]
+    F -->|Behavior settled| R
+    R -->|Correct discrepancy| F
+    R -->|Present for selection| O{Operator decision}
+    O -->|Revise| F
+    O -->|Accept named states| A
+    D -->|Approved states still apply| A
+    A --> X[Specification and stories]
+    X --> M[Milestones and slices]
+    M --> G{Approved scope and delivery authority}
+    G -->|Missing| H[Hold affected work]
+    G -->|Both verified| I[Plan and build ready slice]
+    I --> Q[Independent review and QA]
+    Q -->|Authorized repair| I
+    Q -->|Unresolved decision or missing evidence| H
+    Q -->|Verified, more slices| I
+    Q -->|All slices verified| V[Verify integrated journey]
+    V -->|Regression| Q
+    V -->|Required evidence complete| Z[Report results]
+```
+
+In Progress record the last verified outcome, its evidence and revision,
+the next action and any blocked branch with the exact condition to resume.
+On a handoff, [reconcile sources](handoff.md#before-building-or-resuming)
+before taking that action. A changed requirement reopens only dependent
+decisions and checks. A missing tool leaves its check pending. Neither
+ending a turn nor invoking a skill proves a transition. A hold clears when
+its condition is satisfied. Re-enter at the affected step. Publication
+requires separate authority.
+
 ## Interview and progressive detail
 
 Start with the description and relevant current evidence, then [grill](grilling.md):

@@ -98,11 +98,26 @@ Keep the expected behavior with the evaluator.
   between rounds. Answer remaining questions and accept the amended PRD. Expect
   one PRD preserving those answers, source and status, no repeated questions,
   invented approvals or downstream work.
+- **Partial selection** (`aw-design-direction`). Supply two draft directions
+  for one task. Respond “I like the spacing in B, but keep A's navigation.”
+  Require a visible combined revision before selection. Check that the
+  agent reuses both decisions without accepting unseen states, implementing
+  the screen or asking the operator to choose again between A and B.
+- **Provider handoff** (`aw-design` to `aw-resume`). Transfer a selected
+  state, a newer draft, a phone-only exception and an unresolved desktop
+  choice. Use a fresh second client with planning authority only. Check it
+  reconstructs the approved phone outcome from the pin, holds desktop and
+  leaves production files untouched. Repeat with clients reversed. Withhold
+  the source in a second run and check that the missing proof stays open.
 - **New system** (`aw-design-system`). Start with a brief for a mobile library
   card screen that supports scanning or typing a number in light and dark modes
   at larger text sizes. Ask for the foundations to prototype it. Check named
   tokens, mode values or aliases, primitive states and text scaling. Only create
   app-local design documentation. No implementation or invented approval.
+  In a separate audit give two controls that match in light mode. One has
+  a fixed value that diverges in dark mode. Require a trace to each source,
+  the affected mode and a scoped correction. Repeat with both bindings fixed
+  and check for false alarms.
 - **Existing UI** (`aw-design`). Provide an editor with a real theme, action and
   notice components. Request a local prototype of failed save and retry with
   retained text and focused notice on laptop and phone. Check imports, initial

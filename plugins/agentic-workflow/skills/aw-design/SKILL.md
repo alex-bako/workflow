@@ -18,7 +18,10 @@ domain rules. Skip this stage for work without a visible change.
    actions, outcomes, cancel/back, errors and recovery. Identify what persists
    across interruptions. Link states to requirements. A screen list alone
    cannot reveal an unreachable recovery path. For uncertain structure show
-   annotated wireframes with real labels and navigation. Confirm material
+   annotated wireframes with real labels and navigation. For branching flows
+   mark what opens each destination, what users can go back to and where
+   drafts live. Walk the shortest path and a wrong turn from entry to exit.
+   Remove dead ends or record the pending product decision. Confirm material
    changes to the flow before polishing it. Reopen the PRD for changed behavior.
 3. **Detailed design.** Create or update the actual frames or preview. Show
    the hierarchy, content, responsive rules, component variants, token roles
@@ -26,6 +29,9 @@ domain rules. Skip this stage for work without a visible change.
    Capture [state rows](../../references/handoff.md#state-rows) for distinct
    empty, pending, success, failure and recovery experiences. Include permissions,
    offline and platform variants where different. Reference shared states once.
+   For each resizable region specify what wraps, grows, scrolls or disappears
+   and which action must remain reachable. Inspect an intermediate size
+   whenever endpoints leave the transition uncertain.
 4. **Try the journey.** Use [aw-prototype](../aw-prototype/SKILL.md) for a
    prototype request or a question about behavior. Stay in documents under
    documents-only scope. If rendering is unavailable give an annotated flow,
@@ -38,10 +44,15 @@ domain rules. Skip this stage for work without a visible change.
 6. **Selection.** Show the candidate, review results and open decisions.
    [Grill](../../references/grilling.md) only on material choices. Record the
    selected states, scoped exceptions, discarded alternatives and authority.
+   Distinguish an approved state from a proposed revision. Keep the prior
+   approval intact until a replacement is explicitly accepted. List the
+   changed states and ask only about the unresolved differences.
    Pin the selected artifacts with an immutable revision or verified hashes
    stored separately. An export, a clean critique or approval of a direction
    cannot approve unseen states. Keep unselected work in draft.
 7. For [handoff](../../references/handoff.md#before-building-or-resuming)
    link the app-local sources, state IDs, fixture, replay steps, verification
-   limits and open questions to architecture and specification. Continue
+   limits and open questions to architecture and specification. Apply the
+   [handoff check](../../references/handoff.md#switching-clients) when
+   passing work to another client. Continue
    independent work while affected choices remain open.

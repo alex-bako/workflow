@@ -12,11 +12,14 @@ Read the [shared contract](../../references/workflow.md) and
    app instructions, brand assets, platform and accessibility constraints.
    Reuse answers and accepted decisions already on record. Distinguish a
    pattern that shipped from a direction the operator wants to keep.
-2. Ask only questions that change a design decision. Ground them in the task.
-   For example, should someone interrupted halfway through see a compact
-   overview of all entries or return to a single unfinished entry? Recommend
-   one and describe the cost. Ask what to avoid and why. Translate words like
-   “calm” into a testable priority such as one prominent next action.
+2. Walk through the last time the task happened. Ask about the hardest
+   moment, the cost of a mistake and what the user needs to see or do next.
+   Reuse answers from the PRD. For a new task, walk through a plausible
+   scenario and label assumptions. Ask only where the answer changes the UI.
+   If a preference is vague, offer a concrete interpretation and its cost.
+   For example, “calm” might mean one prominent next action at the cost of
+   hiding secondary actions. Confirm the interpretation or show alternatives.
+   When given a reference, identify the specific quality to keep or avoid.
 3. Record the audience, environment, task, desired experience, constraints,
    examples, anti-goals and success signals in the feature document or
    `docs/design/BRIEF.md`. Mark each material claim as observed, decided

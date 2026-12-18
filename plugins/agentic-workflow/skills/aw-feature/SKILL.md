@@ -6,7 +6,8 @@ description: Plan a feature or app with one operator. Grill for a PRD, reuse or 
 # Feature planning journey
 
 Read the [shared contract](../../references/workflow.md),
-[planning guidance](../../references/planning.md) and [grilling](../../references/grilling.md).
+[planning guidance and execution graph](../../references/planning.md#execution-graph)
+and [grilling](../../references/grilling.md).
 One coordinator combines Product Engineer and Senior Staff Engineer judgment.
 Carry one conversation across stages. Read the linked skill for the current
 stage yourself. Reuse accepted inputs and existing IDs, paths and completed work.

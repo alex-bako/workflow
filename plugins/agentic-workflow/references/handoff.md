@@ -34,9 +34,26 @@ density while leaving navigation open. A wireframe can settle entry and exit
 without choosing a palette. Before accepting detailed states show the operator
 the revision, task walkthrough, independent critique, remaining uncertainty
 and any exceptions. Reuse explicit answers or combine related approvals.
-For a provider switch, open the pinned reference and replay a representative
-state from the supplied fixture without the previous conversation. If a
-dependency is missing, identify what remains unverifiable.
+
+## Switching clients
+
+The sending agent leaves a pointer to the app's decision record, selected
+states, pinned source, fixture, replay steps, exceptions and open decisions.
+Keep these with the feature. A link into the previous chat can be supplemental.
+
+The receiving agent works from those sources without the author's explanation.
+
+1. Reconstruct the intended outcome and relevant acceptance IDs. Verify the
+   selected revision and exception scope using the checks below. Keep drafts
+   separate even if their timestamps are newer.
+2. Before looking at the candidate, derive the expected result for a
+   representative state and one material failure or recovery when present.
+   Locate each on the original or its verified export. Replay the fixture
+   where permitted. A static export covers only visible details.
+3. Record what you could reproduce and the smallest missing input for any
+   gap. Distinguish unknown intent from a missing tool. Route the latter to
+   a capable verifier within scope. Reuse an existing approval when its
+   content and scope match. Hold only work that depends on a discrepancy.
 
 ## State rows
 
